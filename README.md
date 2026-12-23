@@ -4,10 +4,7 @@ Marca fictícia de calçados femininos em couro, criada para um portfólio integ
 PCP, dados e desenvolvimento de sistemas. Todos os dados serão sintéticos e
 reprodutíveis (seed fixa).
 
-**Status atual:** fundação da documentação concluída e decisões de frota, carona e
-talões validadas em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)).
-Ainda não há código de aplicação nem base de dados gerada; o próximo passo é a
-fundação técnica (MkDocs, CI, lint/testes) e o gerador de dados sintéticos.
+**Status atual:** gerador de dados sintéticos implementado, carga no SQLite configurada (`data/amethyst.db`) e decisões de frota (incluindo 2 mesas de corte Comelz CT-M) validadas em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)). O próximo passo é expandir a demanda histórica e os roteiros de produção.
 
 ## Decisões fechadas
 
