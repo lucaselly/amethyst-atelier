@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Dados gerados e artefatos de build
+*.db
+*.sqlite
+*.sqlite3
+data/gerado/
+dist/
+build/
+
+# Sistema
+.DS_Store
+Thumbs.db
