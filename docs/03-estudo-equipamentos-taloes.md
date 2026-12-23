@@ -98,7 +98,7 @@ dados e podem ser ajustadas por cenário.
 
 | Recurso | Qtd. | Uso principal | Compatibilidade | Capacidade nominal (modelo) | Setup / troca |
 |---|---:|---|---|---|---|
-| CNC de corte de couro (mesa, faca oscilante, nesting) | 2 | Cortar cabedal (couro liso, camurça, envernizado), forro e palmilha por encaixe digital | Cabedal das 7 categorias; peças grandes; aceita couro e sintético | 45–60 pares/h por máquina, valor **efetivo** para o conjunto de peças do cabedal (referência de catálogo [10]: 200–350 pares/h, em operação mais simples e contada por componente) | Carregar material + programa: 15–20 min ao trocar material/cor; trocar só programa/referência: 3–5 min; sem faca física |
+| Sistema de Corte CNC Comelz CT-M (mesa automática com faca oscilante e nesting digital) | 2 | Cortar cabedal (couro liso, camurça, envernizado), forro e palmilha por encaixe digital de alta precisão | Cabedal das 7 categorias; peças grandes e complexas; aceita couro e sintético | 45–60 pares/h por máquina, valor **efetivo** para o conjunto de peças do cabedal | Carregar material + programa: 15–20 min ao trocar material/cor; trocar só programa/referência: 3–5 min; sem faca física |
 | Balancim (prensa de corte por faca, braço oscilante/hidráulica) | 2 | Peças menores: tiras, forros, contraforte, solas, componentes de sandália e sapatilha | Peças com faca; couro, sintético, borracha/EVA fino | 30–40 pares/h equivalente por OP (referência de catálogo [10]: 80–120 pares/h em corte por faca mais simples) | Trocar faca: 5–10 min; trocar material/cor: 10–15 min; exige faca em estoque |
 | Máquina de chanfro/desbaste (skiving) | 2 | Afinar bordas de couro antes da costura | Cabedais e forros que exigem dobra/união | 25–35 pares/h | Troca de material/cor e ajuste: 5–10 min |
 | Mesa de conferência e classificação de peças | 2 | Conferir tamanho, qualidade e separar por lote | Todos | 30–40 pares/h (manual) | — |
@@ -120,7 +120,7 @@ Observações de modelagem:
 
 | Recurso | Capacidade diária (qtd × pares/h × 16h) | Utilização a 400 pares/dia |
 |---|---|---:|
-| CNC (2) | 1.440–1.920 pares/dia | 21–28% |
+| Comelz CT-M (2) | 1.440–1.920 pares/dia | 21–28% |
 | Balancim (2) | 960–1.280 pares/dia | 31–42% |
 | Chanfro (2) | 800–1.120 pares/dia | 36–50% |
 | Mesa de conferência (2) | 960–1.280 pares/dia | 31–42% |
@@ -237,8 +237,8 @@ O desenho experimental varia:
   Corte será reportada em cada réplica: na frota base ela fica abaixo de 50%
   (seção 3.1), então o efeito de capacidade no Corte é testado nos cenários de
   estresse abaixo;
-- **cenário de frota**: 2 CNC + 2 balancins (base), 1 CNC + 2 balancins,
-  2 CNC + 1 balancim e 1 CNC + 1 balancim (indisponibilidade/turno reduzido), para
+- **cenário de frota**: 2 Comelz CT-M + 2 balancins (base), 1 Comelz CT-M + 2 balancins,
+  2 Comelz CT-M + 1 balancim e 1 Comelz CT-M + 1 balancim (indisponibilidade/turno reduzido), para
   separar efeito de capacidade de efeito de setup;
 - **mix de categorias**: mais botas (mais carga de CNC) vs. mais sapatilhas e
   sandálias (mais carga de balancim/facas);
