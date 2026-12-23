@@ -21,6 +21,7 @@ venv/
 data/gerado/
 dist/
 build/
+site/
 
 # Sistema
 .DS_Store

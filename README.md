@@ -69,35 +69,53 @@ fundação técnica (MkDocs, CI, lint/testes) e o gerador de dados sintéticos.
 - [Especificação funcional](docs/00-especificacao.md)
 - [Modelo de dados conceitual](docs/01-modelo-dados.md)
 - [Sequenciamento contínuo, blocos de corte e talões](docs/02-sequenciamento-continuo.md)
-- [Estudo: equipamentos por setor, carona no corte e granularidade dos talões](docs/03-estudo-equipamentos-taloes.md) — em validação
+- [Estudo: equipamentos por setor, carona no corte e granularidade dos talões](docs/03-estudo-equipamentos-taloes.md) — recomendações validadas em 23/12/2026
+- [Base sintética: cadastros e frota](docs/04-base-sintetica.md) — o que já é gerado e como executar
 
-## Estrutura prevista da pasta
+Documentação publicada (GitHub Pages via CI): `https://lucaselly.github.io/amethyst-atelier/`.
+
+## Estrutura da pasta
 
 ```text
 projetos/
   docs/            # documentação em pt-BR (MkDocs Material, diagramas Mermaid)
-  app/             # API FastAPI, frontend e simulador
-  src/             # previsão, MPS, sequenciamento e regras compartilhadas
-  data/            # gerador de dados sintéticos, seed e marts
-  notebooks/       # análises e backtests executados
-  powerbi/         # .pbix, tema, medidas DAX, exports e roteiro do tempo real
-  tests/           # unitários, integração, propriedades e aceitação
-  .github/         # CI (lint + testes + geração reprodutível)
+  src/amethyst/    # regras de negócio: calendário/SLA, talões/bundles, cadastros, frota
+  data/            # CSVs gerados (ignorados pelo git) e, nas próximas entregas, gerador/seed
+  tests/           # testes das regras de negócio e do gerador
+  app/             # (próximas entregas) API FastAPI, frontend e simulador
+  notebooks/       # (próximas entregas) análises e backtests executados
+  powerbi/         # (próximas entregas) .pbix, tema, medidas DAX, exports e roteiro do tempo real
+  .github/         # CI: Ruff, pytest, build do MkDocs e publicação no GitHub Pages
   mkdocs.yml
+  pyproject.toml
+```
+
+## Como executar
+
+```bash
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+
+.\.venv\Scripts\python -m ruff check src tests
+.\.venv\Scripts\python -m ruff format --check src tests
+.\.venv\Scripts\python -m pytest
+.\.venv\Scripts\python -m amethyst.dados.cli --destino data/gerado
 ```
 
 ## Próximos passos
 
 1. ~~Validar a especificação, o modelo de dados e o desenho de sequenciamento
-   contínuo.~~ *(concluído: decisões de frota, carona e talão híbrido validadas)*
-2. ~~Repositório GitHub `lucaselly/amethyst-atelier` e commit inicial da
+   contínuo.~~ *(concluído)*
+2. ~~Repositório GitHub `lucaselly/amethyst-atelier` e commits iniciais da
    documentação.~~ *(concluído)*
-3. Fundação técnica: MkDocs Material, `pyproject.toml`, Ruff, pytest e CI no GitHub
-   Actions.
-4. Montar o gerador de dados sintéticos e o dicionário de dados (incluindo frota,
-   roteiros e bundles).
-5. Projeto 1: previsão de coleções.
-6. Projeto 2: MPS e abastecimento.
-7. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
+3. ~~Fundação técnica: `pyproject.toml`, Ruff, pytest, MkDocs Material e CI.~~
+   *(concluído)*
+4. ~~Primeira entrega da base sintética: cadastros, rede e frota, com testes.~~
+   *(concluído)*
+5. Completar a base sintética: demanda histórica/vendas, parâmetros de estoque,
+   tempos-padrão e roteiros por referência; carga do SQLite e dicionário de dados.
+6. Projeto 1: previsão de coleções.
+7. Projeto 2: MPS e abastecimento.
+8. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
    experimentos de carona e talões).
-8. Projeto 4: dashboards e publicação no site.
+9. Projeto 4: dashboards e publicação no site.

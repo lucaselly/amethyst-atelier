@@ -1,0 +1,54 @@
+site_name: Amethyst Atelier — Portfólio de PCP e Dados
+site_description: Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).
+site_author: Lucas Elly
+repo_url: https://github.com/lucaselly/amethyst-atelier
+repo_name: lucaselly/amethyst-atelier
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: purple
+      toggle:
+        icon: material/weather-night
+        name: Trocar para tema escuro
+    - scheme: slate
+      primary: deep purple
+      accent: purple
+      toggle:
+        icon: material/weather-sunny
+        name: Trocar para tema claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+nav:
+  - Início: index.md
+  - Especificação funcional: 00-especificacao.md
+  - Modelo de dados: 01-modelo-dados.md
+  - Sequenciamento contínuo: 02-sequenciamento-continuo.md
+  - Estudo de equipamentos e talões: 03-estudo-equipamentos-taloes.md
+  - Base sintética: 04-base-sintetica.md

@@ -143,7 +143,8 @@ calibráveis e serão verificadas contra o lead time de 2 dias úteis no simulad
 | Interloque/coladeira | 2 | Forros e partes que exigem sobreposição de borda | 20–25 pares/h por operação |
 | Mesas de apoio manual (marcar, colar, revisar) | 2 | Apoio às operações de costura | 25–30 pares/h |
 
-Capacidade agregada alvo: **350–400 pares/dia** em 2 turnos, com 18 máquinas e
+Capacidade agregada alvo: **350–400 pares/dia** em 2 turnos, com 18 máquinas de
+costura (6+6+2+2+2; mais 2 mesas de apoio manual, total de 20 recursos no setor) e
 eficiência média de 75–80%. Em números: 18 × 16h × 60 min × 0,78 ≈ **13.500
 minutos-máquina/dia**; para 350–400 pares/dia, o conteúdo de trabalho de costura por
 par fica em **34–38 min** (cerca de 10–14 operações de costura de 2,5–3,5 min por
