@@ -83,17 +83,22 @@ implementação; a regra de negócio é CD/site → excedente de loja → produ�
 | Tabela | Campos principais | Observações |
 |---|---|---|
 | `setores` | `id`, `nome`, `ordem`, `eh_gargalo`, `ativo` | Corte, Costura, Pré-montagem, Montagem, Acabamento, Embalagem/Expedição. |
+| `equipamentos` | `id`, `codigo`, `nome`, `setor_id`, `tipo`, `quantidade`, `capacidade_nominal_pares_h`, `atributos_json`, `ativo` | Frota por setor (estudo 03, seção 3): CNC, balancim, chanfro, costura, montagem etc. |
+| `recursos_produtivos` | `id`, `equipamento_id`, `codigo` (`CNC-01`, `BAL-02`...), `status`, `ativo` | Unidades físicas que o sequenciador escolhe e o QR registra. |
+| `roteiro_operacoes` | `id`, `categoria`/`referencia_id`, `setor_id`, `sequencia`, `operacao`, `equipamento_tipo_id`, `minutos_por_par`, `tempo_fixo_min`, `setup_min` | Operações por referência/categoria e tipos de recurso elegíveis; base de `tempos_padrao` (visão agregada por setor). |
 | `tempos_padrao` | `id`, `categoria`/`sku_id`, `setor_id`, `sequencia`, `minutos_por_par`, `tempo_fixo_min` | Calibrados para o lead time de 2 dias úteis sem fila. |
 | `familias_setup` | `id`, `setor_id`, `chave`, `descricao`, `atributos_json` | Ex.: corte = material/acabamento + cor; costura = linha/construção + cor do fio. |
 | `matriz_setup` | `id`, `setor_id`, `familia_origem_id`, `familia_destino_id`, `minutos_setup`, `perda_material_proxy`, `origem_calibracao` (`engenharia`, `qr`), `versao` | Matriz **direcional** (A→B pode diferir de B→A); calibrada pelos eventos de QR. |
 | `ordens_producao` | `id`, `op_token` (único), `numero`, `tipo` (`mps_lancamento`, `mps_reposicao`, `mps_estoque_site`, `mto_pedido`), `sku_id`, `quantidade_total`, `data_criacao`, `data_necessidade_expedicao`, `data_planejada_inicio_corte`, `data_planejada_fim_expedicao`, `data_real_inicio_corte`, `data_real_fim_expedicao`, `prioridade`, `status` (`planejada`, `liberada`, `em_producao`, `concluida`, `cancelada`), `origem_necessidade_id`, `data_liberacao`, `rodada_liberacao_id` | Lote/OP de produção. `op_token` é a identidade imutável usada no QR. |
-| `blocos_corte` | `id`, `ordem`, `material_acabamento`, `cor`, `status` (`aberto`, `fechado`), `inicio_planejado`, `fim_planejado`, `inicio_real`, `fim_real`, `motivo_fechamento`, `criado_em_rodada_id` | Premissa da 1ª versão: mesa de corte única, um bloco aberto por vez. |
-| `bloco_corte_ops` | `id`, `bloco_id`, `op_id`, `posicao`, `origem_insercao` (`planejamento`, `carona`, `consolidacao`), `inserido_em_rodada_id` | Ordem das OPs dentro do bloco; unicidade por `(bloco_id, op_id)` e `(bloco_id, posicao)`. |
+| `blocos_corte` | `id`, `recurso_id`, `ordem`, `material_acabamento`, `cor`, `status` (`aberto`, `fechado`), `inicio_planejado`, `fim_planejado`, `inicio_real`, `fim_real`, `motivo_fechamento`, `criado_em_rodada_id` | Um bloco aberto **por recurso de corte** (CNC e balancim independentes). |
+| `bloco_corte_ops` | `id`, `bloco_id`, `op_id`, `posicao`, `origem_insercao` (`planejamento`, `carona`, `consolidacao`), `setup_estimado_min`, `inserido_em_rodada_id` | Ordem das OPs dentro do bloco; unicidade por `(bloco_id, op_id)` e `(bloco_id, posicao)`. |
 | `op_tamanhos` | `id`, `op_id`, `tamanho`, `quantidade` | Grade do lote. |
+| `lotes_corte` | `id`, `op_id`, `recurso_id`, `sequencia`, `quantidade_pares`, `inicio_previsto`, `fim_previsto`, `inicio_real`, `fim_real`, `lote_material` | Ciclo físico de corte da OP; um lote pode gerar vários bundles. |
+| `bundles` | `id`, `bundle_token` (único), `op_id`, `lote_corte_id`, `tamanho`, `quantidade`, `versao`, `status` (`aberto`, `em_fluxo`, `concluido`, `cancelado`), `talao_id` | Lote de transferência por tamanho (até 6 ou 12 pares); etiqueta com QR; a OP é o rollup. |
 | `op_operacoes` | `id`, `op_id`, `setor_id`, `sequencia`, `tempo_previsto_min`, `data_prevista_inicio`, `data_prevista_fim`, `data_real_inicio`, `data_real_fim`, `status` | Plano e execução por setor. |
 | `op_pedido_alocacoes` | `id`, `op_id`, `pedido_item_id`, `quantidade` | Ligações entre OPs e pedidos MTO. |
-| `taloes` | `id`, `op_id`, `numero`, `versao`, `data_emissao`, `qr_token`, `qr_payload`, `caminho_pdf`, `status` (`vigente`, `substituido`), `motivo_emissao` (`liberacao`, `replanejamento`, `reimpressao`), `rodada_id`, `substitui_talao_id` | Um talão vigente por OP; versões preservadas para histórico/reimpressão. |
-| `eventos_qr` | `id`, `timestamp_simulado`, `data_hora_real`, `talao_id`, `versao_talao_lida`, `alerta_versao_desatualizada`, `op_id`, `setor_id`, `tipo_evento` (`entrada`, `saida`), `quantidade`, `operador_ficticio`, `origem` (`simulador`, `api`) | Leituras nos pontos de controle de todos os setores. |
+| `taloes` | `id`, `tipo` (`op`, `bundle`), `op_id`, `bundle_id`, `numero`, `versao`, `data_emissao`, `qr_token`, `qr_payload`, `caminho_pdf`, `status` (`vigente`, `substituido`), `motivo_emissao` (`liberacao`, `fechamento_bundle`, `replanejamento`, `reimpressao`), `rodada_id`, `substitui_talao_id` | Talão-capa por OP + etiquetas de bundle; versões preservadas para histórico/reimpressão. |
+| `eventos_qr` | `id`, `timestamp_simulado`, `data_hora_real`, `talao_id`, `versao_talao_lida`, `alerta_versao_desatualizada`, `op_id`, `bundle_id`, `recurso_id`, `setor_id`, `tipo_evento` (`entrada`, `saida`), `quantidade`, `operador_ficticio`, `origem` (`simulador`, `api`) | Leituras nos pontos de controle de todos os setores; apontam para a etiqueta do bundle (derivam OP). |
 | `eventos_producao` | `id`, `timestamp_simulado`, `tipo`, `op_id`, `setor_id`, `payload_json` | Eventos auxiliares: início/fim, parada, retomada etc. |
 
 ## 7. Sequenciamento, auditoria e integração
@@ -135,11 +140,15 @@ coleção, tipo de origem do pedido e tipo de transferência.
 - `pedidos.id_externo` único para idempotência; toda requisição de pedido também
   fica registrada em `integracoes_pedidos_log`.
 - `estoque_saldos` único por `(local_id, variante_id)`.
-- `taloes` versionado por `(op_id, versao)`; apenas um vigente por OP (índice único
-  parcial). `qr_token`/`op_token` imutáveis.
-- `blocos_corte`: apenas um bloco `aberto` na primeira versão (mesa única).
+- `taloes` versionado; talão-capa: apenas um vigente por OP e tipo `op` (índice
+  único parcial); etiqueta de bundle: apenas uma vigente por `bundle_id` e versão.
+  `qr_token`/`op_token`/`bundle_token` imutáveis.
+- `blocos_corte`: apenas um bloco `aberto` por `recurso_id`.
 - `bloco_corte_ops`: unicidade por `(bloco_id, op_id)` e `(bloco_id, posicao)`.
-- `eventos_qr` sempre ligado a um `talao`/`op` e a um setor; versão lida registrada.
+- `bundles`: `tamanho + op_id` único entre bundles vigentes (sem mistura de
+  tamanhos); soma das `quantidade` dos bundles = quantidade da OP (menos refugo).
+- `eventos_qr` sempre ligado a um `talao` (normalmente etiqueta de bundle) e a um
+  setor; `op_id` e `bundle_id` derivados; versão lida registrada.
 - Toda rodada de sequenciamento gera ao menos um registro em
   `sequenciamento_rodadas`; cada mudança de plano gera um item em
   `sequenciamento_alteracoes` com motivo.
@@ -156,21 +165,25 @@ coleção, tipo de origem do pedido e tipo de transferência.
 5. Modelo de geração da demanda por loja (parâmetros e distribuição).
 6. Quais indicadores de OEE/refugo entram já na primeira versão ou ficam para depois.
 7. Valores iniciais da matriz de setup por setor e atributos das famílias.
-8. Formato final do QR (`AMT|OP|<op_token>|<versao>`) e política de alerta para
-   versão substituída.
+8. Formato final dos QR (`AMT|OP|<op_token>|<versao>` para o talão-capa e
+   `AMT|BLD|<bundle_token>|<versao>` para a etiqueta de bundle) e política de alerta
+   para versão substituída.
 9. Estratégia de retenção/expurgo de eventos no SQLite de demonstração.
 
-## 11. Revisão em estudo (frota, bundles e talões)
+## 11. Decisões validadas do estudo (23/12/2026)
 
-O [estudo de equipamentos e talões](03-estudo-equipamentos-taloes.md) propõe, ainda
-sujeito a validação e aos experimentos:
+O [estudo de equipamentos e talões](03-estudo-equipamentos-taloes.md) foi validado
+com as seguintes decisões, já refletidas nas seções 6 e 9:
 
-- `equipamentos`, `recursos_produtivos` e `roteiro_operacoes` (frota por setor e
-  elegibilidade de operações por recurso);
-- `lotes_corte` e `bundles` (lotes de transferência por tamanho) ligados a `op_id`;
-- `taloes.tipo` (`op` = talão-capa, `bundle` = etiqueta de bundle), com leitura de
-  QR no bundle e status da OP por rollup;
-- `blocos_corte.recurso_id` (bloco aberto por recurso, não por setor).
+- **Frota base:** 2 CNCs + 2 balancins no Corte (mais chanfro e conferência) e a
+  frota das seções 3.2–3.6 do estudo; capacidades e setups calibráveis.
+- **Bloco aberto por recurso:** `blocos_corte.recurso_id`; CNC e balancim têm
+  blocos independentes.
+- **Talão híbrido:** talão-capa por OP (`taloes.tipo = 'op'`) + etiquetas de bundle
+  por tamanho (`taloes.tipo = 'bundle'`), com leitura de QR no bundle e status da OP
+  por rollup.
+- **Bundle inicial:** até 6 pares por tamanho em couro/bota e 12 nas categorias
+  simples; o experimento testa 2, 6, 12 e 20.
 
-Esses pontos só entram no dicionário definitivo depois da validação e dos
-experimentos descritos no estudo.
+A calibração fina (política de carona P0–P3, margem da janela, tamanho do bundle)
+sai dos experimentos e será registrada em ADR.

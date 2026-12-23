@@ -1,10 +1,11 @@
 # Estudo: equipamentos por setor, carona no corte e granularidade dos talões
 
-Status: **estudo em aberto para validação**. As hipóteses e os desenhos de
-experimento abaixo ainda serão testados no simulador; a recomendação preliminar
-está na seção 7. As premissas provisórias de "mesa de corte única" e "um QR por OP"
-de [Sequenciamento contínuo](02-sequenciamento-continuo.md) ficam **em revisão** até
-esta validação.
+Status: **recomendações validadas em 23/12/2026** (seção 7). As hipóteses e os
+desenhos de experimento abaixo serão testados no simulador para a calibração fina
+(política de carona P0–P3, margem da janela, tamanho do bundle); as premissas
+provisórias de "mesa de corte única" e "um QR por OP" foram substituídas pelo bloco
+aberto por recurso e pelo talão híbrido (OP + bundles) em
+[Sequenciamento contínuo](02-sequenciamento-continuo.md).
 
 ## 1. Perguntas que este estudo precisa responder
 
@@ -417,27 +418,36 @@ operacional, com SLA como restrição.
 5. **Só então** congelar as regras finais em `02-sequenciamento-continuo.md` e no
    dicionário de dados.
 
-## 7. Decisão recomendada para validação
+## 7. Decisão recomendada e validada (23/12/2026)
 
-Depois das fontes e das contas de ordem de grandeza, a recomendação é:
+Depois das fontes e das contas de ordem de grandeza, a recomendação foi levada ao
+usuário e **validada** com as seguintes decisões:
 
-1. **Frota:** adotar a frota da seção 3 como base sintética, com **2 CNCs + 2
-   balancins** no Corte; a Costura é o gargalo por desenho e o Corte fica com folga
-   de capacidade na operação normal (seção 3.1).
-2. **Carona:** adotar o **bloco aberto por recurso** (CNC e balancim separados),
-   com a regra da seção 4.3: mesma configuração material/cor, encaixe com margem,
-   proteção das OPs liberadas/críticas e prioridade por urgência. A calibração fina
-   (política P0–P3, margem `m`, mix e cenários de frota) sai do experimento.
-3. **Talões:** adotar o **modelo híbrido em dois níveis**: 1 talão-capa por OP
+1. **Frota — aprovada como base sintética:** 2 CNCs + 2 balancins (mais chanfro e
+   conferência) no Corte, e a frota das seções 3.2–3.6; a Costura é o gargalo por
+   desenho e o Corte fica com folga de capacidade na operação normal (seção 3.1).
+   Capacidades nominais e tempos de setup são calibráveis no simulador.
+2. **Carona — aprovada a regra do bloco aberto por recurso:** CNC e balancim têm
+   blocos independentes; mesma configuração material/cor, encaixe com margem de
+   segurança (15/30/45 min no experimento), proteção das OPs liberadas/críticas e
+   prioridade por urgência (*best fit* no empate), conforme a seção 4.3. A
+   calibração fina (política P0–P3, margem `m`, mix e cenários de frota) sai do
+   experimento e vira ADR.
+3. **Talões — aprovado o modelo híbrido em dois níveis:** 1 talão-capa por OP
    (emitido ao entrar no bloco, com a grade completa) + **etiquetas de bundle por
    tamanho** (1 QR por bundle, lidas em todos os setores; a OP é o rollup). Para o
    exemplo dos 20 pares de bota preta (seção 5.4): 1 talão + 6 etiquetas (2, 4, 5,
-   4, 3, 2 pares) com N=6. O tamanho N e a regra de segregação por tamanho vão para
-   o experimento.
-4. **A confirmar nesta etapa:** o tamanho inicial de bundle (6 pares para couro/bota
-   e 12 para categorias simples), a substituição da premissa "OP inteira sem
-   divisão" por "OP inteira no planejamento, mas cortada e liberada em bundles" e os
-   números da frota (quantidades, capacidades nominais e tempos de setup).
+   4, 3, 2 pares) com N=6.
+4. **Bundle — premissa inicial aprovada:** 6 pares por bundle em couro/bota e 12
+   nas categorias simples; o experimento testa 2, 6, 12 e 20 pares. A premissa "OP
+   inteira sem divisão" foi substituída por "OP inteira no planejamento, mas cortada
+   e liberada em bundles por tamanho".
+
+As decisões já foram refletidas em
+[Sequenciamento contínuo](02-sequenciamento-continuo.md), no
+[modelo de dados](01-modelo-dados.md) (seção 11) e na
+[especificação](00-especificacao.md) (seção 8). O que continua em aberto é apenas a
+calibração fina pelos experimentos do plano de execução (seção 6).
 
 ## 8. Referências
 

@@ -4,10 +4,10 @@ Marca fictícia de calçados femininos em couro, criada para um portfólio integ
 PCP, dados e desenvolvimento de sistemas. Todos os dados serão sintéticos e
 reprodutíveis (seed fixa).
 
-**Status atual:** especificação em validação. Ainda não há código de aplicação nem
-base de dados gerada. O estudo de frota, carona e granularidade dos talões
-([docs/03](docs/03-estudo-equipamentos-taloes.md)) aguarda validação antes de
-congelar as regras de sequenciamento.
+**Status atual:** fundação da documentação concluída e decisões de frota, carona e
+talões validadas em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)).
+Ainda não há código de aplicação nem base de dados gerada; o próximo passo é a
+fundação técnica (MkDocs, CI, lint/testes) e o gerador de dados sintéticos.
 
 ## Decisões fechadas
 
@@ -88,12 +88,16 @@ projetos/
 
 ## Próximos passos
 
-1. Validar a especificação, o modelo de dados e o desenho de sequenciamento
-   contínuo.
-2. Definir o repositório GitHub (nome, público/privado, licença) e inicializar a
-   fundação: git, MkDocs, CI, lint e testes.
-3. Montar o gerador de dados sintéticos e o dicionário de dados.
-4. Projeto 1: previsão de coleções.
-5. Projeto 2: MPS e abastecimento.
-6. Projeto 3: sistema, em entregas incrementais validadas.
-7. Projeto 4: dashboards e publicação no site.
+1. ~~Validar a especificação, o modelo de dados e o desenho de sequenciamento
+   contínuo.~~ *(concluído: decisões de frota, carona e talão híbrido validadas)*
+2. ~~Repositório GitHub `lucaselly/amethyst-atelier` e commit inicial da
+   documentação.~~ *(concluído)*
+3. Fundação técnica: MkDocs Material, `pyproject.toml`, Ruff, pytest e CI no GitHub
+   Actions.
+4. Montar o gerador de dados sintéticos e o dicionário de dados (incluindo frota,
+   roteiros e bundles).
+5. Projeto 1: previsão de coleções.
+6. Projeto 2: MPS e abastecimento.
+7. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
+   experimentos de carona e talões).
+8. Projeto 4: dashboards e publicação no site.

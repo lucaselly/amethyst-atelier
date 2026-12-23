@@ -157,18 +157,18 @@ Regras complementares:
   A ordem final é decidida pelo otimizador, que também considera os ganhos de setup
   e a compatibilidade com o bloco de corte aberto (ver seção 8).
 - Pedidos chegam a qualquer momento, inclusive com a fábrica em produção; um pedido
-  compatível com o material/cor que está na mesa de corte pode "pegar carona" no
-  bloco aberto, sem esperar o próximo bloco.
+  compatível com o material/cor carregado em um recurso de corte pode "pegar carona"
+  no bloco aberto daquele recurso, sem esperar o próximo bloco.
 
 ## 8. Sequenciamento contínuo e programação em tempo real
 
 Detalhamento em [Sequenciamento contínuo, blocos de corte e talões](02-sequenciamento-continuo.md).
 
-> **Em revisão (estudo 03):** a frota por setor, o bloco aberto por recurso
-> (CNC/balancim) e o modelo de talão híbrido (talão-capa da OP + etiquetas de bundle
-> lidas nos setores) estão em validação em [Estudo: equipamentos, carona e talões](03-estudo-equipamentos-taloes.md).
-> Até a validação, as regras desta seção e do documento 02 valem como desenho
-> preliminar.
+> **Validado em 23/12/2026:** frota por setor (2 CNCs + 2 balancins no Corte),
+> bloco aberto **por recurso**, talão híbrido (talão-capa da OP + etiquetas de
+> bundle lidas nos setores) e bundle de 6 pares (couro/bota) ou 12 (categorias
+> simples). Base do desenho no [estudo de equipamentos, carona e talões](03-estudo-equipamentos-taloes.md);
+> a calibração fina sai dos experimentos e vira ADR.
 
 - Setores: **Corte → Costura (gargalo) → Pré-montagem → Montagem → Acabamento →
   Embalagem/Expedição**.
@@ -178,12 +178,14 @@ Detalhamento em [Sequenciamento contínuo, blocos de corte e talões](02-sequenc
 - **Disparo por eventos:** o sequenciamento é recalculado quando chega um pedido,
   quando uma leitura de QR registra início/fim de operação, quando há desvio
   (refugo, parada, atraso) ou por ação manual. Não existe corte diário da fila.
-- **Blocos de corte:** OPs com o mesmo material/acabamento e cor formam um bloco de
-  corte; trocar de configuração de material é o setup mais caro, trocar apenas o
-  ferramental (referência/facas) é mais barato. Enquanto o bloco está aberto, uma
-  nova OP compatível pode ser inserida no fim do bloco (após as OPs já liberadas) se
-  couber na janela antes da próxima troca de material e não atrasar OPs liberadas ou
-  críticas. O caso "próximo talão é couro preto e chega pedido de couro preto" é
+- **Blocos de corte por recurso:** o Corte tem recursos físicos (2 CNCs + 2
+  balancins); OPs com o mesmo material/acabamento e cor formam um bloco de corte
+  **em cada recurso**. Trocar de configuração de material é o setup mais caro; no
+  CNC, trocar apenas o programa (referência) custa 3–5 min; no balancim, trocar a
+  faca custa 5–10 min e exige faca em estoque. Enquanto o bloco de um recurso está
+  aberto, uma nova OP compatível pode ser inserida no fim do bloco (após as OPs já
+  liberadas) se couber na janela com margem de segurança e não atrasar OPs liberadas
+  ou críticas. O caso "próximo talão é couro preto e chega pedido de couro preto" é
   exatamente esse mecanismo.
 - **Congelamento:** operações já iniciadas e OPs com talão liberado não são movidas
   automaticamente. O restante (planejado) pode ser reordenado a cada evento. Novos
@@ -201,11 +203,13 @@ Detalhamento em [Sequenciamento contínuo, blocos de corte e talões](02-sequenc
   engenheirada; com o histórico simulado ela é ajustada. O objetivo é agrupar OPs
   por afinidade de setup e aproveitamento de material, sem deixar o SLA em segundo
   plano.
-- **Liberação e impressão just-in-time:** o talão de uma OP é emitido quando ela é
-  liberada — na prática, quando passa a ser a próxima a entrar no setor (no corte,
-  a próxima do bloco aberto). Ao ler o QR de saída da OP anterior, o sistema
-  recalcula, libera a próxima e gera o PDF na hora. Se a OP liberada precisar mudar,
-  emite-se uma nova versão do talão e a anterior é marcada como substituída.
+- **Liberação e impressão just-in-time:** o talão-capa de uma OP é emitido quando
+  ela é liberada — na prática, quando passa a ser a próxima a entrar no setor (no
+  corte, a próxima do bloco aberto). Ao ler o QR de saída da OP anterior, o sistema
+  recalcula, libera a próxima e gera o PDF na hora; os bundles produzidos no corte
+  recebem etiquetas próprias e seguem para a Costura sem esperar a OP inteira. Se a
+  OP liberada precisar mudar, emite-se uma nova versão do talão e a anterior é
+  marcada como substituída.
 - **Saídas:** Gantt por setor/OP, datas previstas por etapa, fila, WIP, utilização,
   risco de atraso, aderência ao planejado e o painel de auditoria "por que esta OP
   foi liberada agora?".
@@ -213,9 +217,10 @@ Detalhamento em [Sequenciamento contínuo, blocos de corte e talões](02-sequenc
 ## 9. QR Code, pontos de controle e talões
 
 - Todos os setores terão pontos de leitura de QR Code.
-- Cada lote/OP tem um talão com QR Code; a leitura registra setor, entrada/saída,
-  data/hora, quantidade e operador (fictício). *(Em revisão: o estudo 03 propõe
-  talão-capa por OP + etiquetas de bundle com QR lidas nos setores.)*
+- Cada OP tem um talão-capa com QR-mestre e é dividida em bundles por tamanho
+  (até 6/12 pares), cada um com etiqueta própria; as leituras nos setores são feitas
+  no QR do bundle e registram setor, entrada/saída, data/hora, quantidade e operador
+  (fictício). O status da OP é o rollup dos bundles.
 - O simulador gera as leituras automaticamente conforme o lote avança; o endpoint
   `POST /api/qr/scan` permite simular leituras manuais ou integrar um leitor real.
 - Com os eventos de QR calculamos: tempo por setor, espera, WIP, fluxo, lead time de
