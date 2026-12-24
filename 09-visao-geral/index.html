@@ -393,10 +393,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-proximos-passos" class="md-nav__link">
+  <a href="#5-projeto-2-concluido-mps-e-abastecimento-da-rede" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Próximos passos
+        5. Projeto 2 (concluído): MPS e abastecimento da rede
       
     </span>
   </a>
@@ -404,10 +404,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-como-executar" class="md-nav__link">
+  <a href="#6-proximos-passos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Como executar
+        6. Próximos passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-como-executar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Como executar
       
     </span>
   </a>
@@ -665,6 +676,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-mps-abastecimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPS e abastecimento da rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -736,10 +774,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-proximos-passos" class="md-nav__link">
+  <a href="#5-projeto-2-concluido-mps-e-abastecimento-da-rede" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Próximos passos
+        5. Projeto 2 (concluído): MPS e abastecimento da rede
       
     </span>
   </a>
@@ -747,10 +785,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-como-executar" class="md-nav__link">
+  <a href="#6-proximos-passos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Como executar
+        6. Próximos passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-como-executar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Como executar
       
     </span>
   </a>
@@ -783,7 +832,7 @@
 o projeto vai. Para profundidade, cada seção aponta o documento de referência.</p>
 </blockquote>
 <pre class="mermaid"><code>flowchart LR
-    A["Base sintética&lt;br/&gt;cadastros, demanda, estoque"]:::done --&gt; B["Previsão de coleções&lt;br/&gt;analogia + curva de ciclo de vida"]:::done --&gt; C["MPS e abastecimento&lt;br/&gt;plano mestre de produção"]:::next --&gt; D["Simulação e pedidos&lt;br/&gt;alocação e sell-out"]:::future --&gt; E["BI e dashboards&lt;br/&gt;Power BI"]:::future
+    A["Base sintética&lt;br/&gt;cadastros, demanda, estoque"]:::done --&gt; B["Previsão de coleções&lt;br/&gt;analogia + curva de ciclo de vida"]:::done --&gt; C["MPS e abastecimento&lt;br/&gt;plano mestre de produção"]:::done --&gt; D["Simulação e pedidos&lt;br/&gt;alocação e sell-out"]:::next --&gt; E["BI e dashboards&lt;br/&gt;Power BI"]:::future
     classDef done fill:#DCFCE7,stroke:#16A34A,color:#14532D
     classDef next fill:#F3E8FF,stroke:#9333EA,color:#581C87
     classDef future fill:#F3F4F6,stroke:#9CA3AF,color:#374151</code></pre>
@@ -832,8 +881,8 @@ Material, GitHub Actions.</p>
 </tr>
 <tr>
 <td>Projeto 2 — MPS e abastecimento</td>
-<td>Plano mestre de produção e reposição da rede (OR-Tools)</td>
-<td>⏭️ próximo</td>
+<td>Plano mestre de produção e reposição da rede (heurística determinística v1)</td>
+<td>✅ concluído (<a href="../10-mps-abastecimento/">docs/10</a>)</td>
 </tr>
 <tr>
 <td>Projeto 3 — Simulação e pedidos</td>
@@ -849,7 +898,7 @@ Material, GitHub Actions.</p>
 </table>
 <h2 id="3-o-que-ja-temos-de-dados">3. O que já temos de dados</h2>
 <pre class="mermaid"><code>flowchart TB
-    DB[("SQLite — 19 tabelas")]
+    DB[("SQLite — 23 tabelas")]
     subgraph C1["Cadastros (10)"]
         a1["colecoes · referencias · skus · variantes"]
         a2["lojas · locais_estoque · equipamentos"]
@@ -867,13 +916,18 @@ Material, GitHub Actions.</p>
         d1["previsao_rodadas · previsoes"]
         d2["previsao_backtest"]
     end
+    subgraph C5["MPS — Projeto 2 (4)"]
+        e1["mps_planos · mps_linhas"]
+        e2["mps_carga_setor · necessidades_producao"]
+    end
     DB --- C1
     DB --- C2
     DB --- C3
     DB --- C4
+    DB --- C5
     style DB fill:#F3E8FF,stroke:#9333EA,color:#581C87</code></pre>
 <p>Tudo vive em <strong><code>data/amethyst.db</code></strong> (SQLite, regenerável a qualquer momento com
-<code>carregar_base</code>, seed <code>20270101</code>) — <strong>19 tabelas</strong> em 4 domínios:</p>
+<code>carregar_base</code>, seed <code>20270101</code>) — <strong>23 tabelas</strong> em 5 domínios:</p>
 <table>
 <thead>
 <tr>
@@ -902,6 +956,11 @@ Material, GitHub Actions.</p>
 <td><strong>Previsão (Projeto 1)</strong></td>
 <td><code>previsao_rodadas</code>, <code>previsoes</code>, <code>previsao_backtest</code></td>
 <td>Rodadas auditáveis (parâmetros, curva, mix), previsão por SKU × loja × semana × cenário, métricas de backtest</td>
+</tr>
+<tr>
+<td><strong>MPS (Projeto 2)</strong></td>
+<td><code>mps_planos</code>, <code>mps_linhas</code>, <code>mps_carga_setor</code>, <code>necessidades_producao</code></td>
+<td>Planos auditáveis (parâmetros, métricas), linhas de produção por semana, carga × capacidade por setor e necessidades do sequenciador</td>
 </tr>
 </tbody>
 </table>
@@ -996,21 +1055,73 @@ quebrar os critérios nacionais. Aceite com limitação documentada — teste
 <code>xfail(strict=True)</code> + registro em
 <a href="../08-previsao-colecoes/">docs/08 §9.1</a>.</p>
 <p>Metodologia completa, riscos e decisões: <a href="../08-previsao-colecoes/">docs/08</a>.</p>
-<h2 id="5-proximos-passos">5. Próximos passos</h2>
+<h2 id="5-projeto-2-concluido-mps-e-abastecimento-da-rede">5. Projeto 2 (concluído): MPS e abastecimento da rede</h2>
+<p>Plano mestre de <strong>26 semanas</strong> para a coleção Verão 2027 (semana 0 = semana do
+lançamento, 2026-08-31), em buckets semanais, com nivelamento do lote em
+<strong>L=8 semanas de corte</strong> (corte desde 2026-06-15, liberação 2026-06-08) e
+reposição em 6 ondas (semanas 4, 8, 12, 16, 20, 24) até o piso de exposição:</p>
+<table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>Valor medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lote de lançamento (contrato do Projeto 1, D-7 = 2026-08-25)</td>
+<td>82.904 pares (2.460 sku × loja)</td>
+</tr>
+<tr>
+<td>Ondas de reposição</td>
+<td>12.235 pares (2.952 OPs)</td>
+</tr>
+<tr>
+<td>Produção total 26 semanas</td>
+<td>95.139 pares (3.444 OPs)</td>
+</tr>
+<tr>
+<td>Gargalo (Montagem) no pico L=8</td>
+<td>81,6% da capacidade c/ reserva — <strong>sem alertas</strong></td>
+</tr>
+<tr>
+<td>Prontidão D-7</td>
+<td>100% (2.460/2.460 sku × loja)</td>
+</tr>
+<tr>
+<td>Ruptura prevista (0–25)</td>
+<td>0 sku-loja-semanas</td>
+</tr>
+<tr>
+<td>PAB final da rede</td>
+<td>74.346 pares</td>
+</tr>
+<tr>
+<td>Âncora vs. demanda real (0–15)</td>
+<td>+0,8% (15.683 previsto × 15.810 real)</td>
+</tr>
+<tr>
+<td>Cenário +10 armazenado</td>
+<td>reposição 12.588 · produção 95.492 · sem alertas</td>
+</tr>
+</tbody>
+</table>
+<p>Metodologia completa, capacidade, cenários, riscos e decisões:
+<a href="../10-mps-abastecimento/">docs/10</a>.</p>
+<h2 id="6-proximos-passos">6. Próximos passos</h2>
 <ol>
-<li><strong>Projeto 2 — MPS e abastecimento da rede</strong>: a partir de <code>previsoes</code> +
-   <code>lote_lancamento</code> + lead times, planejar corte/produção/envio para trás
-   (horizonte de 26 semanas, cenários ±10%, gargalo de Costura, solver OR-Tools).
-   O contrato de saída do Projeto 1 já está pronto (doc 08 §6.4).</li>
 <li><strong>Projeto 3 — Simulação e pedidos</strong>: alocação de pedidos online vs. lojas,
-   sell-out real (<code>vendas_loja</code> já corrigida), transferências entre lojas via
+   sell-out real (<code>vendas_loja</code> já corrigida), transferências entre lojas — o MPS
+   já emite os sinais <code>falta_loja</code>/<code>falta_rede</code> e o custo/prazo da
    <code>matriz_transferencia</code>.</li>
 <li><strong>BI / Power BI</strong>: dashboards de demanda, cobertura de estoque e performance
-   de previsão sobre a base e os exports de <code>data/gerado/</code>.</li>
-<li><strong>Evoluções da base</strong> (docs/08 §9): ruído/sazonalidade no gerador de demanda,
-   perfil de grade por categoria/loja, ajuste dos mínimos de exposição.</li>
+   de previsão/produção sobre a base e os exports de <code>data/gerado/</code>.</li>
+<li><strong>Evoluções da base</strong> (docs/08 §9 e docs/10 §9): ruído/sazonalidade no gerador
+   de demanda, perfil de grade por categoria/loja, ajuste dos mínimos de exposição,
+   <code>fracao_site</code> do e-commerce e correção da <code>matriz_transferencia</code> (hoje em
+   fallback 2 d.u./R$ 25).</li>
 </ol>
-<h2 id="6-como-executar">6. Como executar</h2>
+<h2 id="7-como-executar">7. Como executar</h2>
 <div class="highlight"><pre><span></span><code><span class="c"># instalar (Python 3.12)</span>
 <span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[dev]"</span>
@@ -1023,6 +1134,9 @@ quebrar os critérios nacionais. Aceite com limitação documentada — teste
 
 <span class="c"># Previsão de coleções (Projeto 1) com backtest</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">amethyst</span><span class="p">.</span><span class="n">previsao</span><span class="p">.</span><span class="nb">cli </span><span class="p">-</span><span class="n">-backtest</span>
+
+<span class="c"># MPS e abastecimento da rede (Projeto 2) — persiste planos e exporta CSVs</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">amethyst</span><span class="p">.</span><span class="n">mps</span><span class="p">.</span><span class="nb">cli </span><span class="p">-</span><span class="n">-cenario</span> <span class="n">base</span><span class="p">,+</span><span class="n">10</span>
 
 <span class="c"># testes e lint</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>

@@ -1,0 +1,2254 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="../08-previsao-colecoes/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MPS e abastecimento da rede - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#projeto-2-mps-e-abastecimento-da-rede-metodologia" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MPS e abastecimento da rede
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-visao-geral/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral do projeto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-especificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-modelo-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sequenciamento-continuo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-estudo-equipamentos-taloes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-mix-demanda-formas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de mix de demanda e formas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-handover-contexto-deepseek/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handover de contexto (DeepSeek)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-setup-multimodelo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup multi-modelo (OpenCode + ModelScope)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-previsao-colecoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsão de coleções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPS e abastecimento da rede
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPS e abastecimento da rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-entradas-tabelascolunas-reais-inspecionadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Entradas (tabelas/colunas reais — inspecionadas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Metodologia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Metodologia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-calendario-e-convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Calendário e convenções
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-demanda-de-26-semanas-regra-semanas-1625-decisao-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Demanda de 26 semanas (regra semanas 16–25, decisão b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-lote-de-lancamento-contrato-do-projeto-1-entrada-nao-recalculado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Lote de lançamento (contrato do Projeto 1 — entrada, não recalculado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-pab-nacional-por-sku-e-ondas-de-reposicao-regra-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 PAB nacional por SKU e ondas de reposição (regra A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-nivelamento-do-lote-back-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Nivelamento do lote (back-scheduling)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-carga-capacidade-e-alertas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Carga × capacidade e alertas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-split-por-loja-e-pab-por-loja-kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Split por loja e PAB por loja (KPI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-sitecd-fluxo-fracao_site-decisao-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Site/CD (fluxo) — fracao_site (decisão e)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-remanejamento-sinal-matriz_transferencia-decisao-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Remanejamento (sinal) — matriz_transferencia (decisão f)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-fronteira-com-o-sequenciamento-cortetaloes-decisao-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 Fronteira com o sequenciamento (corte/talões) — decisão (d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-capacidade-e-solver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Capacidade e solver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Capacidade e solver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-modelo-de-capacidade-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Modelo de capacidade (v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-carga-capacidade-base-medido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Carga × capacidade (base, medido)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-solver-vs-heuristica-decisao-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Solver vs. heurística (decisão c)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cenarios-decisao-g-medidos-base-inspecionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cenários (decisão g — medidos, base inspecionada)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kpis-e-validacao-decisao-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. KPIs e validação (decisão h)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. KPIs e validação (decisão h)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kpis-do-plano-doc-00-14-medidos-base-l8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 KPIs do plano (doc 00 §14) — medidos, base, L=8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-backtest-ancora-demanda-real-gerada-doc-08-54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Backtest (âncora — demanda real gerada, doc 08 §5.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-criterios-de-aceite-do-modulo-propostos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Critérios de aceite do módulo (propostos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-e-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Riscos e limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recomendacao-para-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recomendação para @dev
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recomendação para @dev">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-estrutura-do-modulo-espelha-srcamethystprevisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Estrutura do módulo (espelha src/amethyst/previsao/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-novas-tabelas-estender-schema-colunas_tabela-de-dadosbancopy-nao-tocar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Novas tabelas (estender SCHEMA + COLUNAS_TABELA de dados/banco.py; não tocar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-entradas-saidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Entradas / saídas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-determinismo-espelha-doc-08-84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Determinismo (espelha doc 08 §8.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-testes-pytest-pythonpathsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Testes (pytest, pythonpath=src)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-decisoes-em-aberto-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decisões em aberto (dono do produto)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Decisões em aberto (dono do produto)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-registro-de-decisoes-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Registro de decisões (dono do produto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-reproducibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice — Reproducibilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-entradas-tabelascolunas-reais-inspecionadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Entradas (tabelas/colunas reais — inspecionadas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Metodologia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Metodologia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-calendario-e-convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Calendário e convenções
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-demanda-de-26-semanas-regra-semanas-1625-decisao-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Demanda de 26 semanas (regra semanas 16–25, decisão b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-lote-de-lancamento-contrato-do-projeto-1-entrada-nao-recalculado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Lote de lançamento (contrato do Projeto 1 — entrada, não recalculado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-pab-nacional-por-sku-e-ondas-de-reposicao-regra-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 PAB nacional por SKU e ondas de reposição (regra A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-nivelamento-do-lote-back-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Nivelamento do lote (back-scheduling)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-carga-capacidade-e-alertas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Carga × capacidade e alertas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-split-por-loja-e-pab-por-loja-kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Split por loja e PAB por loja (KPI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-sitecd-fluxo-fracao_site-decisao-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Site/CD (fluxo) — fracao_site (decisão e)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-remanejamento-sinal-matriz_transferencia-decisao-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Remanejamento (sinal) — matriz_transferencia (decisão f)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-fronteira-com-o-sequenciamento-cortetaloes-decisao-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 Fronteira com o sequenciamento (corte/talões) — decisão (d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-capacidade-e-solver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Capacidade e solver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Capacidade e solver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-modelo-de-capacidade-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Modelo de capacidade (v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-carga-capacidade-base-medido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Carga × capacidade (base, medido)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-solver-vs-heuristica-decisao-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Solver vs. heurística (decisão c)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cenarios-decisao-g-medidos-base-inspecionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cenários (decisão g — medidos, base inspecionada)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kpis-e-validacao-decisao-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. KPIs e validação (decisão h)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. KPIs e validação (decisão h)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kpis-do-plano-doc-00-14-medidos-base-l8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 KPIs do plano (doc 00 §14) — medidos, base, L=8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-backtest-ancora-demanda-real-gerada-doc-08-54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Backtest (âncora — demanda real gerada, doc 08 §5.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-criterios-de-aceite-do-modulo-propostos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Critérios de aceite do módulo (propostos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-e-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Riscos e limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recomendacao-para-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recomendação para @dev
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recomendação para @dev">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-estrutura-do-modulo-espelha-srcamethystprevisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Estrutura do módulo (espelha src/amethyst/previsao/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-novas-tabelas-estender-schema-colunas_tabela-de-dadosbancopy-nao-tocar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Novas tabelas (estender SCHEMA + COLUNAS_TABELA de dados/banco.py; não tocar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-entradas-saidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Entradas / saídas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-determinismo-espelha-doc-08-84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Determinismo (espelha doc 08 §8.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-testes-pytest-pythonpathsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Testes (pytest, pythonpath=src)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-decisoes-em-aberto-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decisões em aberto (dono do produto)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Decisões em aberto (dono do produto)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-registro-de-decisoes-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Registro de decisões (dono do produto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-reproducibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice — Reproducibilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="projeto-2-mps-e-abastecimento-da-rede-metodologia">Projeto 2 — MPS e abastecimento da rede: metodologia</h1>
+<p><strong>Status:</strong> implementado e validado (suíte <code>tests/test_mps_*.py</code>; CLI persiste planos em <code>data/amethyst.db</code>) · <strong>Data:</strong> 2026-12-24
+<strong>Base de referência:</strong> <code>data/amethyst.db</code> (seed <code>20270101</code>, inspecionada) + <code>data/gerado/lote_lancamento.csv</code>
+<strong>Alvo:</strong> coleção 9 (Verão 2027), <code>data_lancamento</code> 2026-09-01, 492 SKUs, 5 lojas
+<strong>Regras duras de origem:</strong> doc 00 §4 (D-7, cobertura 4 sem., lead 2 d.u., 16 h-op./dia), §6 (horizonte 26 sem.,
+cenários), §10 (remanejamento), §14 (KPIs); doc 01 §4 (tabelas MPS); doc 02 (sequenciamento); doc 08 §6.3/6.4
+(contrato do lote do Projeto 1).</p>
+<blockquote>
+<p><strong>Achados que corrigem premissa do doc 00 §6:</strong>
+1. O gargalo agregado da base é <strong>Montagem</strong> (14.777 pares/sem, s/ fixo), <strong>não Costura</strong> (20.534).
+2. O lote de lançamento (82.904 pares) é dominado pelo piso de exposição → o plano mantém
+   <strong>~78,6 mil pares (~95 semanas de cobertura)</strong> na rede contra meta de 4 (doc 00 §15). Excesso
+   estrutural, não defeito de método (risco 1, §7).</p>
+</blockquote>
+<hr />
+<h2 id="1-contexto">1. Contexto</h2>
+<p>O MPS (Projeto 2) recebe a previsão do Projeto 1 (<code>previsoes</code> + <code>lote_lancamento</code>) e produz:</p>
+<ul>
+<li>plano de <strong>produção</strong> (lote de lançamento + 6 ondas de reposição) em buckets semanais;</li>
+<li>visão <strong>carga × capacidade</strong> por setor com alertas de gargalo;</li>
+<li>plano de <strong>abastecimento da rede</strong> (PAB por loja, expedições CD → loja);</li>
+<li><strong>sinais</strong> de remanejamento entre lojas (execução = Projeto 4, doc 00 §10);</li>
+<li><code>necessidades_producao</code> para o sequenciamento (doc 02).</li>
+</ul>
+<p><strong>Escopo (decisão a):</strong> horizonte <strong>26 semanas</strong> (0–25) em buckets semanais; semana 0 = semana do lançamento.
+<strong>Unidade de planejamento = SKU nacional por onda</strong> (1 OP por SKU); o split por loja é feito só para
+logística (expedições CD) e KPIs (PAB por loja).</p>
+<p><strong>Fora do escopo (fronteira com doc 02):</strong> blocos de corte, trocas de material/cor, carona, talões/bundles
+(6/12 pares) — tudo isso pertence ao sequenciador. O MPS entrega quantidade + <code>data_necessidade</code> +
+<code>prioridade</code> por SKU; a grade de tamanhos (Projeto 1) é materializada em <code>op_tamanhos</code> na liberação.</p>
+<hr />
+<h2 id="2-entradas-tabelascolunas-reais-inspecionadas">2. Entradas (tabelas/colunas reais — inspecionadas)</h2>
+<table>
+<thead>
+<tr>
+<th>Origem</th>
+<th>Conteúdo (medido)</th>
+<th>Uso no MPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colecoes</code></td>
+<td><code>id</code>, <code>data_lancamento</code> (coleção 9: <strong>2026-09-01</strong>)</td>
+<td>calendário, D-7</td>
+</tr>
+<tr>
+<td><code>referencias</code>/<code>skus</code></td>
+<td><strong>492 SKUs</strong> da coleção 9 (via <code>colecao_id</code>)</td>
+<td>grade de planejamento</td>
+</tr>
+<tr>
+<td><code>previsoes</code></td>
+<td>78.720 linhas = 492 SKUs × 5 lojas × 16 sem (0–15) × 2 cenários (<code>base</code>, <code>+10</code>); <code>quantidade_prevista</code></td>
+<td>demanda 0–15</td>
+</tr>
+<tr>
+<td><code>lote_lancamento.csv</code></td>
+<td>2.460 linhas (sku × loja); colunas <code>sku_id, loja_id, quantidade_4_semanas, minimo_exibicao, lote_lancamento, data_necessidade</code>; <strong>82.904 pares</strong>; <code>data_necessidade</code> = 2026-08-25 (D-7)</td>
+<td>lote de lançamento (contrato do Projeto 1)</td>
+</tr>
+<tr>
+<td><code>parametros_estoque</code></td>
+<td>6.168 linhas por local; <strong><code>local_id</code> = <code>lojas.id</code> (verificado contra o gerador, seed 20270101)</strong>; por variante; <code>cobertura_alvo_semanas</code> = 4</td>
+<td>pisos <code>N_exp</code>/<code>N_seg</code></td>
+</tr>
+<tr>
+<td><code>lojas</code></td>
+<td><code>lead_time_cd_dias_uteis</code>: LRS 1 · LPR 2 · LSP 2 · LRJ 3 · LCE 4</td>
+<td>back-scheduling CD → loja</td>
+</tr>
+<tr>
+<td><code>recursos_produtivos</code></td>
+<td>53 recursos: Corte 8 · Costura 20 · Pré-montagem 7 · Montagem 8 · Acabamento 6 · Embalagem/Expedição 4</td>
+<td>capacidade</td>
+</tr>
+<tr>
+<td><code>tempos_padrao</code></td>
+<td><code>minutos_por_par</code>, <code>tempo_fixo_min</code> por categoria × setor</td>
+<td>carga</td>
+</tr>
+<tr>
+<td><code>matriz_transferencia</code></td>
+<td>20 linhas; <strong>todas lead 2 d.u. / R$ 25 (fallback)</strong></td>
+<td>custo/prazo do sinal de remanejamento</td>
+</tr>
+<tr>
+<td><code>equipamentos</code></td>
+<td>27 equipamentos (<code>capacidade_*_pares_h</code>)</td>
+<td>v2 (não usado na v1)</td>
+</tr>
+<tr>
+<td><code>gerar_demanda_historica(seed, somente_historicas=False)</code></td>
+<td>"real" gerado da coleção 9 (âncora, doc 08 §5.4)</td>
+<td>backtest semanas 0–15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ausentes da base (gaps, marcados):</strong></p>
+<ul>
+<li><code>parametros_producao</code> (lote mínimo/múltiplo — doc 01 §2): não existe → v1: OP = quantidade inteira prevista.</li>
+<li><code>mps_*</code> e <code>necessidades_producao</code> (doc 01 §4): a criar (DDL em §8).</li>
+<li><code>ordens_producao</code> (doc 01 §6): ainda não está no <code>SCHEMA</code> de <code>banco.py</code> — materialização é de outro
+  projeto; o MPS v1 consome/gera <code>necessidades_producao</code>.</li>
+</ul>
+<p><strong>Fórmula do lote confirmada no DB (2.460/2.460):</strong> <code>lote(sku, loja) = N_exp(sku, loja) + q̂(0..3)</code>.
+Escala medida: <code>N_exp</code> 19–44 pares (média 32,0) · <code>N_seg</code> 34–83 (média 55,2) · lote 20–47 (média 33,7) ·
+lote/<code>N_exp</code> 1,00–1,21. Totais nacionais: <code>N_exp</code> <strong>78.625</strong> pares · <code>N_seg</code> <strong>135.794</strong> pares.</p>
+<hr />
+<h2 id="3-metodologia">3. Metodologia</h2>
+<h3 id="31-calendario-e-convencoes">3.1 Calendário e convenções</h3>
+<ul>
+<li>Dias úteis seg–sex (sem feriados na base — risco 6); 16 h-op./dia/recurso (doc 00 §4) →
+  <strong>4.800 min/sem/recurso</strong>.</li>
+<li><strong>Semana 0</strong> = semana do lançamento: inicia <strong>2026-08-31</strong> (seg); semana <code>w</code> inicia
+  <code>2026-08-31 + 7w</code> dias. D-7 = <strong>2026-08-25</strong> (7 dias corridos antes do lançamento, 2026-09-01).</li>
+<li>Expedições CD (fim = D-7 − lead da loja, em d.u.): LCE 2026-08-19 (sem −2) · LRJ 2026-08-20 (−2) ·
+  LPR/LSP 2026-08-21 (−2) · LRS 2026-08-24 (sem −1).</li>
+<li><strong>Consequência (back-scheduling):</strong> toda produção do lote deve <strong>sair da fábrica até a semana −3</strong>
+  (semana de 2026-08-10), para caber nas expedições das semanas −2/−1.</li>
+<li><strong>Pipeline de produção = 1 semana</strong> (saída = entrada em corte + 1). O lead real de 2 d.u. (doc 00 §4)
+  cabe dentro da semana de corte; o bucket de 1 semana é o arredondamento conservador de nível MPS
+  (fila de setores + liberação para o CD). O lead exato de 2 d.u. segue sendo tratado no sequenciador.</li>
+</ul>
+<h3 id="32-demanda-de-26-semanas-regra-semanas-1625-decisao-b">3.2 Demanda de 26 semanas (regra semanas 16–25, decisão b)</h3>
+<ul>
+<li>Semanas 0–15: <code>previsoes</code> cenário <code>base</code>, agregada por SKU nacional (492 × 16).</li>
+<li>Semanas 16–25: <strong>cauda plana <code>q̂(15)</code></strong> por SKU (o horizonte do Projeto 1 é 16 — doc 08 risco 7).
+  Sensibilidade: cauda com meia-vida de 4 semanas.</li>
+<li>Medido: 0–15 = <strong>15.683</strong> pares · 16–25 = <strong>5.110</strong> · total 26 sem = <strong>20.793</strong>
+  (meia-vida 4: total 17.906).</li>
+<li>Por loja (0–25, previsto): LRS 6.192 · LPR 5.881 · LSP 1.536 · LRJ 776 · LCE 6.408.</li>
+</ul>
+<h3 id="33-lote-de-lancamento-contrato-do-projeto-1-entrada-nao-recalculado">3.3 Lote de lançamento (contrato do Projeto 1 — entrada, não recalculado)</h3>
+<ul>
+<li><strong>82.904 pares</strong> nacionais · 492 OPs (1 por SKU) · <code>data_necessidade</code> 2026-08-25 (D-7).</li>
+<li>Por loja: LRS 17.090 · LPR 16.844 · LSP 16.128 · LRJ 15.782 · LCE 17.060.</li>
+<li>PAB inicial (semana 0) = lote; cobertura D-7 garantida em 100% dos sku × loja (§6).</li>
+</ul>
+<h3 id="34-pab-nacional-por-sku-e-ondas-de-reposicao-regra-a">3.4 PAB nacional por SKU e ondas de reposição (regra A)</h3>
+<p><strong>Regra A (v1):</strong> repor em janelas fixas até o <strong>piso de exposição nacional</strong> por SKU.</p>
+<div class="highlight"><pre><span></span><code>ondas w0 ∈ {4, 8, 12, 16, 20, 24}   (janela de 4 semanas; última cobre 24..25)
+W(s, w0)    = Σ_{w=w0..min(w0+3,25)} D(s, w)                    # demanda da janela
+supr(s, w0) = max(0, W(s, w0) + N_exp_nac(s) − PAB(s, w0⁻))     # piso N_exp nacional
+PAB(s, w)   = PAB(s, w−1) + supr(s, w)·1{w ∈ ondas} − D(s, w)
+</code></pre></div>
+<ul>
+<li><code>N_exp_nac(s) = Σ_lojas N_exp(s, loja)</code>; piso é <strong>duro por SKU</strong> (o split por loja é KPI, §3.7).</li>
+<li>OP de reposição = SKU com <code>supr &gt; 0</code> (quantidade inteira, gap <code>parametros_producao</code>).</li>
+<li>Janela fixa de 4 semanas = cobertura-alvo (doc 00 §15); v1 não usa ROP dinâmico (decisão em aberto 4).</li>
+</ul>
+<p><strong>Medido (base, cauda plana):</strong> ondas em pares: 2.509 · 2.572 · 2.044 · 2.044 · 2.044 · 1.022 =
+<strong>12.235 pares</strong>, 2.952 OPs (492 por onda — todo SKU repõe em toda onda).
+<strong>Produção total 26 sem = 82.904 + 12.235 = 95.139 pares</strong> (3.444 OPs).
+Entrada em corte da onda <code>w0</code> = semana <code>w0 − 1</code> (chega CD na semana <code>w0</code>, pipeline §3.1).</p>
+<p>Opções comparadas: <strong>regra B</strong> (restaurar <code>N_seg</code> por onda) = 69.404 pares de reposição (5,7× a regra A)
+→ rejeitada na v1 (decisão em aberto 3). Cauda meia-vida 4 → reposição 9.348 (−24%).</p>
+<h3 id="35-nivelamento-do-lote-back-scheduling">3.5 Nivelamento do lote (back-scheduling)</h3>
+<ul>
+<li>Carga do lote por setor = <code>pares × min/par + OPs × fixo/OP</code> (mix 26 sem, §4):
+  Corte 182.171 · Costura 402.344 · Pré 136.468 · <strong>Montagem 225.270</strong> · Acab 108.318 · Emb 73.852 (min).</li>
+<li><strong>L = ceil(carga_Montagem / (cap_Montagem × (1 − reserva))) = ceil(225.270 / 34.560) = 7</strong>
+  (reserva MTO 10%, §4). Lote em <strong>L semanas de corte</strong>: semanas <code>−(L+3)..−4</code>; saída <code>−(L+2)..−3</code>.
+  L=6 inviável: 37.545 min/sem em Montagem = <strong>108,6%</strong> da capacidade c/ reserva.</li>
+<li><strong>Recomendado: L = 8</strong> (uma semana de folga): corte <strong>semanas −11..−4 (início 2026-06-15)</strong>,
+  saída semanas −10..−3; pico de Montagem 73,3% da cap / <strong>81,5% c/ reserva</strong> (sem alerta, §4.2).</li>
+<li>Data de corte do plano (L=8): <strong>2026-06-15</strong> (seg). Liberação das <code>necessidades_producao</code> deve
+  precedê-la — parâmetro <code>folga_liberacao_semanas</code> = 1 (decisão em aberto 2).</li>
+</ul>
+<h3 id="36-carga-capacidade-e-alertas">3.6 Carga × capacidade e alertas</h3>
+<ul>
+<li>Carga semanal por setor = Σ (pares entrando em corte na semana × min/par) + (OPs × fixo/OP),
+  lote + ondas. Comparada com a capacidade da semana (c/ e s/ reserva MTO 10%).</li>
+<li><strong>Alerta</strong> quando utilização da semana de pico <strong>&gt; 90% da capacidade com reserva</strong> (parâmetro).</li>
+<li>Resultado base (L=8): nenhum alerta; pico geral na semana −11 (tabela §4.2). Em L=7 o único alerta é
+  Montagem 93,1% (semana −10) — não Costura (66,5%).</li>
+</ul>
+<h3 id="37-split-por-loja-e-pab-por-loja-kpi">3.7 Split por loja e PAB por loja (KPI)</h3>
+<ul>
+<li>Ondas nacionais por SKU são abertas por loja pelos <strong>maiores restos</strong> sobre o mix m̂ do Projeto 1
+  (doc 08 §6.1/6.2); a simulação desta metodologia usou o m̂ fixo (LRS 0,310 · LPR 0,258 · LSP 0,090 ·
+  LRJ 0,041 · LCE 0,301) — o módulo usa o mix por semana da previsão.</li>
+<li>PAB loja: <code>lote(sku, loja) + Σ ondas abertas por loja − demanda loja</code> (semana a semana).</li>
+<li>KPIs por loja: semanas abaixo <code>N_exp</code>/<code>N_seg</code> (local), máx. deficiência de exibição, PAB final,
+  demanda atendida. Resultados medidos em §6.</li>
+</ul>
+<h3 id="38-sitecd-fluxo-fracao_site-decisao-e">3.8 Site/CD (fluxo) — <code>fracao_site</code> (decisão e)</h3>
+<ul>
+<li><strong><code>fracao_site = 0</code> na v1</strong> (parâmetro em <code>mps/config.py</code>): nenhum canal site nos dados do Projeto 1
+  (gap 3 do doc 08); se o site vender na simulação (Projeto 3), o parâmetro é ajustado.</li>
+<li>Fluxo do lote (L=8, medido): saídas da produção nas semanas −10..−3 (8 × 10.363 pares = 82.904)
+  acumulam no CD; expedições na semana −2: <strong>65.814 pares</strong> (lojas 2–5) e semana −1: <strong>17.090</strong> (LRS).
+  <strong>PAB site final = 0</strong> (fluxo equilibrado); pico no CD = 82.904 pares (fim da semana −3).</li>
+<li>O site <strong>não guarda estoque</strong> de reposição na v1: as ondas entram na rede direto CD → loja.</li>
+</ul>
+<h3 id="39-remanejamento-sinal-matriz_transferencia-decisao-f">3.9 Remanejamento (sinal) — <code>matriz_transferencia</code> (decisão f)</h3>
+<ul>
+<li>O MPS <strong>apenas sinaliza</strong> (doc 00 §10, itens 2 e 5; a rotina semanal de execução = Projeto 4):</li>
+<li>cobertura projetada &lt; piso (<code>N_exp</code> local) por loja/SKU/semana → flag <code>falta_loja</code>;</li>
+<li>rede toda descoberta (Σ lojas abaixo do piso) → flag <code>falta_rede</code> (= necessidade de produção/
+     reposição fora das ondas).</li>
+<li><code>matriz_transferencia</code> (doc 00 §10 a especifica com lead 1–3 d.u.; na base medida, 20 linhas todas
+  em 2 d.u./R$ 25 — ver gap abaixo) entra <strong>só como custo/prazo</strong> do sinal,
+  nunca como decisão de origem/destino.</li>
+<li><strong>Gap (medido):</strong> a matriz gravada está toda em fallback (2 d.u./R$ 25) por mismatch de códigos
+  (<code>lojas</code>: LRS… × chaves do gerador: RS…). O sinal funciona; o custo do sinal é impreciso (risco 4).</li>
+</ul>
+<h3 id="310-fronteira-com-o-sequenciamento-cortetaloes-decisao-d">3.10 Fronteira com o sequenciamento (corte/talões) — decisão (d)</h3>
+<table>
+<thead>
+<tr>
+<th>MPS entrega</th>
+<th>Sequenciador (doc 02) decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>necessidades_producao</code>: quantidade, <code>data_necessidade</code> (CD), <code>prioridade</code> (1 = lote D-7; 2 = ondas, por semana)</td>
+<td>blocos de corte por recurso, trocas de material/cor</td>
+</tr>
+<tr>
+<td>nível de produção (L) e janelas de entrada/saída</td>
+<td>carona (OPs no bloco aberto) e penalidade</td>
+</tr>
+<tr>
+<td>carga prevista por setor/semana (alertas)</td>
+<td>talões/bundles (6/12 pares), ordem de talões</td>
+</tr>
+<tr>
+<td>—</td>
+<td>grade de tamanhos → <code>op_tamanhos</code> na liberação (Projeto 1)</td>
+</tr>
+</tbody>
+</table>
+<p>O lead de 2 d.u. (doc 00 §4) é validado pelo sequenciador; o MPS usa o bucket de 1 semana (§3.1).</p>
+<hr />
+<h2 id="4-capacidade-e-solver">4. Capacidade e solver</h2>
+<h3 id="41-modelo-de-capacidade-v1">4.1 Modelo de capacidade (v1)</h3>
+<ul>
+<li>16 h-op./dia × 5 dias = <strong>4.800 min/sem/recurso</strong>; capacidade do setor = recursos × 4.800.</li>
+<li>Minutos/par e fixo/OP ponderados pelo <strong>mix de categoria da demanda de 26 sem</strong> (medidos):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Setor</th>
+<th style="text-align: right;">Recursos</th>
+<th style="text-align: right;">Cap (min/sem)</th>
+<th style="text-align: right;">min/par</th>
+<th style="text-align: right;">fixo/OP (min)</th>
+<th style="text-align: right;">pares/sem (s/ fixo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corte</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">38.400</td>
+<td style="text-align: right;">2,079</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18.473</td>
+</tr>
+<tr>
+<td>Costura</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">96.000</td>
+<td style="text-align: right;">4,675</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20.534</td>
+</tr>
+<tr>
+<td>Pré-montagem</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">33.600</td>
+<td style="text-align: right;">1,557</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">21.579</td>
+</tr>
+<tr>
+<td><strong>Montagem</strong></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">38.400</td>
+<td style="text-align: right;">2,599</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>14.777</strong> ← gargalo agregado</td>
+</tr>
+<tr>
+<td>Acabamento</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">28.800</td>
+<td style="text-align: right;">1,247</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">23.092</td>
+</tr>
+<tr>
+<td>Embalagem/Expedição</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">19.200</td>
+<td style="text-align: right;">0,831</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">23.092</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Reserva MTO = 10%</strong> da capacidade semanal de cada setor (parâmetro <code>reserva_mto_frac</code>, doc 00 §6 —
+  valor/granularidade em decisão em aberto 1).</li>
+<li>Limites por equipamento (<code>equipamentos.capacidade_*_pares_h</code>) <strong>não</strong> entram na v1 (risco 9).</li>
+</ul>
+<h3 id="42-carga-capacidade-base-medido">4.2 Carga × capacidade (base, medido)</h3>
+<table>
+<thead>
+<tr>
+<th>Setor</th>
+<th style="text-align: right;">Carga total (min)</th>
+<th style="text-align: right;">Pico L=7 (sem −10)</th>
+<th style="text-align: right;">% cap</th>
+<th style="text-align: right;">% c/ reserva</th>
+<th style="text-align: right;">Pico L=8 (sem −11)</th>
+<th style="text-align: right;">% cap</th>
+<th style="text-align: right;">% c/ reserva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corte</td>
+<td style="text-align: right;">266.643</td>
+<td style="text-align: right;">26.024</td>
+<td style="text-align: right;">67,8</td>
+<td style="text-align: right;">75,3</td>
+<td style="text-align: right;">22.771</td>
+<td style="text-align: right;">59,3</td>
+<td style="text-align: right;">65,9</td>
+</tr>
+<tr>
+<td>Costura</td>
+<td style="text-align: right;">548.104</td>
+<td style="text-align: right;">57.478</td>
+<td style="text-align: right;">59,9</td>
+<td style="text-align: right;">66,5</td>
+<td style="text-align: right;">50.293</td>
+<td style="text-align: right;">52,4</td>
+<td style="text-align: right;">58,2</td>
+</tr>
+<tr>
+<td>Pré-montagem</td>
+<td style="text-align: right;">199.799</td>
+<td style="text-align: right;">19.495</td>
+<td style="text-align: right;">58,0</td>
+<td style="text-align: right;">64,5</td>
+<td style="text-align: right;">17.059</td>
+<td style="text-align: right;">50,8</td>
+<td style="text-align: right;">56,4</td>
+</tr>
+<tr>
+<td><strong>Montagem</strong></td>
+<td style="text-align: right;">316.104</td>
+<td style="text-align: right;">32.181</td>
+<td style="text-align: right;">83,8</td>
+<td style="text-align: right;"><strong>93,1 (alerta)</strong></td>
+<td style="text-align: right;">28.159</td>
+<td style="text-align: right;">73,3</td>
+<td style="text-align: right;"><strong>81,5</strong></td>
+</tr>
+<tr>
+<td>Acabamento</td>
+<td style="text-align: right;">153.098</td>
+<td style="text-align: right;">15.474</td>
+<td style="text-align: right;">53,7</td>
+<td style="text-align: right;">59,7</td>
+<td style="text-align: right;">13.540</td>
+<td style="text-align: right;">47,0</td>
+<td style="text-align: right;">52,2</td>
+</tr>
+<tr>
+<td>Embalagem/Expedição</td>
+<td style="text-align: right;">113.545</td>
+<td style="text-align: right;">10.550</td>
+<td style="text-align: right;">54,9</td>
+<td style="text-align: right;">61,1</td>
+<td style="text-align: right;">9.232</td>
+<td style="text-align: right;">48,1</td>
+<td style="text-align: right;">53,4</td>
+</tr>
+</tbody>
+</table>
+<p>Utilização média (semanas 0..25, idêntica p/ L=7 e L=8): Corte 8,5 · Costura 5,8 · Pré 7,2 · Montagem
+9,1 · Acab 6,0 · Emb 8,0 (% da capacidade).</p>
+<h3 id="43-solver-vs-heuristica-decisao-c">4.3 Solver vs. heurística (decisão c)</h3>
+<ul>
+<li><strong>v1 = heurística determinística</strong> (a metodologia deste doc): buckets semanais + ondas fixas +
+  nivelamento L + alertas. Se o lote não nivela dentro da janela (pico &gt; 100% c/ reserva), o módulo
+  <strong>não inventa capacidade</strong>: eleva <code>L</code> até viabilizar e emite alerta de gargalo com o setor/semana.
+  Racional: o problema v1 é quase sempre viável (L≈8), o método é auditável linha a linha e não
+  adiciona dependência.</li>
+<li><strong>v2 = CP-SAT</strong> (extra <code>[solver]</code> já declarada no <code>pyproject</code>; mesmo motor do sequenciador, doc 02):
+  time-indexed, objetivo lexicográfico:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Índices: s ∈ SKUs(492) · t ∈ semanas(−11..25) · g ∈ setores(6)
+Parâmetros: D_s,t; N_exp_s; C_g (c/ reserva); m_s,g (min/par p/ categoria de s); f_g (fixo/OP); lote_s
+Variáveis: x_s,t ∈ ℤ₊ (pares de s entrando em corte na semana t); z_s,t ∈ {0,1} (OP de s em t);
+           I_s,t (PAB ao fim da semana t); U_g (variável de nivelamento)
+L: parâmetro (sugerido pela heurística v1 = 8); a v2 pode testar L ∈ {7,8,9} e escolher lexicograficamente
+Restrições:
+  1. I_s,t = I_s,t−1 + x_s,t−1 − D_s,t            (pipeline 1 sem, §3.1)
+  2. Σ_{t∈[−(L+3)..−4]} x_s,t = lote_s  e  x_s,t = 0, t ≥ −3        (lote completo até a sem −3)
+  3. para cada onda w0: e(s,w0) = max(0, W_s,w0 + N_exp_s − I_s,w0−1); x_s,w0−1 ≥ e(s,w0)
+     (a entrada de corte da semana w0−1 atende a janela + piso; pode exceder)
+  4. Σ_s x_s,t·m_s,g + Σ_s z_s,t·f_g ≤ C_g  ∀ g,t                   (capacidade)
+  5. x_s,t ≤ M·z_s,t                                            (ligação OP/quantidade)
+Objetivo (lexicográfico):
+  (1) mín Σ_{s,t≥0} max(0, N_exp_s − I_s,t)   → cumprir D-7 e o piso (0 na base)
+  (2) mín Σ_{s,t} max(0, −I_s,t)              → ruptura (0 na base)
+  (3) mín Σ_g U_g  s.a. U_g ≥ carga_g,t        → nivelamento
+</code></pre></div>
+<p>O CP-SAT da v2 <strong>substitui</strong> o nivelamento fixo (deixa o lote/ondas realocar semanas) e mantém as
+  ondas como restrições de piso; a v1 é o caso especial com <code>x</code> concentrado em blocos uniformes.</p>
+<hr />
+<h2 id="5-cenarios-decisao-g-medidos-base-inspecionada">5. Cenários (decisão g — medidos, base inspecionada)</h2>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th style="text-align: right;">Demanda 26 sem</th>
+<th style="text-align: right;">Reposição</th>
+<th style="text-align: right;">Produção</th>
+<th>Pico c/ reserva (L=8)</th>
+<th>Alerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>base</strong> (cauda plana)</td>
+<td style="text-align: right;">20.793</td>
+<td style="text-align: right;">12.235</td>
+<td style="text-align: right;">95.139</td>
+<td>Montagem 81,5% (sem −11)</td>
+<td>nenhum</td>
+</tr>
+<tr>
+<td><code>+10</code> <strong>armazenado</strong> (<code>previsoes.cenario='+10'</code>)</td>
+<td style="text-align: right;">21.241 (+2,2%)</td>
+<td style="text-align: right;">12.588 (+2,9%)</td>
+<td style="text-align: right;">95.492</td>
+<td>Montagem 81,5% (idem)</td>
+<td>nenhum¹</td>
+</tr>
+<tr>
+<td><code>+10</code> <strong>real</strong> (sensibilidade: 1,10× agregado 26 sem)</td>
+<td style="text-align: right;">22.872</td>
+<td style="text-align: right;">13.886 (+13,5%)</td>
+<td style="text-align: right;">96.790</td>
+<td>—²</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Costura −15%</strong> (cap 81.600 min/sem)</td>
+<td style="text-align: right;">20.793</td>
+<td style="text-align: right;">12.235</td>
+<td style="text-align: right;">95.139</td>
+<td>Costura 61,6% (L=8) / 70,4% (L=7) da cap reduzida</td>
+<td><strong>não-binding</strong> — gargalo segue Montagem</td>
+</tr>
+<tr>
+<td><strong>Atraso N=1 sem</strong> (lançamento +1; demanda imutável)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+<td><strong>547 pares</strong> sem estoque na sem 0 (ruptura de exibição no lançamento, todas as lojas)</td>
+</tr>
+<tr>
+<td><strong>Atraso N=2 sem</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+<td><strong>1.433 pares</strong> sem estoque nas sem 0–1</td>
+</tr>
+</tbody>
+</table>
+<p>¹ O <code>+10</code> armazenado é <strong>fraco</strong>: o Projeto 1 gera <code>floor(1,10×q̂ + 0,5)</code> por sku/semana e o arredondado
+da abertura absorve o delta (363 de 492 SKUs com fator &lt; 1,05; agregado 0–15 ≈ +2,9%). O MPS consome o
+cenário <strong>como está</strong>; a sensibilidade "real" (+13,5% na reposição) dimensiona o efeito completo.
+Limitação registrada (risco 3).
+² A carga do lote é invariante aos cenários de demanda (o lote vem do contrato do Projeto 1); só as
+ondas mudam. Em L=8 a folga (Montagem 81,5%) absorve o <code>+10</code> real: as ondas somam +1.651 pares
+(≈ +4,3 mil min de Montagem em total, diluídos nas 6 semanas de entrada das ondas — ≈ 715 min/semana
+de entrada, ~1,9% da capacidade de Montagem, dentro da folga do pico de 81,5%).</p>
+<p><strong>Leitura:</strong> o gargalo real é Montagem, com folga confortável em L=8; Costura −15% não muda o gargalo;
+o risco de prazo é o <strong>atraso de lançamento</strong> (ruptura de exibição no D-7, quantificada acima) — o
+KPI de prontidão D-7 (§6) é o guard.</p>
+<hr />
+<h2 id="6-kpis-e-validacao-decisao-h">6. KPIs e validação (decisão h)</h2>
+<h3 id="61-kpis-do-plano-doc-00-14-medidos-base-l8">6.1 KPIs do plano (doc 00 §14) — medidos, base, L=8</h3>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Previsto (0–25)</th>
+<th>Real (0–15, âncora)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prontidão D-7 (lote ≥ <code>N_exp</code> por sku × loja)</td>
+<td><strong>2.460/2.460 = 100%</strong> · 0 pares de deficiência</td>
+<td>(garantido na entrada)</td>
+</tr>
+<tr>
+<td>Ruptura (PAB &lt; 0, sku-loja-semanas)</td>
+<td><strong>0 / 63.960 (0,00%)</strong></td>
+<td>139 / 39.360 (<strong>0,35%</strong>) — LRS 81 · LPR 58</td>
+</tr>
+<tr>
+<td>Abaixo piso <code>N_exp</code> (sku-loja-semanas)</td>
+<td>44.827 (70,1%)</td>
+<td>13.517 (34,3%)</td>
+</tr>
+<tr>
+<td>Máx. deficiência de exibição (pares)</td>
+<td>12</td>
+<td><strong>69</strong> (LRS)</td>
+</tr>
+<tr>
+<td>Abaixo <code>N_seg</code></td>
+<td>63.960 (100% — por desenho, regra A)</td>
+<td>39.360 (100%)</td>
+</tr>
+<tr>
+<td>PAB final (pares)</td>
+<td><strong>74.346</strong> (LRS 14.691 · LPR 14.123 · LSP 15.698 · LRJ 15.504 · LCE 14.330)</td>
+<td>74.219</td>
+</tr>
+<tr>
+<td>Cobertura média (PAB médio / demanda média)</td>
+<td><strong>95,2 semanas</strong> (meta 4 — doc 00 §15)</td>
+<td>77,7 semanas</td>
+</tr>
+<tr>
+<td>PAB nacional (fim sem 0 / 3 / 25)</td>
+<td>82.357 / 78.625 (= <code>N_exp</code>, por construção do lote = <code>N_exp</code> + <code>q(0..3)</code>) / 74.346</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Utilização média por setor (0..25, % cap)</td>
+<td>Corte 8,5 · Costura 5,8 · Pré 7,2 · Montagem 9,1 · Acab 6,0 · Emb 8,0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pico c/ reserva (semana −11)</td>
+<td>65,9 / 58,2 / 56,4 / <strong>81,5</strong> / 52,2 / 53,4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Excesso: produção / demanda 26 sem</td>
+<td><strong>95.139 / 20.793 = 4,6×</strong> (lote = 87% da produção)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Leitura dos "abaixo <code>N_exp</code>": o piso é garantido <strong>no lançamento</strong> (100%) e <strong>reposto em média a cada
+onda</strong> (PAB nacional ≈ 78,6 mil ≈ <code>N_exp</code> total, oscilando 74,3–82,4 mil entre ondas); entre ondas,
+combinados sku × loja ficam abaixo do piso local por até 12 pares (previsto) / 69 pares
+(real, LRS — demanda real concentrada). É KPI de monitoramento, não de aceite; o de aceite é ruptura.</p>
+<h3 id="62-backtest-ancora-demanda-real-gerada-doc-08-54">6.2 Backtest (âncora — demanda real gerada, doc 08 §5.4)</h3>
+<ul>
+<li>"Real" = <code>gerar_demanda_historica(20270101, somente_historicas=False)</code>, coleção 9, semanas 0–15:
+  <strong>15.810 pares</strong> vs previsto 15.683 → <strong>erro +0,8%</strong>.</li>
+<li>O mesmo plano (lote + ondas do previsto) executado contra o real: ruptura 0,35%, máx. deficiência
+  69 pares (LRS), PAB final 74.219 — dentro do comportamento do previsto (sem colapso).</li>
+<li>Por loja (real 0–15): demanda LRS 4.720 · LPR 3.989 · LSP 1.284 · LRJ 487 · LCE 5.330;
+  déficits de exibição LRS 3.109 · LPR 3.453 · LSP 2.685 · LRJ 1.177 · LCE 3.093 sku-loja-semanas.</li>
+<li><strong>Limite:</strong> é âncora do gerador (mesmo modelo que gerou a base), não validação estatística
+  (limitação idêntica à do backtest do Projeto 1, doc 08 risco 1).</li>
+</ul>
+<h3 id="63-criterios-de-aceite-do-modulo-propostos">6.3 Critérios de aceite do módulo (propostos)</h3>
+<ol>
+<li>Prontidão D-7 = 100% (lote ≥ <code>N_exp</code> todo sku × loja) — invariante do contrato.</li>
+<li>Base, 0–25: <strong>zero rupturas</strong> (PAB ≥ 0, todo sku-loja-semana).</li>
+<li>Carga × capacidade: nenhum setor &gt; 100% da capacidade (s/ reserva) em qualquer semana;
+   alertas &gt; 90% c/ reserva reportados.</li>
+<li>Âncora: |real − previsto| 0–15 ≤ 2% (medido: +0,8%).</li>
+<li>Determinismo: replay (2 execuções) → hashes idênticos das saídas.</li>
+</ol>
+<hr />
+<h2 id="7-riscos-e-limitacoes">7. Riscos e limitações</h2>
+<ol>
+<li><strong>Excesso estrutural de estoque (maior risco).</strong> O plano mantém ~78,6 mil pares (≈ <code>N_exp</code> total)
+   na rede durante as 26 semanas → cobertura média 95,2 semanas vs meta 4 (doc 00 §15); produção =
+   4,6× a demanda, 87% vinda do lote D-7, que é dominado pelo piso de exposição (doc 08 §6.3, risco 8).
+   É consequência direta dos parâmetros da base (<code>N_exp</code> 19–44 pares vs demanda esparsa), não do
+   método. KPI "excesso" já exposto (§6.1); decisão de produto em aberto (item 3, §9).</li>
+<li><strong><code>N_seg</code> não mantido na v1 (regra A).</strong> 100% das semanas ficam abaixo do mínimo de segurança;
+   o piso duro é <code>N_exp</code>. A regra B (restaurar <code>N_seg</code>) multiplica a reposição por 5,7×
+   (69.404 pares) — rejeitada na v1 (decisão em aberto 3).</li>
+<li><strong>Cenário <code>+10</code> armazenado fraco</strong> (arredondado do Projeto 1; agregado +2,2% vs +10% nominal).
+   O MPS consome como está; sensibilidade "real" dimensionada (+13,5% na reposição).</li>
+<li><strong><code>matriz_transferencia</code> em fallback</strong> (2 d.u./R$ 25 em todas as 20 linhas, mismatch de códigos
+   RS × LRS) → custo do sinal de remanejamento impreciso até o gerador ser corrigido.</li>
+<li><strong>Canal site ausente</strong> (<code>fracao_site = 0</code>): se o site vender no Projeto 3, a previsão por loja
+   estará inflada na mesma fração (doc 08 gap 3); parâmetro pronto para ajuste.</li>
+<li><strong>Calendário sem feriados</strong> e 16 h-op./dia como parâmetro único (doc 00 §4): picos de utilização
+   podem variar com o calendário real; <code>calendario.py</code> já suporta feriados configuráveis.</li>
+<li><strong>Cauda 16–25 plana</strong> (<code>q̂(15)</code>): superestima demanda no fim do ciclo → super-reposição da cauda
+   (sensibilidade meia-vida 4: reposição −24%, 9.348 pares). Horizonte 16 do Projeto 1 &lt; 26 do MPS
+   (doc 08 risco 7).</li>
+<li><strong>PAB por loja é proxy:</strong> ondas abertas por mix m̂ (maiores restos no módulo); a alocação exata
+   sku × loja × semana de cada onda pode divergir alguns pares do split nacional.</li>
+<li><strong>Capacidade por recurso × 16 h</strong> ignora limites por equipamento (<code>capacidade_*_pares_h</code>) e paradas;
+   v2 pode cruzar com <code>equipamentos</code>/<code>capacidade_setor</code> (doc 01 §4).</li>
+<li><strong>Gap <code>parametros_producao</code></strong> (lote mínimo/múltiplo, doc 01 §2): OPs = quantidade inteira
+    prevista; sem arredondado para múltiplos.</li>
+</ol>
+<hr />
+<h2 id="8-recomendacao-para-dev">8. Recomendação para <code>@dev</code></h2>
+<h3 id="81-estrutura-do-modulo-espelha-srcamethystprevisao">8.1 Estrutura do módulo (espelha <code>src/amethyst/previsao/</code>)</h3>
+<div class="highlight"><pre><span></span><code>src/amethyst/mps/
+  __init__.py
+  config.py      # dataclass MpsParams: seed, colecao_alvo, cenario, horizonte_semanas=26,
+                 #   ondas=(4,8,12,16,20,24), cobertura_alvo_semanas=4, piso="N_exp"|"N_seg",
+                 #   reserva_mto_frac=0.10, alerta_util=0.90, fracao_site=0.0,
+                 #   cauda_16_25="plana"|"meia_vida_4", min_por_semana_recurso=4800,
+                 #   L (None = calcular), folga_liberacao_semanas=1
+  dados.py       # carga do SQLite (via oficial, doc 08 §9.1): previsoes, lote_lancamento,
+                 #   parametros_estoque (local_id = lojas.id!), lojas, recursos_produtivos,
+                 #   tempos_padrao, colecoes, matriz_transferencia; paridade c/ gerador testada
+  calendario.py  # reusa amethyst.calendario: semana w (sem 0 = semana do lançamento, inicia
+                 #   2026-08-31), D-7, fim de expedição por loja (lead d.u.)
+  ondas.py       # PAB nacional por SKU + ondas (regra A/B, §3.4); supr, totais, série PAB
+  nivelamento.py # L (§3.5), semanas de corte, carga × capacidade, picos, alertas
+  lojas.py       # split das ondas por loja (maiores restos, m̂), PAB por loja, KPIs por loja
+  site.py        # fluxo CD (§3.8): PAB site, pico, fracao_site
+  sinais.py      # flags falta_loja / falta_rede (§3.9) c/ lead+custo de matriz_transferencia
+  backtest.py    # âncora (§6.2): gerar_demanda_historica(somente_historicas=False), sem 0–15
+  rodadas.py     # persistência (abaixo) + CSVs data/gerado/mps_*.csv; espelha previsao/rodadas.py
+  cli.py         # python -m amethyst.mps.cli --seed 20270101 --colecao-alvo 9 --cenario base,+10
+</code></pre></div>
+<h3 id="82-novas-tabelas-estender-schema-colunas_tabela-de-dadosbancopy-nao-tocar">8.2 Novas tabelas (estender <code>SCHEMA</code> + <code>COLUNAS_TABELA</code> de <code>dados/banco.py</code>; <strong>não tocar</strong></h3>
+<p>tabelas existentes; padrão de persistência <code>_inserir</code>/<code>_serializar</code> idem <code>previsao/rodadas.py</code>)</p>
+<div class="highlight"><pre><span></span><code><span class="n">mps_planos</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">colecao_alvo_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">data_geracao</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">cenario</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">horizonte_semanas</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<span class="w">    </span><span class="n">parametros_json</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">metricas_json</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">)</span>
+
+<span class="n">mps_linhas</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">plano_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">sku_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">semana</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tipo_demanda</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w">        </span><span class="c1">-- producao_lancamento | producao_reposicao | estoque_site</span>
+<span class="w">                              </span><span class="c1">-- (valores do doc 01 §4, estendidos p/ produção)</span>
+<span class="w">    </span><span class="n">loja_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w">          </span><span class="c1">-- NULL quando nacional (producao_*)</span>
+<span class="w">    </span><span class="n">quantidade_planejada</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">data_necessidade</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">op_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">)</span>
+
+<span class="n">mps_carga_setor</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">plano_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">setor</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">semana</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<span class="w">    </span><span class="n">minutos_capacidade</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">minutos_carregados</span><span class="w"> </span><span class="nb">REAL</span><span class="p">,</span><span class="w"> </span><span class="n">utilizacao_pct</span><span class="w"> </span><span class="nb">REAL</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">)</span>
+
+<span class="n">necessidades_producao</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">origem_tipo</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w">   </span><span class="c1">-- 'mps' | 'pedido'</span>
+<span class="w">    </span><span class="n">origem_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w">                          </span><span class="c1">-- mps_planos.id</span>
+<span class="w">    </span><span class="n">sku_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">quantidade</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">data_necessidade</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">prioridade</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w">                         </span><span class="c1">-- 1 = lote (D-7) | 2 = ondas (por semana)</span>
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">op_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>capacidade_setor</code> (doc 01 §4): <strong>derivada</strong> (<code>recursos_produtivos</code> × <code>min_por_semana_recurso</code>), sem
+  tabela na v1 (materializar como view em v2, se necessário ao BI).</li>
+<li><code>op_id</code> reservado: quando <code>ordens_producao</code> (doc 01 §6) for materializada, os tipos
+  <code>mps_lancamento</code>/<code>mps_reposicao</code>/<code>mps_estoque_site</code> correspondem a <code>tipo_demanda</code>.</li>
+<li>Saídas p/ o sequenciador (doc 02): <code>necessidades_producao</code> com quantidade,
+  <code>data_necessidade</code> (semana de chegada ao CD) e <code>prioridade</code>.</li>
+</ul>
+<h3 id="83-entradas-saidas">8.3 Entradas / saídas</h3>
+<ul>
+<li><strong>Entradas:</strong> <code>seed</code> (default <code>20270101</code>), <code>colecao_alvo</code> (default: primeira <code>eh_historica = 0</code>
+  → 9), <code>cenario</code> (<code>base</code>, <code>+10</code>), <code>MpsParams</code> (overrides registrados em <code>parametros_json</code>).</li>
+<li><strong>Saídas:</strong> <code>mps_planos</code> (auditoria), <code>mps_linhas</code>, <code>mps_carga_setor</code>, <code>necessidades_producao</code>,
+  KPIs em <code>metricas_json</code>, CSVs <code>data/gerado/mps_*.csv</code>, relatório Markdown opcional (padrão doc 08 §8.6).</li>
+</ul>
+<h3 id="84-determinismo-espelha-doc-08-84">8.4 Determinismo (espelha doc 08 §8.4)</h3>
+<ul>
+<li><strong>Proibido <code>random</code>/<code>numpy.random</code></strong> no pacote <code>mps</code> (teste de grep/import).</li>
+<li>Empates por chaves estáveis (<code>semana</code>, <code>sku_id</code>, <code>loja_id</code>); arredondamento apenas no estágio final
+  (quantidades de OP inteiras).</li>
+<li>Teste de replay: 2 execuções completas → hashes iguais das saídas serializadas.</li>
+</ul>
+<h3 id="85-testes-pytest-pythonpathsrc">8.5 Testes (pytest, <code>pythonpath=src</code>)</h3>
+<ul>
+<li><strong>Unitários:</strong> ondas (fórmula do supr em caso minúsculo à mão; conservação; piso duro);
+  nivelamento (fórmula de L; L=6 → inviável → alerta; L=7 → alerta único Montagem 93,1% c/ reserva);
+  carga (min = pares × min/par + OPs × fixo/OP, mix 26 sem); calendário (D-7 = 2026-08-25; semana de
+  expedição por loja); KPIs (caso minúsculo à mão).</li>
+<li><strong>Integração:</strong> execução completa (base, seed 20270101, coleção 9, L=8) com valores esperados deste
+  doc: lote 82.904 · ondas 2.509/2.572/2.044/2.044/2.044/1.022 = 12.235 · produção 95.139 ·
+  3.444 OPs · sem alertas (pico Montagem 81,5% c/ reserva) · D-7 100% · ruptura 0 ·
+  PAB final 74.346 (previsto).</li>
+<li><strong>Propriedades (todas as rodadas):</strong> PAB ≥ 0 na base (todo sku-loja-semana);
+  Σ_loja <code>mps_linhas</code> (reposicao, sku, semana) = linha nacional (producao_reposicao);
+  produção total = lote + reposição; lote ≥ <code>N_exp</code> em todo sku/loja; determinismo (replay).</li>
+<li><strong>Aceite</strong> (marcado <code>acceptance</code>): critérios 1–5 do §6.3.</li>
+<li>CI: <code>ruff</code> (line-length 100) + <code>pytest</code> já existem; Python 3.12; sem novas dependências
+  (v1 usa só stdlib + pandas/numpy; CP-SAT v2 entra pela extra <code>[solver]</code> existente).</li>
+</ul>
+<hr />
+<h2 id="9-decisoes-em-aberto-dono-do-produto">9. Decisões em aberto (dono do produto)</h2>
+<ol>
+<li><strong>Reserva MTO:</strong> 10% adotado como parâmetro — confirmar valor e granularidade (global vs por
+   setor); não está na base (doc 00 §6 o cita como "parâmetro de capacidade").</li>
+<li><strong>Nivelamento padrão:</strong> L=8 (recomendado; pico 81,5% c/ reserva; corte a partir de 2026-06-15)
+   vs L=7 (mínimo viável; alerta 93,1% em Montagem; corte a partir de 2026-06-22) + <code>folga_liberacao_semanas</code>.</li>
+<li><strong>Piso das ondas:</strong> regra A (<code>N_exp</code>, v1; 12.235 pares) vs regra B (<code>N_seg</code>; 69.404 pares) — e o
+   <strong>excesso estrutural</strong> (§7.1): manter piso/produção atuais (95,1 mil pares, 4,6× demanda) ou
+   reduzir mínimos de exposição (doc 08 §9, item 5).</li>
+<li><strong>Janelas de reposição:</strong> fixas a cada 4 semanas (v1) vs min–max dinâmico por sku-loja (v2).</li>
+<li><strong>Cauda 16–25:</strong> plana (v1) vs decaimento (meia-vida 4; reposição −24%).</li>
+<li><strong><code>fracao_site</code>:</strong> 0 (v1) — definir com o Projeto 3 (site vende no lançamento?).</li>
+<li><strong><code>parametros_producao</code></strong> (lote mínimo/múltiplo, doc 01 §2): criar (tabela + gerador) ou manter
+   OP = quantidade inteira (v1).</li>
+<li><strong>Cenário <code>+10</code>:</strong> aceitar o armazenado (fraco, +2,2%) ou regerar no Projeto 1 com fator no agregado.</li>
+<li><strong><code>matriz_transferencia</code>:</strong> corrigir o gerador (códigos RS × LRS) para sair do fallback 2 d.u./R$ 25.</li>
+</ol>
+<h3 id="91-registro-de-decisoes-dono-do-produto">9.1 Registro de decisões (dono do produto)</h3>
+<ul>
+<li><strong>24/12/2026 — defaults v1 adotados</strong> (todos reversíveis via <code>MpsParams</code>, registrados
+  em <code>parametros_json</code>): nivelamento <strong>L=8</strong> (item 2; pico c/ reserva 81,5–81,6%,
+  corte desde 2026-06-15); piso das ondas <strong>regra A</strong> (<code>N_exp</code>, item 3); <strong>cauda plana</strong>
+  nas semanas 16–25 (item 5); reserva MTO <strong>10%</strong> e alerta <strong>90%</strong> (item 1);
+  <strong><code>fracao_site = 0</code></strong> (item 6, a definir no Projeto 3); <strong>OP = quantidade inteira</strong>
+  (item 7); <strong>heurística determinística</strong> na v1, CP-SAT adiado para a v2 (§4.3).
+  Itens 4 (janelas fixas), 8 (+10 armazenado) e 9 (matriz de transferência) seguem
+  em aberto como registrados no §9.</li>
+<li><strong>24/12/2026 — aceite da implementação</strong> (módulo <code>src/amethyst/mps/</code>; testes
+  <code>test_mps_unitarios/integracao/aceite.py</code>): os valores nacionais batem <strong>exatamente</strong>
+  com as medições deste doc (lote 82.904 · ondas 12.235 · produção 95.139 ·
+  3.444 OPs · D-7 100% · ruptura 0 · PAB final 74.346 · âncora +0,81% ·
+  +10 → 12.588/95.492). Critérios 1–5 do §6.3 <strong>passam</strong> (sem xfail — diferente do
+  Projeto 1). Deltas documentados: o módulo usa o <strong>mix por janela</strong> da previsão
+  (§3.7), enquanto a simulação deste doc usou m̂ fixo — o PAB por loja desloca
+  (ex.: LSP +1.106 pares) preservando o total (74.346); pico de Montagem 81,6%
+  (vs. 81,5%); ruptura real da âncora 286 sku-loja-semanas (vs. 139 na simulação),
+  deficiência máxima 69 pares (LRS) — mesma ordem de grandeza, KPIs de monitoramento.</li>
+</ul>
+<hr />
+<h2 id="apendice-reproducibilidade">Apêndice — Reproducibilidade</h2>
+<ul>
+<li>Scripts de inspeção/cálculo (somente leitura do DB): <code>$env:TEMP\opencode\mps_pab.py</code> (metodologia
+  completa: calendário, ondas, nivelamento, cenários, CD, PAB por loja, backtest), <code>mps_final.py</code>
+  (prontidão D-7 e rupturas), <code>chk_lote.py</code> (fórmula do lote), <code>chk_local.py</code> (mapeamento
+  <code>local_id</code>), <code>check_cenario.py</code> (fator do <code>+10</code> por SKU).</li>
+<li>Rerun: <code>$env:PYTHONPATH="&lt;repo&gt;\src"; &amp; .\.venv\Scripts\python -X utf8 mps_pab.py</code>
+  (saída: <code>mps_pab_out.txt</code>).</li>
+<li>DB inspecionado: <code>data/amethyst.db</code> (seed 20270101; 19 tabelas do <code>SCHEMA</code>; sem <code>mps_*</code>).</li>
+<li>Convenções pandas 4.x batidas durante a inspeção (p/ referência): <code>DataFrame(index=, columns=,
+  dtype=float)</code> inicia com NaN (usar <code>.fillna(0)</code>); <code>Series × dict</code> não suportado (usar
+  <code>pd.Series(dict)</code>); <code>MultiIndex.isin</code> exige tuplas (usar <code>get_level_values</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

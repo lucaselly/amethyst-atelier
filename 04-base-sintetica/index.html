@@ -643,6 +643,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-mps-abastecimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPS e abastecimento da rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -736,7 +763,8 @@
 <h1 id="base-sintetica-cadastros-e-frota">Base sintética: cadastros e frota</h1>
 <p>Status: <strong>base 100% concluída</strong> — cadastros, frota, demanda histórica, vendas,
 parâmetros de estoque, tempos-padrão, roteiros e carga SQLite (loader canônico
-<code>carregar_base</code>). Previsão de coleções (Projeto 1): docs/08.</p>
+<code>carregar_base</code>). Previsão de coleções (Projeto 1): docs/08. MPS e abastecimento
+(Projeto 2): docs/10.</p>
 <p>Todos os dados são <strong>fictícios</strong>, gerados com <strong>seed fixa</strong> (<code>20270101</code> por
 padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</p>
 <h2 id="1-o-que-ja-e-gerado">1. O que já é gerado</h2>
@@ -829,6 +857,11 @@ padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</
 <td>Rodadas de previsão, previsiones e métricas de backtest</td>
 <td>Geradas pela CLI de previsão (docs/08)</td>
 </tr>
+<tr>
+<td><code>mps_planos</code> / <code>mps_linhas</code> / <code>mps_carga_setor</code> / <code>necessidades_producao</code></td>
+<td>Planos MPS (auditoria), linhas de produção por semana, carga × capacidade por setor e necessidades do sequenciador</td>
+<td>Geradas pela CLI do MPS (docs/10)</td>
+</tr>
 </tbody>
 </table>
 <h2 id="2-regras-de-negocio-ja-implementadas-em-codigo">2. Regras de negócio já implementadas em código</h2>
@@ -906,9 +939,11 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
 <li>~~Tempos-padrão e roteiros por referência~~ — entregues: <code>tempos_padrao</code> e
    <code>roteiro_operacoes</code>.</li>
 <li>~~Carga SQLite com dicionário de dados definitivo~~ — entregue: <code>carregar_base</code>
-   (19 tabelas); este documento é o dicionário.</li>
+   (23 tabelas); este documento é o dicionário.</li>
 <li>Previsão de coleções (Projeto 1): ver docs/08 — tabelas <code>previsao_rodadas</code>,
    <code>previsoes</code> e <code>previsao_backtest</code>.</li>
+<li>MPS e abastecimento da rede (Projeto 2): ver docs/10 — tabelas <code>mps_planos</code>,
+   <code>mps_linhas</code>, <code>mps_carga_setor</code> e <code>necessidades_producao</code>.</li>
 </ol>
 
 
