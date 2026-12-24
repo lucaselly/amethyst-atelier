@@ -47,6 +47,7 @@ plugins:
 
 nav:
   - Início: index.md
+  - Visão geral do projeto: 09-visao-geral.md
   - Especificação funcional: 00-especificacao.md
   - Modelo de dados: 01-modelo-dados.md
   - Sequenciamento contínuo: 02-sequenciamento-continuo.md
