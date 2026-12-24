@@ -1,0 +1,1975 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="../02-sequenciamento-continuo/">
+      
+      
+        <link rel="next" href="../04-base-sintetica/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Estudo de equipamentos e talões - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#estudo-equipamentos-por-setor-carona-no-corte-e-granularidade-dos-taloes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Estudo de equipamentos e talões
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-especificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-modelo-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sequenciamento-continuo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-perguntas-que-este-estudo-precisa-responder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Perguntas que este estudo precisa responder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-o-que-a-literatura-e-a-pratica-do-setor-mostram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. O que a literatura e a prática do setor mostram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. O que a literatura e a prática do setor mostram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-bundle-lote-de-transferencia-e-controle-de-fluxo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Bundle (lote de transferência) e controle de fluxo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-lot-streaming-e-tamanho-de-lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Lot streaming e tamanho de lote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-equipamentos-e-capacidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Equipamentos e capacidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-frota-proposta-para-a-amethyst-atelier-base-sintetica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Frota proposta para a Amethyst Atelier (base sintética)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Frota proposta para a Amethyst Atelier (base sintética)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Corte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-costura-gargalo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Costura (gargalo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-pre-montagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Pré-montagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-montagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Montagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-acabamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Acabamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-embalagemexpedicao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Embalagem/Expedição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-como-a-frota-entra-no-modelo-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Como a frota entra no modelo de dados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estudo-da-carona-hipoteses-e-desenho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estudo da carona: hipóteses e desenho
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Estudo da carona: hipóteses e desenho">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-hipoteses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Hipóteses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-o-que-sera-comparado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 O que será comparado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-regra-operacional-proposta-a-validar-no-experimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Regra operacional proposta (a validar no experimento)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-estudo-dos-taloes-granularidade-de-emissao-e-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Estudo dos talões: granularidade de emissão e leitura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Estudo dos talões: granularidade de emissão e leitura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-quatro-unidades-que-nao-devem-ser-confundidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Quatro unidades que não devem ser confundidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-alternativas-para-o-talao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Alternativas para o talão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-recomendacao-preliminar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Recomendação preliminar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-o-caso-dos-20-pares-de-bota-preta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 O caso dos 20 pares de bota preta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-impactos-no-modelo-de-dados-e-nos-documentos-se-aprovado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Impactos no modelo de dados e nos documentos (se aprovado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-plano-de-execucao-do-estudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Plano de execução do estudo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-decisao-recomendada-e-validada-23122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Decisão recomendada e validada (23/12/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-perguntas-que-este-estudo-precisa-responder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Perguntas que este estudo precisa responder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-o-que-a-literatura-e-a-pratica-do-setor-mostram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. O que a literatura e a prática do setor mostram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. O que a literatura e a prática do setor mostram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-bundle-lote-de-transferencia-e-controle-de-fluxo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Bundle (lote de transferência) e controle de fluxo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-lot-streaming-e-tamanho-de-lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Lot streaming e tamanho de lote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-equipamentos-e-capacidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Equipamentos e capacidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-frota-proposta-para-a-amethyst-atelier-base-sintetica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Frota proposta para a Amethyst Atelier (base sintética)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Frota proposta para a Amethyst Atelier (base sintética)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Corte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-costura-gargalo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Costura (gargalo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-pre-montagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Pré-montagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-montagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Montagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-acabamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Acabamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-embalagemexpedicao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Embalagem/Expedição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-como-a-frota-entra-no-modelo-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Como a frota entra no modelo de dados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estudo-da-carona-hipoteses-e-desenho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estudo da carona: hipóteses e desenho
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Estudo da carona: hipóteses e desenho">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-hipoteses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Hipóteses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-o-que-sera-comparado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 O que será comparado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-regra-operacional-proposta-a-validar-no-experimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Regra operacional proposta (a validar no experimento)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-estudo-dos-taloes-granularidade-de-emissao-e-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Estudo dos talões: granularidade de emissão e leitura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Estudo dos talões: granularidade de emissão e leitura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-quatro-unidades-que-nao-devem-ser-confundidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Quatro unidades que não devem ser confundidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-alternativas-para-o-talao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Alternativas para o talão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-recomendacao-preliminar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Recomendação preliminar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-o-caso-dos-20-pares-de-bota-preta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 O caso dos 20 pares de bota preta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-impactos-no-modelo-de-dados-e-nos-documentos-se-aprovado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Impactos no modelo de dados e nos documentos (se aprovado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-plano-de-execucao-do-estudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Plano de execução do estudo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-decisao-recomendada-e-validada-23122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Decisão recomendada e validada (23/12/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="estudo-equipamentos-por-setor-carona-no-corte-e-granularidade-dos-taloes">Estudo: equipamentos por setor, carona no corte e granularidade dos talões</h1>
+<p>Status: <strong>recomendações validadas em 23/12/2026</strong> (seção 7). As hipóteses e os
+desenhos de experimento abaixo serão testados no simulador para a calibração fina
+(política de carona P0–P3, margem da janela, tamanho do bundle); as premissas
+provisórias de "mesa de corte única" e "um QR por OP" foram substituídas pelo bloco
+aberto por recurso e pelo talão híbrido (OP + bundles) em
+<a href="../02-sequenciamento-continuo/">Sequenciamento contínuo</a>.</p>
+<h2 id="1-perguntas-que-este-estudo-precisa-responder">1. Perguntas que este estudo precisa responder</h2>
+<ol>
+<li><strong>Frota:</strong> quais equipamentos existem em cada setor, em que quantidade, com que
+   capacidade e compatibilidade com cada família de produto?</li>
+<li><strong>Carona:</strong> em que condições vale a pena inserir uma nova OP no bloco de corte
+   aberto, e em qual recurso (CNC, balancim etc.)? Quando a carona ajuda (menos setup,
+   menos troca de material, SLA melhor) e quando atrapalha (fila, atraso, retrabalho)?</li>
+<li><strong>Talões:</strong> qual a granularidade certa de emissão e leitura — um talão por OP,
+   um por lote de transferência (<em>bundle</em>) ou um por par? Como equilibrar controle de
+   fluxo, custo de impressão/leitura e simplicidade operacional?</li>
+</ol>
+<h2 id="2-o-que-a-literatura-e-a-pratica-do-setor-mostram">2. O que a literatura e a prática do setor mostram</h2>
+<blockquote>
+<p>Nível de evidência: parte das fontes é acadêmica (revisada por pares) e parte é
+prática de setor (fornecedores e conteúdo técnico). As fontes de prática orientam o
+desenho; as acadêmicas sustentam os mecanismos. Nenhum número de fornecedor será
+tratado como verdade absoluta — as capacidades serão calibráveis na base sintética.</p>
+</blockquote>
+<h3 id="21-bundle-lote-de-transferencia-e-controle-de-fluxo">2.1 Bundle (lote de transferência) e controle de fluxo</h3>
+<ul>
+<li>Na prática do calçado, os componentes cortados são agrupados em <strong>bundles</strong> com
+  segregação rígida por tamanho; cada bundle leva uma identificação (tamanho, estilo,
+  cor, quantidade, lote de corte) e os tamanhos não devem ser misturados [1][2]. O
+  tamanho típico citado para calçado é <strong>6 ou 12 pares por bundle</strong>, ajustado ao
+  estilo e à capacidade da linha de costura; para peças de vestuário, a referência é
+  15–30 peças [1][3].</li>
+<li>Sistemas de WIP no calçado usam <strong>romaneios/talões de corte e cartões de trabalho
+  com código de barras/QR</strong>, com leitura de entrada e saída em cada departamento,
+  registrando aceitos e rejeitados por tamanho [2]. O <em>cutting slip</em> (talão de corte)
+  é gerado a partir do pedido e <strong>pode misturar tamanhos na proporção da grade</strong>, e
+  ainda pode ser desdobrado por componente/seção (cabedal, forro, sintético); já o
+  <em>job ticket</em> que segue com o bundle costuma carregar <strong>um tamanho</strong> [2]. Essa
+  separação entre "documento do pedido, com grade" e "documento do lote, com um
+  tamanho" é a mesma lógica do modelo híbrido proposto na seção 5. As leituras
+  permitem ver onde os pares estão, quanto tempo estão parados e onde há refugo.</li>
+<li>O <strong>Sistema de Produção em Lotes</strong> é o modelo tradicional de produção em massa;
+  sistemas de produção unitária (<em>Unit Production System</em>) foram adotados em contextos
+  de personalização em massa, com outro trade-off de controle e flexibilidade [8].</li>
+<li>A produção por <strong>fluxo contínuo em peça única</strong> (<em>one-piece flow</em>) reduz WIP e
+  espera, mas o próprio Lean Institute reconhece o fluxo em <strong>lotes pequenos e
+  consistentes</strong> como alternativa prática quando a peça única não é viável [9].</li>
+</ul>
+<h3 id="22-lot-streaming-e-tamanho-de-lote">2.2 Lot streaming e tamanho de lote</h3>
+<ul>
+<li><em>Lot streaming</em> é dividir um lote de produção em sublotes menores para que
+  operações de etapas diferentes se sobreponham no tempo. A revisão de Chang e Chiu
+  (2005) consolida o campo e mostra o trade-off: sublotes menores aceleram o fluxo e
+  reduzem WIP, mas aumentam manuseio, setups e coordenação [4].</li>
+<li>Simulações do sistema de bundle progressivo em vestuário já eram usadas nos anos
+  1990 para estudar equilíbrio de linha, variabilidade de operadores e falhas [5].</li>
+<li>No estudo de Bongomin <em>et al.</em> (2020), <strong>tamanho de bundle</strong>, política de liberação
+  de ordens, atribuição de tarefas, número de máquinas e ajudantes foram testados em
+  conjunto numa linha de calças; o melhor conjunto de fatores elevou o throughput em
+  28,6% [6]. O resultado não é "bundle pequeno sempre ganha"; mostra que o tamanho de
+  lote precisa ser calibrado junto com o resto do sistema, preferencialmente por
+  simulação.</li>
+<li>Para calçado, Moreira (2021) propõe dimensionamento de lotes para equilibrar a
+  produção ao longo das semanas em uma empresa de calçados de segurança, citando a
+  necessidade de linhas flexíveis para pedidos de tamanhos variados [7].</li>
+</ul>
+<h3 id="23-equipamentos-e-capacidade">2.3 Equipamentos e capacidade</h3>
+<ul>
+<li>O guia de fornecedor BSM India dá ordens de grandeza de capacidade por
+  equipamento: prensa hidráulica de corte 80–120 pares/h, corte CNC 200–350 pares/h,
+  costura industrial manual 15–25 pares/h/operador, montagem (lasting) 120–180
+  pares/h, prensa de solado 150–250 pares/h, acabamento manual 200–300 pares/h [10].
+  São valores de catálogo, para um conjunto específico de operações; não dá para
+  transportá-los direto para uma linha de couro com muitas operações de costura por
+  par.</li>
+<li>A Tenghong descreve a frota típica por etapa (corte: prensas hidráulicas, braço
+  oscilante, cabeça viajante, sistemas automáticos; preparação do cabedal: chanfro,
+  dobra, puncionamento, ilhoses; montagem: biqueira, laterais, calcanhar,
+  aquecimento/resfriamento; solagem: escovação, colagem, ativação, montagem e prensa
+  de solado; acabamento: polimento, limpeza, revisão) e reforça que a escolha é por
+  <strong>processo</strong>, não por máquina isolada [11].</li>
+<li>Consequência para o nosso modelo: capacidade por setor é a soma de recursos com
+  compatibilidades diferentes; um setor não é um recurso único. A carona no corte só
+  faz sentido se o bloco aberto for rastreado <strong>por recurso compatível</strong> (ex.: CNC 1,
+  CNC 2, balancim 1, balancim 2), e não apenas por "Corte".</li>
+</ul>
+<h2 id="3-frota-proposta-para-a-amethyst-atelier-base-sintetica">3. Frota proposta para a Amethyst Atelier (base sintética)</h2>
+<p>Premissas: fábrica em Ivoti/RS, 2 turnos de 8h, produtos femininos em couro, mix de 7
+categorias, grade 33–40, volume de referência de 300–450 pares/dia (a calibrar). A
+frota é uma <strong>proposta inicial</strong>; quantidades e capacidades vão para o dicionário de
+dados e podem ser ajustadas por cenário.</p>
+<h3 id="31-corte">3.1 Corte</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Compatibilidade</th>
+<th>Capacidade nominal (modelo)</th>
+<th>Setup / troca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema de Corte Automático Comelz CT-M (mesa CNC com faca oscilante e nesting ótico)</td>
+<td style="text-align: right;">2</td>
+<td>Corte digital de cabedais em couro liso, camurça e envernizado, forros e reforços</td>
+<td>Cabedal das 7 categorias; peças complexas com alta otimização de aproveitamento (nesting)</td>
+<td>50–70 pares/h por máquina (valor efetivo considerando o conjunto completo de peças do cabedal e posicionamento de peles)</td>
+<td>Troca de material/cor (peles): 10–15 min; troca de programa/referência (arquivo digital): 2–3 min; sem faca física</td>
+</tr>
+<tr>
+<td>Balancim com Ponte Hidráulica 20 Toneladas Westman</td>
+<td style="text-align: right;">2</td>
+<td>Corte de componentes pesados, solas, palmilhas, contrafortes e tiras usando facas de corte</td>
+<td>Componentes estruturais e solados; materiais espessos (couro sola, borracha, EVA)</td>
+<td>45–60 pares/h equivalente por OP (maior força e estabilidade de corte em ponte com faca acoplada)</td>
+<td>Troca de faca de corte: 3–5 min; ajuste de pressão/curso: 5 min; troca de material: 5–10 min; exige gaveta de facas ferramental</td>
+</tr>
+<tr>
+<td>Máquina de chanfro/desbaste (skiving)</td>
+<td style="text-align: right;">2</td>
+<td>Afinar bordas de couro antes da costura</td>
+<td>Cabedais e forros que exigem dobra/união</td>
+<td>25–35 pares/h</td>
+<td>Troca de material/cor e ajuste: 5–10 min</td>
+</tr>
+<tr>
+<td>Mesa de conferência e classificação de peças</td>
+<td style="text-align: right;">2</td>
+<td>Conferir tamanho, qualidade e separar por lote</td>
+<td>Todos</td>
+<td>30–40 pares/h (manual)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Observações de modelagem:</p>
+<ul>
+<li>O corte do cabedal (CNC) e o corte de componentes menores (balancim) podem ser
+  <strong>suboperações paralelas</strong> do setor Corte, ambas precedendo a Costura; o chanfro
+  entra onde o roteiro da referência exigir. O roteiro por referência passa a dizer
+  quais suboperações existem, em que recurso podem rodar e por quanto tempo.</li>
+<li>O CNC tem troca de material/cor como setup caro e troca de referência barata; o
+  balancim tem troca de faca como setup intermediário (e exige ferramental). Isso
+  muda a inferência de "bloco": no CNC, a carona de outra referência no mesmo
+  material/cor é barata; no balancim, depende de a faca estar disponível e do tempo de
+  troca.</li>
+<li>Um modelo de "bloco aberto por recurso" (não por setor) é a hipótese a testar.</li>
+</ul>
+<p><strong>Checagem de ordem de grandeza (16h/dia; demanda de referência de 400 pares/dia):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Capacidade diária (qtd × pares/h × 16h)</th>
+<th style="text-align: right;">Utilização a 400 pares/dia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comelz CT-M (2)</td>
+<td>1.600–2.240 pares/dia</td>
+<td style="text-align: right;">18–25%</td>
+</tr>
+<tr>
+<td>Balancim Westman 20T (2)</td>
+<td>1.440–1.920 pares/dia</td>
+<td style="text-align: right;">21–28%</td>
+</tr>
+<tr>
+<td>Chanfro (2)</td>
+<td>800–1.120 pares/dia</td>
+<td style="text-align: right;">36–50%</td>
+</tr>
+<tr>
+<td>Mesa de conferência (2)</td>
+<td>960–1.280 pares/dia</td>
+<td style="text-align: right;">31–42%</td>
+</tr>
+</tbody>
+</table>
+<p>O Corte tem folga de capacidade na operação normal — o que é coerente com o desenho
+(Costura como gargalo). Por isso, na frota base, a carona é uma decisão de <strong>setup,
+perda de material e janela de tempo</strong>, não de capacidade. Capacidade de corte só
+aperta em cenários de estresse (parada de um recurso, turno reduzido ou mix mais
+dependente de faca), que entram no experimento da seção 4.2. As capacidades são
+calibráveis e serão verificadas contra o lead time de 2 dias úteis no simulador.</p>
+<h3 id="32-costura-gargalo">3.2 Costura (gargalo)</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Capacidade nominal (modelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reta plana (lockstitch)</td>
+<td style="text-align: right;">6</td>
+<td>Pesponto de forro, união de componentes planos</td>
+<td>20–25 pares/h por operação</td>
+</tr>
+<tr>
+<td>Pós-leito 1 agulha</td>
+<td style="text-align: right;">6</td>
+<td>Costura de cabedal em superfícies curvas/estruturadas</td>
+<td>18–24 pares/h por operação</td>
+</tr>
+<tr>
+<td>Pós-leito 2 agulhas</td>
+<td style="text-align: right;">2</td>
+<td>Pesponto duplo, enfeites e reforços</td>
+<td>15–20 pares/h por operação</td>
+</tr>
+<tr>
+<td>Zigue-zague</td>
+<td style="text-align: right;">2</td>
+<td>União elástica/acabamento de bordas</td>
+<td>18–22 pares/h por operação</td>
+</tr>
+<tr>
+<td>Interloque/coladeira</td>
+<td style="text-align: right;">2</td>
+<td>Forros e partes que exigem sobreposição de borda</td>
+<td>20–25 pares/h por operação</td>
+</tr>
+<tr>
+<td>Mesas de apoio manual (marcar, colar, revisar)</td>
+<td style="text-align: right;">2</td>
+<td>Apoio às operações de costura</td>
+<td>25–30 pares/h</td>
+</tr>
+</tbody>
+</table>
+<p>Capacidade agregada alvo: <strong>350–400 pares/dia</strong> em 2 turnos, com 18 máquinas de
+costura (6+6+2+2+2; mais 2 mesas de apoio manual, total de 20 recursos no setor) e
+eficiência média de 75–80%. Em números: 18 × 16h × 60 min × 0,78 ≈ <strong>13.500
+minutos-máquina/dia</strong>; para 350–400 pares/dia, o conteúdo de trabalho de costura por
+par fica em <strong>34–38 min</strong> (cerca de 10–14 operações de costura de 2,5–3,5 min por
+par, conforme a categoria). A carga real de costura por par será calibrada por
+categoria (ex.: sapatilha menos operações; bota com elástico ou solado mais
+operações) de modo que a Costura seja o gargalo e ainda assim o lead time de 2 dias
+úteis sem fila seja factível. A Costura é o gargalo do modelo por decisão de
+projeto, não por acidente.</p>
+<h3 id="33-pre-montagem">3.3 Pré-montagem</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Capacidade nominal (modelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estação de colagem de contraforte/biqueira (com aplicador)</td>
+<td style="text-align: right;">2</td>
+<td>Reforços e preparação do cabedal</td>
+<td>40–60 pares/h</td>
+</tr>
+<tr>
+<td>Forno de ativação de adesivo</td>
+<td style="text-align: right;">1</td>
+<td>Ativação térmica antes da montagem</td>
+<td>60–80 pares/h</td>
+</tr>
+<tr>
+<td>Máquina de lixar/escovar bordas (rebarbadeira)</td>
+<td style="text-align: right;">2</td>
+<td>Regularizar bordas e preparar aderência</td>
+<td>35–50 pares/h</td>
+</tr>
+<tr>
+<td>Mesas de preparação manual</td>
+<td style="text-align: right;">2</td>
+<td>Vincar, revisar, posicionar peças</td>
+<td>35–45 pares/h</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-montagem">3.4 Montagem</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Capacidade nominal (modelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Máquina de montagem de biqueira (toe lasting)</td>
+<td style="text-align: right;">1</td>
+<td>Puxar e fixar cabedal na forma</td>
+<td>55–75 pares/h</td>
+</tr>
+<tr>
+<td>Máquina de montagem de calcanhar/laterais (heel/side lasting)</td>
+<td style="text-align: right;">1</td>
+<td>Fixar calcanhar e laterais</td>
+<td>55–75 pares/h</td>
+</tr>
+<tr>
+<td>Prensa de solado (hidráulica)</td>
+<td style="text-align: right;">2</td>
+<td>Colar e prensar solado</td>
+<td>50–70 pares/h cada</td>
+</tr>
+<tr>
+<td>Forno de ativação / túnel de resfriamento</td>
+<td style="text-align: right;">1+1</td>
+<td>Ativar adesivo e estabilizar</td>
+<td>60–80 pares/h</td>
+</tr>
+<tr>
+<td>Mesa de colocação de palmilha/apoio</td>
+<td style="text-align: right;">2</td>
+<td>Apoio manual</td>
+<td>50–60 pares/h</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-acabamento">3.5 Acabamento</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Capacidade nominal (modelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estação de lixamento e polimento de solas/bordas</td>
+<td style="text-align: right;">2</td>
+<td>Acabamento mecânico</td>
+<td>40–55 pares/h</td>
+</tr>
+<tr>
+<td>Máquina de escovação/limpeza</td>
+<td style="text-align: right;">1</td>
+<td>Limpeza final</td>
+<td>60–80 pares/h</td>
+</tr>
+<tr>
+<td>Cabine de acabamento/spray</td>
+<td style="text-align: right;">1</td>
+<td>Correções de cor e proteção</td>
+<td>45–60 pares/h</td>
+</tr>
+<tr>
+<td>Mesas de controle visual</td>
+<td style="text-align: right;">2</td>
+<td>Inspeção e pequenos reparos</td>
+<td>50–65 pares/h</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-embalagemexpedicao">3.6 Embalagem/Expedição</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Uso principal</th>
+<th>Capacidade nominal (modelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bancada de embalagem</td>
+<td style="text-align: right;">2</td>
+<td>Caixa, papel, etiqueta, lacre</td>
+<td>60–80 pares/h cada</td>
+</tr>
+<tr>
+<td>Esteira de conferência e pesagem</td>
+<td style="text-align: right;">1</td>
+<td>Conferir OP/pedido e conferir códigos</td>
+<td>70–90 pares/h</td>
+</tr>
+<tr>
+<td>Estação de expedição/coleta</td>
+<td style="text-align: right;">1</td>
+<td>Consolidar caixas, gerar romaneio e liberar coleta</td>
+<td>80–100 pares/h</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37-como-a-frota-entra-no-modelo-de-dados">3.7 Como a frota entra no modelo de dados</h3>
+<ul>
+<li><code>equipamentos</code>: tipo/modelo de máquina, setor, quantidade, capacidade nominal e
+  atributos (mesa, faca, nesting, etc.).</li>
+<li><code>equipamento_operacoes</code>: quais operações cada tipo de equipamento pode executar,
+  para quais categorias/referências, com minutos por par e tempo fixo.</li>
+<li><code>recursos_produtivos</code>: as unidades físicas (ex.: <code>CNC-01</code>, <code>CNC-02</code>, <code>BAL-01</code>,
+  <code>BAL-02</code>), para que o sequenciador escolha o recurso e a leitura de QR registre em
+  qual máquina o lote foi processado.</li>
+<li><code>roteiro_operacoes</code>: por referência/categoria, a sequência de operações e recursos
+  elegíveis; o setor passa a ser uma visão agregada dos recursos.</li>
+</ul>
+<h2 id="4-estudo-da-carona-hipoteses-e-desenho">4. Estudo da carona: hipóteses e desenho</h2>
+<h3 id="41-hipoteses">4.1 Hipóteses</h3>
+<ul>
+<li><strong>H1:</strong> com a mesma janela de tempo e sem atrasar OPs liberadas/críticas, inserir
+  uma OP compatível no bloco aberto reduz trocas de material/cor e minutos de setup
+  por par, especialmente quando a OP candidata é pequena (MTO).</li>
+<li><strong>H2:</strong> o ganho é maior quando o pedido compatível chega <strong>antes</strong> de o bloco
+  fechar; com o fechamento preguiçoso, quanto mais longo o bloco, maior a chance de
+  carona, mas maior o risco de atrasar a próxima configuração.</li>
+<li><strong>H3:</strong> a carona em recurso diferente do previsto (ex.: usar balancim em vez de CNC
+  para uma peça compatível) só compensa se o roteiro permitir e se o recurso
+  alternativo estiver ocioso; senão, aumenta fila.</li>
+<li><strong>H4:</strong> carona sem limite de janela ou sem proteção de OPs críticas aumenta o
+  atraso de SLA em cenários de alta carga; a política ótima deve depender da carga e
+  da fração de pedidos MTO.</li>
+</ul>
+<h3 id="42-o-que-sera-comparado">4.2 O que será comparado</h3>
+<p>Políticas de carona no bloco aberto, por recurso:</p>
+<table>
+<thead>
+<tr>
+<th>Política</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 — sem carona</td>
+<td>Novas OPs só entram em blocos futuros ou novos blocos.</td>
+</tr>
+<tr>
+<td>P1 — mesma referência</td>
+<td>Só entra se for o mesmo material/cor e a mesma referência (sem troca de faca/programa).</td>
+</tr>
+<tr>
+<td>P2 — mesmo material/cor</td>
+<td>Entra qualquer referência com mesmo material/cor, pagando setup de faca (balancim) ou programa (CNC) se houver tempo.</td>
+</tr>
+<tr>
+<td>P3 — P2 com trava de janela</td>
+<td>Como P2, mas só se a OP couber com margem mínima (ex.: 15, 30 ou 45 min) antes do fim do bloco.</td>
+</tr>
+</tbody>
+</table>
+<p>O desenho experimental varia:</p>
+<ul>
+<li><strong>carga do sistema</strong> (demanda em relação à capacidade da Costura): 70%, 85% e
+  95% (≈ 280 a 450 pares/dia, conforme a capacidade calibrada). A utilização do
+  Corte será reportada em cada réplica: na frota base ela fica abaixo de 50%
+  (seção 3.1), então o efeito de capacidade no Corte é testado nos cenários de
+  estresse abaixo;</li>
+<li><strong>cenário de frota</strong>: 2 Comelz CT-M + 2 balancins (base), 1 Comelz CT-M + 2 balancins,
+  2 Comelz CT-M + 1 balancim e 1 Comelz CT-M + 1 balancim (indisponibilidade/turno reduzido), para
+  separar efeito de capacidade de efeito de setup;</li>
+<li><strong>mix de categorias</strong>: mais botas (mais carga de CNC) vs. mais sapatilhas e
+  sandálias (mais carga de balancim/facas);</li>
+<li><strong>tamanho de bloco / janela</strong>: sem fechamento preguiçoso vs. fechamento
+  preguiçoso com limite de ociosidade.</li>
+</ul>
+<p>Métricas de resposta (por réplica, com a mesma seed para reduzir variância):</p>
+<ul>
+<li>aderência ao SLA de 4 dias úteis e ao D-7;</li>
+<li>atraso ponderado e tempo médio de fluxo;</li>
+<li>minutos de setup no corte (troca de material/cor, faca/programa);</li>
+<li>WIP médio e máximo no corte e na costura;</li>
+<li>proxy de perda de material por troca de configuração;</li>
+<li>nº de OPs em carona, tempo de carona acrescido a cada OP e atraso atribuído à
+  carona;</li>
+<li>utilização dos recursos.</li>
+</ul>
+<p>Critério de decisão: primeiro garantir SLA/D-7; entre políticas que preservam o
+SLA, escolher a de menor custo (setup + perda proxy) e menor WIP. O resultado será
+publicado em notebook + página de documentação, com a política adotada registrada em
+ADR.</p>
+<h3 id="43-regra-operacional-proposta-a-validar-no-experimento">4.3 Regra operacional proposta (a validar no experimento)</h3>
+<p>A leitura das fontes e da frota leva a uma regra aplicada <strong>por recurso de corte</strong>
+(CNC-01, CNC-02, BAL-01, BAL-02), e não ao setor Corte como um todo:</p>
+<ol>
+<li><strong>Bloco aberto por recurso.</strong> Cada recurso tem seu próprio bloco aberto
+   <code>(material, cor, referência/faca vigente, fim planejado)</code>. A OP só pode pegar
+   carona no recurso cujo roteiro a aceita.</li>
+<li><strong>Compatibilidade.</strong> No CNC: mesma configuração (material + cor) e qualquer
+   referência, com troca de programa de 3–5 min. No balancim: mesma configuração e
+   mesma faca (ideal) ou faca disponível em estoque, com troca de 5–10 min.</li>
+<li><strong>Encaixe com margem.</strong> A OP candidata (setup + corte) precisa caber no tempo
+   restante do bloco com margem de segurança <code>m</code> (15, 30 ou 45 min no experimento).</li>
+<li><strong>Proteção do que já foi prometido.</strong> A inserção não pode empurrar o fim de
+   nenhuma OP já liberada nem de OP crítica (MTO em risco de SLA ou lote de
+   lançamento com D-7 em risco) para além do prazo. O CP-SAT revalida o impacto no
+   horizonte móvel antes de confirmar.</li>
+<li><strong>Prioridade entre candidatos.</strong> Se mais de uma OP compatível couber, entra
+   primeiro a de maior urgência (prazo/SLA) e, no empate, a que deixa menor sobra de
+   janela (<em>best fit</em>), preservando o bloco para o que é crítico.</li>
+<li><strong>Fechamento.</strong> O bloco só fecha quando não há candidato compatível que passe nos
+   testes 3–5; aí o recurso troca de configuração (setup de material/cor). É o
+   "fechamento preguiçoso" adaptado a vários recursos.</li>
+<li><strong>Assimetria entre recursos.</strong> No CNC, a carona de outra referência é barata (só
+   programa); no balancim, depende de faca física e de troca mais longa. A mesma OP
+   pode pegar carona no CNC e não no balancim, ou usar um recurso alternativo
+   permitido pelo roteiro (hipótese H3).</li>
+</ol>
+<p>Cada inserção gera um registro de auditoria com: recurso, bloco, OP, setup evitado
+estimado, atraso causado (se houver), margem restante e a política que a autorizou.</p>
+<h2 id="5-estudo-dos-taloes-granularidade-de-emissao-e-leitura">5. Estudo dos talões: granularidade de emissão e leitura</h2>
+<h3 id="51-quatro-unidades-que-nao-devem-ser-confundidas">5.1 Quatro unidades que não devem ser confundidas</h3>
+<table>
+<thead>
+<tr>
+<th>Unidade</th>
+<th>O que é</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OP (ordem de produção)</strong></td>
+<td>Lote planejado de um SKU (referência + cor), com grade de tamanhos, quantidade, destino e prazo.</td>
+<td>Planejamento, materiais, custo, promessa de entrega, rastreabilidade agregada.</td>
+</tr>
+<tr>
+<td><strong>Lote de corte</strong></td>
+<td>Subdivisão física do corte de uma OP, limitada pela capacidade do recurso, pelo encaixe do couro e pelo tamanho do bloco.</td>
+<td>Execução do corte; pode gerar partes para um ou mais bundles.</td>
+</tr>
+<tr>
+<td><strong>Lote de transferência (<em>bundle</em>)</strong></td>
+<td>Conjunto de componentes de um mesmo tamanho, cor e referência, com quantidade fixa (ex.: até 5 ou 10 pares), que anda junto entre setores.</td>
+<td>Movimentação física, leitura de QR em cada ponto de controle, controle de fluxo e refugo.</td>
+</tr>
+<tr>
+<td><strong>Par</strong></td>
+<td>Produto acabado (um par de sapatos).</td>
+<td>Venda, expedição, pós-venda.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-alternativas-para-o-talao">5.2 Alternativas para o talão</h3>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Como seria o caso de 20 pares de bota preta</th>
+<th>Prós</th>
+<th>Contras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Um talão por OP</strong></td>
+<td>1 talão/PDF com 20 pares e grade 33–38; o lote só é "rastreado" no nível da OP.</td>
+<td>Simples, barato; combina com o plano de corte e com o cálculo de custo.</td>
+<td>Fluxo opaco: não dá para saber quais tamanhos já foram cortados/costurados; um atraso ou refugo contamina a OP inteira; a leitura por setor é grosseira; a costura recebe 20 pares de uma vez, gerando onda de WIP.</td>
+</tr>
+<tr>
+<td><strong>B. Um talão por par</strong></td>
+<td>20 talões, 20 QR; ~120 leituras para a OP (6 setores × 20 pares; 240 com entrada e saída).</td>
+<td>Rastreabilidade unitária máxima; refugo isolado por par.</td>
+<td>Manuseio e leitura excessivos; componentes de um par não viajam separados na costura; risco de perda de etiqueta; não resolve o problema real (o controle de fluxo é por lote/bundle, não por par).</td>
+</tr>
+<tr>
+<td><strong>C. Híbrido: talão da OP + etiquetas de lote (<em>bundle</em>)</strong></td>
+<td>1 talão-capa da OP (grade completa) + etiquetas de lote por tamanho, até N pares cada. Ex.: com N=6 e grade 33:2, 34:4, 35:5, 36:4, 37:3, 38:2 → 6 etiquetas (2, 4, 5, 4, 3, 2 pares). Se os 20 pares fossem todos do tamanho 35 → 4 etiquetas (6, 6, 6, 2).</td>
+<td>Controle de fluxo por bundle, com rollup automático para a OP; leituras e impressão em quantidade razoável; segregação por tamanho (evita mistura); um problema de qualidade afeta no máximo o bundle; libera a costura em partes, sem esperar a OP inteira.</td>
+<td>Exige mais um nível no modelo de dados e regra de fechamento/liberação de bundle; é preciso treinar o operador a ler o QR do bundle, não só o da OP.</td>
+</tr>
+<tr>
+<td><strong>D. Talão de OP com QR e apontamento manual de progresso por tamanho</strong></td>
+<td>1 talão, operador informa quanto de cada tamanho está pronto.</td>
+<td>Sem etiquetas extras; papel mínimo.</td>
+<td>Depende de apontamento manual, sujeito a erro e atraso; não acompanha o bundle fisicamente; WIP continua invisível em tempo real.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-recomendacao-preliminar">5.3 Recomendação preliminar</h3>
+<p><strong>Alternativa C — modelo híbrido em dois níveis</strong>, por ser o que concilia as
+evidências:</p>
+<ul>
+<li>Segregação por tamanho e bundle de 6–12 pares são prática consolidada no
+  calçado [1][2]; o <em>bundle ticket</em> com QR/barcode em cada departamento é o que gera
+  WIP em tempo real [2].</li>
+<li>O <em>lot streaming</em> mostra que subdividir o lote em sublotes menores permite
+  sobrepor operações e reduzir o tempo de fluxo, com custo de manuseio que cresce
+  quando o sublote fica pequeno demais [4]. Por isso o tamanho do bundle é uma
+  <strong>variável de estudo</strong>, não uma constante escolhida no chute.</li>
+<li>O sistema unitário (um por par) só se justifica em contextos de personalização em
+  massa/rastreabilidade unitária [8]; para um par de calçado de couro, as peças de
+  um mesmo par já viajam juntas como um conjunto, então o "par" não é a unidade
+  natural de movimentação na costura.</li>
+</ul>
+<p><strong>Regras preliminares:</strong></p>
+<ol>
+<li>A OP continua sendo a unidade de planejamento; <strong>1 talão da OP</strong> (capa de
+   produção, com grade completa, roteiro, prazos e QR-mestre) é emitido quando a OP
+   entra no bloco de corte.</li>
+<li>A OP é dividida em <strong>lotes de transferência por tamanho</strong>, cada um com no máximo
+   <code>N</code> pares (<code>N</code> inicial de 6 para categorias de couro/bota e 12 para categorias
+   mais simples, seguindo a referência de 6/12 pares [1]; calibrável). Cada bundle
+   tem <strong>etiqueta própria com QR</strong>, impressa
+   quando o bundle é fechado na saída do corte (ou na entrada da costura).</li>
+<li>As leituras de entrada/saída dos setores são feitas <strong>no QR do bundle</strong>; o
+   sistema soma os bundles para dar o status da OP e da grade de tamanhos.</li>
+<li>Refugo/retrabalho é registrado por bundle e tamanho; a OP acompanha o saldo.</li>
+<li>Um lote de corte pode gerar vários bundles (ou parte de um); a relação
+   <code>lote_corte ↔ bundle</code> é registrada para rastrear o couro utilizado.</li>
+<li>Não haverá QR por par na primeira versão. Se um estudo posterior de
+   personalização em massa mostrar necessidade, o modelo já está preparado.</li>
+</ol>
+<h3 id="54-o-caso-dos-20-pares-de-bota-preta">5.4 O caso dos 20 pares de bota preta</h3>
+<p>Cenário: OP de 20 pares, couro liso preto, bota, grade 33:2 / 34:4 / 35:5 / 36:4 /
+37:3 / 38:2; a capacidade do corte não permite cortar todos os pares de uma vez
+(ex.: dois ciclos de corte).</p>
+<ul>
+<li><strong>Documento 1 — talão da OP:</strong> 1 PDF com número da OP, 20 pares, grade, roteiro,
+  prioridade, prazos, responsável e QR-mestre. Serve para liberar e gerir a OP.</li>
+<li><strong>Documentos 2..7 — etiquetas de bundle:</strong> 6 etiquetas (uma por tamanho, até 6
+  pares cada), com QR próprio, tamanho, quantidade, referência/cor e número da OP.
+  Cada uma pode ser lida independentemente em todos os setores.</li>
+<li>Se os 20 pares fossem todos do tamanho 35, seriam 4 etiquetas (6, 6, 6, 2), não 20.</li>
+<li>Ordem de grandeza das leituras (1 leitura por setor × 6 setores): talão único por
+  OP = 6; híbrido = 36 (6 bundles × 6 setores); por par = 120. Com entrada e saída
+  em cada setor, dobre os números. O híbrido fica no meio, com o nível de controle
+  que o fluxo realmente precisa.</li>
+<li>À medida que cada bundle fica pronto no corte, ele é liberado para a costura; a
+  costura não precisa esperar os 20 pares. O painel mostra a OP como 35% concluída
+  (7 de 20 pares) e os bundles em cada setor.</li>
+</ul>
+<p>O que o simulador vai testar:</p>
+<table>
+<thead>
+<tr>
+<th>Fator</th>
+<th>Níveis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Granularidade</td>
+<td>talão só por OP; híbrido (OP + bundle); por par (apenas como referência de custo/benefício)</td>
+</tr>
+<tr>
+<td>Tamanho do bundle</td>
+<td>2, 6, 12, 20 pares (ou "OP inteira")</td>
+</tr>
+<tr>
+<td>Segregação por tamanho</td>
+<td>bundle por tamanho vs. bundle misto (para verificar o efeito no controle)</td>
+</tr>
+<tr>
+<td>Mix de pedidos</td>
+<td>pedidos MTO pequenos (5–20 pares) vs. lotes MTS grandes (50–150 pares)</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td>70%, 85%, 95%</td>
+</tr>
+</tbody>
+</table>
+<p>Métricas: tempo de fluxo e lead time de produção; SLA/D-7; WIP por setor; nº de
+etiquetas/leituras/horas de manuseio; perda de rastreabilidade (pares não
+identificados); tempo de reimpressão; defeito contido por bundle; aderência do
+corte à capacidade. Critério: melhor equilíbrio entre controle de fluxo e custo
+operacional, com SLA como restrição.</p>
+<h3 id="55-impactos-no-modelo-de-dados-e-nos-documentos-se-aprovado">5.5 Impactos no modelo de dados e nos documentos (se aprovado)</h3>
+<ul>
+<li><strong>Documentos:</strong> um registro em <code>taloes</code> de tipo <code>op</code> (o talão-capa, emitido quando
+  a OP entra no bloco de corte, com a grade completa e QR-mestre) e etiquetas de
+  tipo <code>bundle</code> (emitidas quando o bundle é fechado na saída do corte, com um
+  tamanho e QR próprio). Cada bundle tem <code>op_id</code>, <code>lote_corte_id</code>, <code>tamanho</code>,
+  <code>quantidade</code>, <code>talao_id</code>, <code>status</code>.</li>
+<li><strong>Leituras:</strong> <code>eventos_qr</code> passa a apontar para o <code>talao_id</code> do bundle (e deriva
+  <code>op_id</code>). A OP não é lida diretamente nos setores; o status dela é um rollup dos
+  bundles (soma de <code>quantidade</code> por estado). Leitura do QR do talão-capa é aceita
+  como "OP inteira" apenas por escolha explícita do operador (fallback manual).</li>
+<li><strong>Relação corte ↔ bundle:</strong> <code>lotes_corte</code> registra quais bundles saíram de cada
+  ciclo de corte, permitindo rastrear o couro/lote de material.</li>
+<li><strong>Refugo e retrabalho:</strong> registrados por bundle e tamanho; o saldo da OP é
+  recalculado (20 pares − refugo), com nova versão de bundle se houver reposição.</li>
+<li><strong>Frota:</strong> novas tabelas <code>equipamentos</code>, <code>recursos_produtivos</code> e
+  <code>roteiro_operacoes</code> (por referência/categoria); <code>blocos_corte</code> ganha
+  <code>recurso_id</code>; <code>blocos_corte_ops</code> ganha <code>recurso_id</code> e o custo de setup estimado.</li>
+<li><strong>Compatibilidade com a versão preliminar:</strong> o talão único por OP descrito em
+  <a href="../02-sequenciamento-continuo/">Sequenciamento contínuo</a> vira o talão-capa (o
+  QR-mestre e o versionamento continuam iguais); o que muda é que a leitura em campo
+  passa a ser no bundle e o status é agregado.</li>
+</ul>
+<h2 id="6-plano-de-execucao-do-estudo">6. Plano de execução do estudo</h2>
+<ol>
+<li><strong>Especificar a frota</strong> e o dicionário de dados de equipamentos/roteiros (este
+   documento + base sintética).</li>
+<li><strong>Implementar no simulador</strong> os recursos por setor, os roteiros alternativos de
+   corte e o modelo de bundles (OP → bundles → leituras).</li>
+<li><strong>Rodar os experimentos</strong> de carona (P0–P3 × carga × mix × frota) e de talões
+   (granularidade × bundle × mix × carga), com seeds fixas e common random numbers.</li>
+<li><strong>Publicar resultados</strong>: notebook executado, tabelas, gráficos e ADR com a
+   política escolhida; o código dos experimentos fica versionado no repositório.</li>
+<li><strong>Só então</strong> congelar as regras finais em <code>02-sequenciamento-continuo.md</code> e no
+   dicionário de dados.</li>
+</ol>
+<h2 id="7-decisao-recomendada-e-validada-23122026">7. Decisão recomendada e validada (23/12/2026)</h2>
+<p>Depois das fontes e das contas de ordem de grandeza, a recomendação foi levada ao
+usuário e <strong>validada</strong> com as seguintes decisões:</p>
+<ol>
+<li><strong>Frota — aprovada como base sintética:</strong> 2 CNCs + 2 balancins (mais chanfro e
+   conferência) no Corte, e a frota das seções 3.2–3.6; a Costura é o gargalo por
+   desenho e o Corte fica com folga de capacidade na operação normal (seção 3.1).
+   Capacidades nominais e tempos de setup são calibráveis no simulador.</li>
+<li><strong>Carona — aprovada a regra do bloco aberto por recurso:</strong> CNC e balancim têm
+   blocos independentes; mesma configuração material/cor, encaixe com margem de
+   segurança (15/30/45 min no experimento), proteção das OPs liberadas/críticas e
+   prioridade por urgência (<em>best fit</em> no empate), conforme a seção 4.3. A
+   calibração fina (política P0–P3, margem <code>m</code>, mix e cenários de frota) sai do
+   experimento e vira ADR.</li>
+<li><strong>Talões — aprovado o modelo híbrido em dois níveis:</strong> 1 talão-capa por OP
+   (emitido ao entrar no bloco, com a grade completa) + <strong>etiquetas de bundle por
+   tamanho</strong> (1 QR por bundle, lidas em todos os setores; a OP é o rollup). Para o
+   exemplo dos 20 pares de bota preta (seção 5.4): 1 talão + 6 etiquetas (2, 4, 5,
+   4, 3, 2 pares) com N=6.</li>
+<li><strong>Bundle — premissa inicial aprovada:</strong> 6 pares por bundle em couro/bota e 12
+   nas categorias simples; o experimento testa 2, 6, 12 e 20 pares. A premissa "OP
+   inteira sem divisão" foi substituída por "OP inteira no planejamento, mas cortada
+   e liberada em bundles por tamanho".</li>
+</ol>
+<p>As decisões já foram refletidas em
+<a href="../02-sequenciamento-continuo/">Sequenciamento contínuo</a>, no
+<a href="../01-modelo-dados/">modelo de dados</a> (seção 11) e na
+<a href="../00-especificacao/">especificação</a> (seção 8). O que continua em aberto é apenas a
+calibração fina pelos experimentos do plano de execução (seção 6).</p>
+<h2 id="8-referencias">8. Referências</h2>
+<p>Acesso em 23/12/2026.</p>
+<ol>
+<li>THE FOOTWEAR EDGE. <strong>Cut Component Bundling After Cutting/Clicking – Stitching
+   Process Series</strong>. https://thefootwearedge.com/cut-component-bundling-08
+   (prática de setor: segregação por tamanho, bundles de 6/12 pares, identificação
+   por código de barras, tamanho de bundle vs. WIP).</li>
+<li>TPCS. <strong>WIP Tracking in Shoe Factories: How QR Codes and Barcodes Show Every Pair
+   on the Floor</strong>. https://tpcstech.com/blog/wip-tracking-in-shoe-factories
+   (fornecedor de ERP: cutting slips, input/output codes, bundles com um ou mais
+   tamanhos, leitura por departamento, aceitos/rejeitados por tamanho).</li>
+<li>NOSK.LIFE. <strong>Bundling — GARMENT TECH Ed Stage 23</strong>.
+   https://garmenteched.com/garment-technology/stage/bundling (material educativo;
+   bundle tickets, RFID, tamanhos típicos de 15–30 peças em vestuário).</li>
+<li>CHANG, J. H.; CHIU, H. N. <strong>A comprehensive review of lot streaming</strong>.
+   <em>International Journal of Production Research</em>, 43(8), 1515–1536, 2005.
+   https://doi.org/10.1080/00207540412331325396</li>
+<li>FOZZARD, G.; SPRAGG, J.; TYLER, D. <strong>Simulation of flow lines in clothing
+   manufacture. Part 1: model construction</strong>. <em>International Journal of Clothing
+   Science and Technology</em>, 8(4), 17–27, 1996.
+   https://doi.org/10.1108/09556229610123982</li>
+<li>BONGOMIN, O.; MWASIAGI, J. I.; NGANYI, E. O.; NIBIKORA, I. <strong>Simulation
+   metamodeling approach to complex design of garment assembly lines</strong>. <em>PLOS ONE</em>,
+   15(9): e0239410, 2020. https://doi.org/10.1371/journal.pone.0239410</li>
+<li>MOREIRA, C. A. V. <strong>Production Planning and scheduling in the Footwear
+   Industry</strong>. Dissertação de mestrado, Instituto Politécnico do Porto / INESC TEC,</li>
+<li>https://recipp.ipp.pt/entities/publication/9e38bcdd-cc76-41c3-81b6-b09b73ba2e6f</li>
+<li>SENANAYAKE, M. M. <strong>Mixed Mass Production and Mass Customization: Best
+   Practices for Apparel</strong>. Tese de doutorado, North Carolina State University,</li>
+<li>https://repository.lib.ncsu.edu/items/9f784f56-5bf1-44be-b6e1-f995c4d77fb7/full</li>
+<li>LEAN INSTITUTE BRASIL. <strong>One-piece flow</strong>.
+   https://lean.org.br/leanweb/en/conceitos/44/single-piece-flow</li>
+<li>BSM INDIA. <strong>Footwear Machine Capacity Guide: Pairs Per Hour by Model</strong>.
+    https://footwearmakingmachines.com/footwear-machine-capacity-guide (dados de
+    fornecedor; ordem de grandeza).</li>
+<li>TENGHONG MACHINERY. <strong>Machines Used in Shoe Making: Complete List for New
+    Manufacturers</strong>.
+    https://www.tenghongmachinery.com/machines-used-in-shoe-making-complete-list-for-new-manufacturers
+    (categorias de equipamentos e seleção por processo).</li>
+<li>COMELZ. <strong>CT-M Series: Automatic Leather Cutting Systems with Optical Scanning &amp; Nesting</strong>. 
+    Especificações técnicas de fabricante para sistemas automáticos de corte CNC com faca oscilante e otimização de aproveitamento de couro em calçados.</li>
+<li>WESTMAN. <strong>20-Ton Bridge Hydraulic Cutting Press</strong>. 
+    Especificações técnicas de prensas hidráulicas de corte em ponte de 20 toneladas para componentes pesados, solas e palmilhas em marikina/setor calçadista.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

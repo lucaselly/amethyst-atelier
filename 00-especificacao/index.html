@@ -1,0 +1,1538 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../01-modelo-dados/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Especificação funcional - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#amethyst-atelier-especificacao-funcional-rascunho-para-validacao" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Especificação funcional
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-e-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto e objetivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Contexto e objetivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fora-do-escopo-da-primeira-versao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fora do escopo da primeira versão
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-posicionamento-e-catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Posicionamento e catálogo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Posicionamento e catálogo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colecoes-de-estudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coleções de estudo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-locais-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Locais e rede
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-calendario-e-prazos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Calendário e prazos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-previsao-de-lancamento-de-colecoes-projeto-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Previsão de lançamento de coleções (Projeto 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mps-e-abastecimento-da-rede-projeto-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. MPS e abastecimento da rede (Projeto 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pedidos-online-estoque-e-mto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pedidos online, estoque e MTO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pedidos online, estoque e MTO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrada-de-pedidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entrada de pedidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regra-de-atendimento-e-direcionamento-de-estoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regra de atendimento e direcionamento de estoque
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-sequenciamento-continuo-e-programacao-em-tempo-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Sequenciamento contínuo e programação em tempo real
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-qr-code-pontos-de-controle-e-taloes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. QR Code, pontos de controle e talões
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. QR Code, pontos de controle e talões">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#talao-de-fabricacao-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talão de fabricação (PDF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-remanejamento-semanal-entre-lojas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Remanejamento semanal entre lojas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-simulacao-em-tempo-real-e-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Simulação em tempo real e API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-power-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Power BI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-documentacao-repositorio-boas-praticas-e-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Documentação, repositório, boas práticas e testes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-indicadores-kpis-principais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Indicadores (KPIs) principais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-premissas-iniciais-a-validar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Premissas iniciais a validar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-ordem-de-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Ordem de entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-modelo-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sequenciamento-continuo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-estudo-equipamentos-taloes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-e-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto e objetivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Contexto e objetivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fora-do-escopo-da-primeira-versao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fora do escopo da primeira versão
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-posicionamento-e-catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Posicionamento e catálogo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Posicionamento e catálogo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colecoes-de-estudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coleções de estudo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-locais-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Locais e rede
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-calendario-e-prazos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Calendário e prazos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-previsao-de-lancamento-de-colecoes-projeto-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Previsão de lançamento de coleções (Projeto 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mps-e-abastecimento-da-rede-projeto-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. MPS e abastecimento da rede (Projeto 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pedidos-online-estoque-e-mto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pedidos online, estoque e MTO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pedidos online, estoque e MTO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrada-de-pedidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entrada de pedidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regra-de-atendimento-e-direcionamento-de-estoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regra de atendimento e direcionamento de estoque
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-sequenciamento-continuo-e-programacao-em-tempo-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Sequenciamento contínuo e programação em tempo real
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-qr-code-pontos-de-controle-e-taloes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. QR Code, pontos de controle e talões
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. QR Code, pontos de controle e talões">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#talao-de-fabricacao-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talão de fabricação (PDF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-remanejamento-semanal-entre-lojas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Remanejamento semanal entre lojas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-simulacao-em-tempo-real-e-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Simulação em tempo real e API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-power-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Power BI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-documentacao-repositorio-boas-praticas-e-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Documentação, repositório, boas práticas e testes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-indicadores-kpis-principais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Indicadores (KPIs) principais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-premissas-iniciais-a-validar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Premissas iniciais a validar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-ordem-de-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Ordem de entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="amethyst-atelier-especificacao-funcional-rascunho-para-validacao">Amethyst Atelier — Especificação funcional (rascunho para validação)</h1>
+<h2 id="1-contexto-e-objetivo">1. Contexto e objetivo</h2>
+<p>A <strong>Amethyst Atelier</strong> é uma marca fictícia de calçados femininos em couro. O case
+simula uma operação DTC (direct-to-consumer) com:</p>
+<ul>
+<li>fábrica e centro de distribuição (CD) em <strong>Ivoti, RS</strong>;</li>
+<li><strong>5 lojas físicas</strong>: RS (Porto Alegre), PR (Curitiba), SP (São Paulo), RJ (Rio de
+  Janeiro) e CE (Fortaleza);</li>
+<li>e-commerce com pedidos recebidos via integração REST simulada (estilo Bling).</li>
+</ul>
+<p>O objetivo do portfólio é mostrar o fluxo completo de PCP e dados:</p>
+<p><strong>previsão de coleções → MPS e abastecimento → pedidos → sequenciamento → chão de
+fábrica com QR → talões → remanejamento de lojas → dashboards</strong></p>
+<p>Tudo com dados sintéticos, auditáveis e reproduzíveis.</p>
+<h3 id="fora-do-escopo-da-primeira-versao">Fora do escopo da primeira versão</h3>
+<ul>
+<li>Integração real com Bling/ERP, OAuth e credenciais de terceiros.</li>
+<li>MRP completo de matérias-primas e compras.</li>
+<li>Nota fiscal, pagamentos, frete real, transportadoras e logística externa.</li>
+<li>Dados reais de pessoas, clientes ou empresas.</li>
+<li>Expedição parcial de pedidos (premissa inicial: pedido expedido quando todos os
+  itens estiverem disponíveis).</li>
+</ul>
+<h2 id="2-posicionamento-e-catalogo">2. Posicionamento e catálogo</h2>
+<ul>
+<li>Público: feminino; couro liso, camurça e couro envernizado.</li>
+<li>Categorias iniciais: <strong>sapatilhas, scarpins, sandálias, rasteiras e papetes, mules e
+  clogs, mocassins e loafers, botas e coturnos</strong>.</li>
+<li>Atributos por referência: categoria, linha, material, tipo de salto, solado, cor,
+  faixa de preço, coleção e data de lançamento.</li>
+<li>Grade de tamanhos inicial: <strong>33 a 40</strong> (configurável por categoria/linha).</li>
+<li>Identidade visual: ametista (roxo profundo e lilás), creme e grafite; tipografia
+  serifada + sans, alinhada ao site pessoal atual.</li>
+</ul>
+<h3 id="colecoes-de-estudo">Coleções de estudo</h3>
+<p>Premissa inicial para a base sintética:</p>
+<ul>
+<li>8 coleções passadas (ex.: Verão/Inverno de anos anteriores);</li>
+<li>12 a 16 referências por coleção, 2 a 4 cores por referência (aproximadamente
+  200 a 300 SKUs no total);</li>
+<li>histórico semanal de 16 semanas após o lançamento de cada coleção;</li>
+<li>uma coleção nova para previsão (ex.: <strong>Verão 2027</strong>), sem histórico próprio.</li>
+</ul>
+<h2 id="3-locais-e-rede">3. Locais e rede</h2>
+<table>
+<thead>
+<tr>
+<th>Local</th>
+<th>Tipo</th>
+<th>Lead time do CD (dias úteis)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ivoti/RS</td>
+<td>Fábrica + CD</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Loja RS (Porto Alegre)</td>
+<td>Loja física</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Loja PR (Curitiba)</td>
+<td>Loja física</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Loja SP (São Paulo)</td>
+<td>Loja física</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Loja RJ (Rio de Janeiro)</td>
+<td>Loja física</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Loja CE (Fortaleza)</td>
+<td>Loja física</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Premissas:</p>
+<ul>
+<li>O CD fica junto à fábrica em Ivoti/RS.</li>
+<li>O estoque de acabados é controlado por local, SKU e tamanho: CD (atendimento ao
+  site e distribuição) e cada uma das 5 lojas.</li>
+<li>Cada loja possui estoque mínimo de exposição/segurança por SKU e tamanho.</li>
+<li>O estoque em trânsito (CD → loja e loja → loja) é visível e considerado nas
+  decisões.</li>
+</ul>
+<h2 id="4-calendario-e-prazos">4. Calendário e prazos</h2>
+<ul>
+<li>Dias úteis: segunda a sexta-feira; feriados configuráveis.</li>
+<li>Premissa inicial de capacidade: 2 turnos de 8 horas por dia útil na fábrica
+  (ajustável na base).</li>
+<li><strong>SLA do pedido online:</strong> expedição em até <strong>4 dias úteis</strong> desde o recebimento.
+  O prazo é calculado somando 4 dias úteis à data/hora de recebimento; se o pedido
+  chegar após o horário comercial (18h) ou em dia não útil, a contagem começa no
+  primeiro dia útil seguinte (regra de calendário do SLA, não é horário de corte).</li>
+<li><strong>Lead time de produção:</strong> <strong>2 dias úteis</strong> do início do corte até a entrega na
+  expedição, quando não há fila.</li>
+<li><strong>Sem horário de corte:</strong> pedidos são aceitos 24/7 pela API e entram no
+  sequenciamento assim que chegam. Se a fábrica estiver fora do turno, o pedido
+  simplesmente não tem capacidade disponível até o próximo turno — isso é
+  consequência do calendário de capacidade, não de uma regra de corte.</li>
+<li>Consequência prática: um pedido que precisa de produção deve iniciar o corte em até
+  2 dias úteis após a chegada; fila além disso coloca o SLA em risco.</li>
+<li><strong>Lançamento:</strong> estoque disponível na loja <strong>7 dias antes</strong> da data de lançamento
+  (D-7). O MPS calcula as datas para trás: produção termina na expedição/CD, o CD
+  envia para a loja respeitando o lead time de cada praça.</li>
+<li><strong>Cobertura inicial de lançamento:</strong> 4 semanas de previsão + mínimo de exposição.</li>
+</ul>
+<h2 id="5-previsao-de-lancamento-de-colecoes-projeto-1">5. Previsão de lançamento de coleções (Projeto 1)</h2>
+<ul>
+<li>Produtos novos não têm histórico próprio; a previsão usa <strong>itens análogos</strong> de
+  coleções passadas, combinando atributos (categoria, material, cor, salto, linha,
+  preço, estação etc.) com a curva de vendas/pedidos das 16 semanas pós-lançamento.</li>
+<li>Método base: similaridade de atributos + curva de ciclo de vida dos análogos.</li>
+<li>Baselines obrigatórios: média histórica por categoria e/ou último valor comparável.</li>
+<li>Validação: backtest <strong>deixando uma coleção inteira de fora</strong> (simulando um
+  lançamento novo), com métricas WMAPE, viés e erro por categoria/família.</li>
+<li>A previsão é feita por referência/cor e semana; a grade de tamanhos é projetada
+  separadamente a partir do perfil histórico (por gênero/linha/loja).</li>
+<li>A partir dos perfis de consumo das lojas, a demanda total é aberta por loja para
+  alimentar a alocação de lançamento e o abastecimento.</li>
+</ul>
+<p><strong>Ferramentas:</strong> Python (pandas, numpy, scikit-learn, eventualmente statsmodels),
+SQLite/SQL, notebooks e Power BI para visualização.</p>
+<h2 id="6-mps-e-abastecimento-da-rede-projeto-2">6. MPS e abastecimento da rede (Projeto 2)</h2>
+<ul>
+<li>Horizonte inicial: 26 semanas, em buckets semanais (configurável).</li>
+<li>O MPS recebe a previsão da coleção e gera:</li>
+<li>lotes de <strong>lançamento</strong> por loja, com necessidade D-7;</li>
+<li>reposição planejada das lojas (CD → loja), conforme cobertura mínima/máxima;</li>
+<li>estoque planejado para o site/CD;</li>
+<li>reserva de capacidade para pedidos MTO (parâmetro de capacidade).</li>
+<li>Restrições: capacidade semanal por setor (corte, costura, pré-montagem, montagem,
+  acabamento, embalagem/expedição), lead time de produção de 2 dias úteis, lead time
+  CD → loja, lote mínimo/múltiplo de fabricação e datas de necessidade.</li>
+<li>O MPS deve produzir uma visão de carga vs. capacidade e alertas de gargalo,
+  principalmente na Costura.</li>
+<li>Cenários iniciais: base, demanda +10%, perda de capacidade na Costura (-15%),
+  atraso de lançamento/reposição.</li>
+</ul>
+<h2 id="7-pedidos-online-estoque-e-mto">7. Pedidos online, estoque e MTO</h2>
+<h3 id="entrada-de-pedidos">Entrada de pedidos</h3>
+<ul>
+<li>O sistema expõe uma API REST que simula o recebimento de pedidos de um ERP como o
+  Bling. O simulador envia pedidos com frequência configurável.</li>
+<li>Cada pedido tem: <code>id_externo</code> (idempotência), canal (<code>site</code>), data/hora de
+  recebimento, itens (SKU/cor, tamanho, quantidade) e dados fictícios de cliente.</li>
+<li>A data desejada de expedição é calculada somando 4 dias úteis ao recebimento.</li>
+<li>Em uso real/manual, o endpoint pode ser chamado por <code>curl</code>, Postman ou pelo Swagger
+  gerado automaticamente pelo FastAPI.</li>
+</ul>
+<h3 id="regra-de-atendimento-e-direcionamento-de-estoque">Regra de atendimento e direcionamento de estoque</h3>
+<p>Para cada item do pedido, nesta ordem:</p>
+<ol>
+<li><strong>Estoque do CD/site</strong> disponível.</li>
+<li><strong>Excedente de loja</strong> (<em>ship-from-store</em>): usar estoque de loja acima do mínimo de
+   exposição, desde que a loja consiga expedir dentro do SLA de 4 dias úteis.</li>
+<li><strong>Produção MTO</strong>: se não houver estoque disponível, gerar necessidade de produção
+   vinculada ao pedido.</li>
+</ol>
+<p>Regras complementares:</p>
+<ul>
+<li>O pedido é expedido completo; itens ficam reservados até que todos estejam
+  disponíveis.</li>
+<li>Necessidades MTO do mesmo SKU/cor podem ser agrupadas em um lote de produção,
+  respeitando lote mínimo e grade de tamanhos; se o lote gerar sobra, ela vai para
+  estoque.</li>
+<li><strong>Prioridade no sequenciamento:</strong> pedidos MTO com risco de estourar o SLA têm
+  prioridade máxima; em seguida vêm os lotes de lançamento (D-7), depois os demais
+  MTO e, por fim, as reposições MTS, sempre respeitando as datas de necessidade.
+  A ordem final é decidida pelo otimizador, que também considera os ganhos de setup
+  e a compatibilidade com o bloco de corte aberto (ver seção 8).</li>
+<li>Pedidos chegam a qualquer momento, inclusive com a fábrica em produção; um pedido
+  compatível com o material/cor carregado em um recurso de corte pode "pegar carona"
+  no bloco aberto daquele recurso, sem esperar o próximo bloco.</li>
+</ul>
+<h2 id="8-sequenciamento-continuo-e-programacao-em-tempo-real">8. Sequenciamento contínuo e programação em tempo real</h2>
+<p>Detalhamento em <a href="../02-sequenciamento-continuo/">Sequenciamento contínuo, blocos de corte e talões</a>.</p>
+<blockquote>
+<p><strong>Validado em 23/12/2026:</strong> frota por setor (2 CNCs + 2 balancins no Corte),
+bloco aberto <strong>por recurso</strong>, talão híbrido (talão-capa da OP + etiquetas de
+bundle lidas nos setores) e bundle de 6 pares (couro/bota) ou 12 (categorias
+simples). Base do desenho no <a href="../03-estudo-equipamentos-taloes/">estudo de equipamentos, carona e talões</a>;
+a calibração fina sai dos experimentos e vira ADR.</p>
+</blockquote>
+<ul>
+<li>Setores: <strong>Corte → Costura (gargalo) → Pré-montagem → Montagem → Acabamento →
+  Embalagem/Expedição</strong>.</li>
+<li>Cada lote/OP percorre o roteiro com precedência entre setores; a capacidade de cada
+  setor é considerada. Tempos-padrão serão calibrados para que, sem fila, o lote
+  cumpra 2 dias úteis do início do corte até a expedição.</li>
+<li><strong>Disparo por eventos:</strong> o sequenciamento é recalculado quando chega um pedido,
+  quando uma leitura de QR registra início/fim de operação, quando há desvio
+  (refugo, parada, atraso) ou por ação manual. Não existe corte diário da fila.</li>
+<li><strong>Blocos de corte por recurso:</strong> o Corte tem recursos físicos (2 CNCs + 2
+  balancins); OPs com o mesmo material/acabamento e cor formam um bloco de corte
+  <strong>em cada recurso</strong>. Trocar de configuração de material é o setup mais caro; no
+  CNC, trocar apenas o programa (referência) custa 3–5 min; no balancim, trocar a
+  faca custa 5–10 min e exige faca em estoque. Enquanto o bloco de um recurso está
+  aberto, uma nova OP compatível pode ser inserida no fim do bloco (após as OPs já
+  liberadas) se couber na janela com margem de segurança e não atrasar OPs liberadas
+  ou críticas. O caso "próximo talão é couro preto e chega pedido de couro preto" é
+  exatamente esse mecanismo.</li>
+<li><strong>Congelamento:</strong> operações já iniciadas e OPs com talão liberado não são movidas
+  automaticamente. O restante (planejado) pode ser reordenado a cada evento. Novos
+  pedidos compatíveis entram no bloco aberto <strong>depois</strong> das OPs já liberadas.</li>
+<li><strong>Motor:</strong> um otimizador rápido de inserção no bloco aberto + <strong>OR-Tools CP-SAT</strong>
+  para o horizonte móvel, com setups dependentes da sequência e função objetivo em
+  camadas: (1) cumprir SLA/D-7, (2) minimizar atraso ponderado, (3) minimizar setups
+  (troca de material no corte e setups na Costura), (4) reduzir WIP/flow time.
+  Baselines: EDD, SPT e agrupamento por família. Toda rodada é registrada com
+  motivo, antes/depois e critério (trilha de auditoria).</li>
+<li><strong>Inferência de agrupamento:</strong> as famílias de setup e os tempos de troca são
+  derivados dos atributos (material, cor, referência/ferramental, linha/construção,
+  cor de fio) e calibrados com os próprios eventos de QR (intervalo entre a última
+  peça da família A e a primeira peça boa da família B). A matriz inicial é
+  engenheirada; com o histórico simulado ela é ajustada. O objetivo é agrupar OPs
+  por afinidade de setup e aproveitamento de material, sem deixar o SLA em segundo
+  plano.</li>
+<li><strong>Liberação e impressão just-in-time:</strong> o talão-capa de uma OP é emitido quando
+  ela é liberada — na prática, quando passa a ser a próxima a entrar no setor (no
+  corte, a próxima do bloco aberto). Ao ler o QR de saída da OP anterior, o sistema
+  recalcula, libera a próxima e gera o PDF na hora; os bundles produzidos no corte
+  recebem etiquetas próprias e seguem para a Costura sem esperar a OP inteira. Se a
+  OP liberada precisar mudar, emite-se uma nova versão do talão e a anterior é
+  marcada como substituída.</li>
+<li><strong>Saídas:</strong> Gantt por setor/OP, datas previstas por etapa, fila, WIP, utilização,
+  risco de atraso, aderência ao planejado e o painel de auditoria "por que esta OP
+  foi liberada agora?".</li>
+</ul>
+<h2 id="9-qr-code-pontos-de-controle-e-taloes">9. QR Code, pontos de controle e talões</h2>
+<ul>
+<li>Todos os setores terão pontos de leitura de QR Code.</li>
+<li>Cada OP tem um talão-capa com QR-mestre e é dividida em bundles por tamanho
+  (até 6/12 pares), cada um com etiqueta própria; as leituras nos setores são feitas
+  no QR do bundle e registram setor, entrada/saída, data/hora, quantidade e operador
+  (fictício). O status da OP é o rollup dos bundles.</li>
+<li>O simulador gera as leituras automaticamente conforme o lote avança; o endpoint
+  <code>POST /api/qr/scan</code> permite simular leituras manuais ou integrar um leitor real.</li>
+<li>Com os eventos de QR calculamos: tempo por setor, espera, WIP, fluxo, lead time de
+  produção e gargalos.</li>
+</ul>
+<h3 id="talao-de-fabricacao-pdf">Talão de fabricação (PDF)</h3>
+<ul>
+<li>Cabeçalho: número da OP/talão, data de emissão, origem, cliente/pedido ou
+  finalidade, coleção, referência, cor, material.</li>
+<li>Grade de tamanhos com quantidade por tamanho e total de pares.</li>
+<li>Roteiro por setor, operações, quantidades, prazo e datas planejadas por etapa.</li>
+<li>Sequência/prioridade, responsável, observações e status.</li>
+<li><strong>QR Code</strong> para leitura nos pontos de controle.</li>
+<li><strong>Política de emissão:</strong> a OP nasce apenas planejada (sem talão). O talão é gerado
+  quando a OP é liberada, ou seja, quando passa a ser a próxima do setor na fila
+  congelada. No corte, ao registrar a saída da OP anterior, o sistema já libera a
+  próxima do bloco e disponibiliza o PDF para impressão. Reimpressões e
+  replanejamentos geram nova versão (<code>v2</code>, <code>v3</code>...), mantendo o histórico; o QR
+  identifica a OP de forma imutável e a leitura registra qual versão foi usada.</li>
+<li>Gerado em PDF (ReportLab), com download/impressão e fila de impressão no painel.</li>
+</ul>
+<h2 id="10-remanejamento-semanal-entre-lojas">10. Remanejamento semanal entre lojas</h2>
+<ul>
+<li>Conceito separado da reposição CD → loja.</li>
+<li>Rotina semanal, executada no início da segunda-feira do relógio simulado (se feriado,
+  próximo dia útil).</li>
+<li>Entradas: vendas/sell-out por loja, estoque atual, estoque em trânsito, projeção de
+  consumo das próximas 4 semanas por SKU/tamanho e limites de cobertura por loja.</li>
+<li>Lógica:</li>
+<li>Calcular cobertura projetada por loja/SKU/tamanho.</li>
+<li>Identificar sobra (acima do teto) e falta (abaixo do mínimo).</li>
+<li>Gerar transferências <strong>diretas entre lojas</strong> (sem passar pelo CD), respeitando o
+     mínimo de exposição e priorizando menor custo/prazo.</li>
+<li>Atualizar estoque em trânsito e, após recebimento, o estoque de destino.</li>
+<li>Se a rede toda estiver descoberta, sinalizar necessidade de produção/reposição.</li>
+<li>Transferências têm status: sugerida, aprovada, em trânsito, recebida/cancelada. Na
+  simulação, a aprovação pode ser automática; no painel, o usuário pode ajustar.</li>
+<li>Matriz de lead time e custo entre lojas será definida na base (valores fictícios,
+  1 a 3 dias úteis).</li>
+</ul>
+<h2 id="11-simulacao-em-tempo-real-e-api">11. Simulação em tempo real e API</h2>
+<ul>
+<li>Motor de simulação em Python (<code>asyncio</code>) rodando no backend FastAPI, com relógio
+  acelerado configurável, iniciar/pausar/retomar/resetar e velocidade ajustável.</li>
+<li>Estado inicial: coleções históricas, catálogo, estoque inicial do CD e lojas, alguns
+  lotes em WIP e necessidades MTS já planejadas pelo MPS.</li>
+<li>Durante a simulação:</li>
+<li>pedidos online chegam periodicamente via endpoint REST simulado;</li>
+<li>vendas de loja (PDV) acontecem conforme perfis de consumo;</li>
+<li>o sistema aloca estoque, cria necessidades, sequencia e emite talões;</li>
+<li>lotes avançam pelos setores, gerando leituras de QR;</li>
+<li>remanejamentos semanais são calculados e executados;</li>
+<li>expedições e indicadores são atualizados.</li>
+<li>Painel ao vivo no app: feed de eventos, pedidos chegando, estoque por loja/CD, fila
+  e WIP por setor, Gantt, leituras de QR, remanejamentos, alertas de SLA e expedições.</li>
+<li>Atualização do frontend via SSE ou polling (a definir na implementação; REST para
+  ações).</li>
+<li>Endpoints principais previstos:</li>
+<li><code>POST /api/integracoes/pedidos</code> — recebe pedido externo (idempotente);</li>
+<li><code>GET /api/pedidos</code>, <code>GET /api/pedidos/{id}</code>;</li>
+<li><code>GET /api/estoque</code>, <code>GET /api/lojas</code>, <code>GET /api/producao/ops</code>;</li>
+<li><code>GET /api/sequenciamento</code>, <code>POST /api/sequenciamento/recalcular</code>,
+    <code>GET /api/sequenciamento/rodadas</code>, <code>GET /api/sequenciamento/rodadas/{id}</code>;</li>
+<li><code>GET /api/corte/blocos</code>, <code>GET /api/corte/blocos/{id}</code>;</li>
+<li><code>POST /api/qr/scan</code>;</li>
+<li><code>GET /api/taloes</code>, <code>GET /api/taloes/{id}/pdf</code>, <code>GET /api/taloes/fila-impressao</code>;</li>
+<li><code>GET /api/remanejamento</code>, <code>POST /api/remanejamento/executar</code>;</li>
+<li><code>POST /api/simulacao/iniciar|pausar|retomar|resetar|velocidade</code> e
+    <code>GET /api/simulacao/eventos</code> (SSE);</li>
+<li><code>GET /api/auditoria/eventos</code> — trilha de auditoria para conferência.</li>
+<li>Documentação interativa automática em <code>/docs</code> (Swagger/OpenAPI).</li>
+</ul>
+<h2 id="12-power-bi">12. Power BI</h2>
+<ul>
+<li><strong>Relatórios analíticos (<code>.pbix</code>):</strong> construídos no Power BI Desktop a partir dos
+  marts exportados do SQLite. Páginas previstas:</li>
+<li>Visão Executiva (SLA, OTIF, acurácia de previsão, cobertura, alertas);</li>
+<li>Demanda &amp; Coleção (previsto vs. realizado, backtest, WMAPE, viés, sell-through);</li>
+<li>Produção &amp; Sequenciamento (WIP, fila, tempo por setor via QR, OEE, setups,
+     aderência ao plano);</li>
+<li>Rede de Lojas, Estoque &amp; Remanejamento (cobertura por loja, ruptura, vendas,
+     transferências, prontidão de lançamento D-7).</li>
+<li><strong>Tempo real:</strong> o backend terá um conector genérico de snapshots/eventos que envia
+  dados para uma URL configurada por variável de ambiente (<code>POWERBI_PUSH_URL</code>), sem
+  token hardcoded no repositório. No Power BI Service, o caminho inicial é um
+  <strong>Push/Streaming Dataset</strong> criado em "Meu workspace" (API), cujo endpoint já inclui
+  a chave de escrita; não é necessária credencial adicional além dessa URL.</li>
+<li><strong>Ressalva de plataforma:</strong> a Microsoft descontinuou a <em>criação</em> de novos datasets
+  push/streaming no Power BI em 31/10/2027 (os existentes continuam funcionando), e
+  recomenda o Microsoft Fabric Real-Time Intelligence (Eventstream/Eventhouse +
+  Real-Time dashboards) como sucessor. Como o case é de 2026/2027, o Push Dataset
+  ainda é viável; o conector será feito para ser trocado por um destino Fabric sem
+  reescrever o backend. Um caminho alternativo sem deprecation é DirectQuery +
+  atualização automática de página, mais limitado e dependente de banco hospedado.</li>
+<li><strong>Situação da conta (verificada no perfil do Power BI):</strong> conta institucional
+  gratuita com <strong>Microsoft Fabric (Free)</strong> e <strong>Power BI (free)</strong>; não há licença
+  Pro/PPU atribuída. O portal oferece uma <strong>avaliação gratuita de 60 dias</strong> do
+  Microsoft Fabric.</li>
+<li>Com a licença Free, o Power BI permite criar e usar conteúdo próprio em <strong>Meu
+    workspace</strong>, mas não compartilhar nem usar workspaces compartilhados.</li>
+<li>A criação de um <strong>Streaming/Push Dataset</strong> via API em Meu workspace deve ser
+    testada (o endpoint já traz a chave de escrita; não exige OAuth adicional).</li>
+<li>A avaliação de 60 dias do Fabric liberaria capacidade e recursos como
+    Real-Time Intelligence, mas expira; o case <strong>não vai depender</strong> dela.</li>
+<li><strong>Decisão para o portfólio:</strong> o <strong>painel ao vivo do app</strong> é a fonte permanente de
+  acompanhamento em tempo real. No Power BI ficam: (a) os relatórios analíticos
+  <code>.pbix</code> sobre os marts exportados; (b) uma prova de conceito de tempo real com
+  Push/Streaming Dataset em Meu workspace, se o tenant permitir, ou durante a
+  avaliação Fabric. O que exigir licença paga será documentado com capturas/vídeo e
+  roteiro reproduzível, sem comprometer o restante do case.</li>
+<li>Um painel privado no Power BI Service não é acessível a recrutadores; para o
+  público valem o painel do app, os prints/vídeo e os relatórios <code>.pbix</code> no
+  repositório.</li>
+<li>Nenhuma credencial, URL de push, e-mail institucional, ID de usuário ou print do
+  perfil será commitada no repositório. A URL de push fica só no <code>.env</code> local.</li>
+<li>O painel ao vivo do app continua funcionando sem depender do Power BI.</li>
+<li>O Power BI Desktop (gratuito) ainda não está instalado nesta máquina; será
+  necessário instalar para construir e exportar os <code>.pbix</code>.</li>
+</ul>
+<h2 id="13-documentacao-repositorio-boas-praticas-e-testes">13. Documentação, repositório, boas práticas e testes</h2>
+<p>O case é feito para ser <strong>lido, executado e conferido</strong> por terceiros.</p>
+<ul>
+<li><strong>Repositório GitHub</strong> próprio do projeto (<code>projetos/</code>), separado do site pessoal,
+  com documentação em pt-BR, histórico de commits convencionais e licença a definir.
+  O site pessoal linka o repositório, a documentação publicada e o app.</li>
+<li><strong>Documentação como código:</strong> <code>docs/</code> em Markdown com diagramas Mermaid (fluxo,
+  arquitetura, estados de OP, modelo de dados, blocos de corte), publicada como site
+  estático via <strong>MkDocs Material + GitHub Pages</strong> a partir do próprio repositório.
+  Inclui: visão do negócio, regras, dicionário de dados, arquitetura, decisões
+  (ADRs), como rodar, como reproduzir cada número e limitações.</li>
+<li><strong>Regras como código testável:</strong> SLA, alocação de estoque, bloco de corte,
+  congelamento, liberação de talão, remanejamento e setup ficam em módulos Python
+  separados, com testes que documentam cada regra de negócio.</li>
+<li><strong>Qualidade:</strong> layout <code>src/</code>, Python tipado, Pydantic, Ruff (lint/format),
+  pytest, cobertura, pre-commit, <code>.env.example</code>, segredos só no ambiente. CI no
+  GitHub Actions rodando lint + testes + geração reprodutível da base a cada push.</li>
+<li><strong>Testes previstos:</strong> unitários das regras e do otimizador (cenários pequenos com
+  resultado esperado, inclusive o caso "pedido de couro preto pega carona no bloco
+  aberto"); integração da API com banco temporário; propriedades de estoque
+  (saldos = soma dos movimentos, sem estoque negativo); determinismo (mesma seed +
+  configuração = mesma base e mesma simulação); PDF do talão (versão/QR); testes de
+  aceitação do simulado. Cobertura e resultados ficam visíveis no CI.</li>
+<li><strong>Rastreabilidade e auditoria:</strong> toda rodada de sequenciamento, mudança de plano,
+  emissão/reimpressão de talão, leitura de QR, requisição de pedido, movimento de
+  estoque e transferência gera registro consultável no banco e no painel. A base
+  sintética tem seed fixa e o gerador é um comando reproduzível.</li>
+<li><strong>Verificação pública:</strong> documentação publicada, notebooks executados com as
+  análises e backtests, relatórios <code>.pbix</code> e exports no repositório, prints/vídeo do
+  app. Os números citados nos textos vêm de scripts/testes versionados.</li>
+<li><strong>Privacidade:</strong> nenhum dado real de pessoa, cliente, empresa ou conta institucional
+  (e-mail, ID, print de perfil) é commitado.</li>
+</ul>
+<h2 id="14-indicadores-kpis-principais">14. Indicadores (KPIs) principais</h2>
+<ul>
+<li>Previsão: WMAPE, viés, acurácia por coleção/categoria/loja, backtest.</li>
+<li>Pedidos: % expedidos em até 4 dias úteis, OTIF, pedidos em risco, tempo médio até
+  expedição, mix de origem do atendimento (CD, loja, produção).</li>
+<li>Produção: lead time início do corte → expedição (meta 2 dias úteis), tempo por
+  setor via QR, fila, WIP, utilização, aderência ao sequenciamento.</li>
+<li>Sequenciamento: minutos de setup por setor, trocas de material/cor no corte,
+  OPs inseridas no bloco aberto (carona), atraso causado por cada inserção, tempo
+  entre leitura de saída e emissão do próximo talão, rodadas de replanejamento.</li>
+<li>Estoque/rede: cobertura por loja/SKU, ruptura, excesso, sell-through, prontidão de
+  lançamento D-7, pares/custo remanejados, acuracidade de estoque.</li>
+<li>Qualidade: refugo, retrabalho e OEE quando os dados simulados forem incluídos.</li>
+</ul>
+<h2 id="15-premissas-iniciais-a-validar">15. Premissas iniciais a validar</h2>
+<ol>
+<li>CD junto à fábrica em Ivoti/RS.</li>
+<li>D-7 contado em dias corridos antes do lançamento; cobertura inicial de 4 semanas +
+   mínimo de exposição por loja.</li>
+<li>Calendário de fábrica: segunda a sexta, 2 turnos de 8h; feriados configuráveis.
+   Pedidos entram 24/7; não há horário de corte. O SLA de 4 dias úteis conta a partir
+   do primeiro dia útil seguinte quando o pedido chega após 18h ou em dia não útil.</li>
+<li>Matriz de lead time/custo entre lojas (1 a 3 dias úteis) e execução do
+   remanejamento toda segunda-feira; aprovação automática na simulação.</li>
+<li>Limites iniciais de cobertura para remanejamento (ex.: mínimo 2 semanas, máximo 6
+   semanas por loja/SKU) — calibráveis.</li>
+<li>Lote mínimo de fabricação, grade de tamanhos e tempos-padrão por setor serão
+   definidos na geração da base, calibrados para o lead time de 2 dias úteis.</li>
+<li>Expedição completa do pedido (sem expedição parcial) na primeira versão.</li>
+<li>Licenças observadas na conta institucional: Microsoft Fabric (Free) e Power BI
+   (free), sem Pro/PPU, com avaliação Fabric de 60 dias disponível. O tempo real
+   permanente fica no app; Push/Streaming Dataset entra como prova de conceito em Meu
+   workspace (criação até 31/10/2027), se o tenant permitir. Instalação do Power BI
+   Desktop necessária para os <code>.pbix</code>.</li>
+<li>A conta institucional serve apenas para login no Power BI Service; nenhuma
+   credencial, e-mail, ID ou print de perfil será gravado no repositório.</li>
+<li>Bloco de corte definido por material/acabamento + cor; troca de referência dentro
+    do bloco é possível com setup de ferramental; nova OP compatível só é inserida
+    após as OPs já liberadas e se não estourar a janela do bloco.</li>
+<li>O talão é emitido quando a OP é liberada (just-in-time); operação iniciada ou OP
+    liberada é congelada. Mudanças em OP liberada exigem nova versão do talão.</li>
+<li>O otimizador cobre o horizonte móvel de produção; o encaixe geométrico de couro
+    (nesting) não é simulado — o ganho de material por agrupamento é representado por
+    um parâmetro de perda por troca de configuração.</li>
+</ol>
+<h2 id="16-ordem-de-entrega">16. Ordem de entrega</h2>
+<ol>
+<li>Fundação do repositório: git, estrutura, MkDocs, CI, lint, testes, ADRs iniciais.</li>
+<li>Base sintética + dicionário de dados + validação.</li>
+<li>Previsão de coleções e backtest.</li>
+<li>MPS, alocação de lançamento e abastecimento.</li>
+<li>Sistema Amethyst em subentregas: API/pedidos/estoque → sequenciamento contínuo e
+   blocos de corte → QR/talões just-in-time → simulação/painel → remanejamento.</li>
+<li>Dashboards Power BI (analíticos + prova de conceito em tempo real).</li>
+<li>Publicação no site pessoal (página Projetos e páginas de caso).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

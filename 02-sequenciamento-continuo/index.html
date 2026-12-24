@@ -1,0 +1,1401 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="../01-modelo-dados/">
+      
+      
+        <link rel="next" href="../03-estudo-equipamentos-taloes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sequenciamento contínuo - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sequenciamento-continuo-blocos-de-corte-e-emissao-de-taloes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sequenciamento contínuo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-especificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-modelo-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-por-que-mudar-a-regra-de-horario-de-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Por que mudar a regra de horário de corte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prazos-e-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Prazos e calendário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-visao-geral-do-fluxo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Visão geral do fluxo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estados-da-op-e-congelamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estados da OP e congelamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-blocos-de-corte-e-pegar-carona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Blocos de corte e "pegar carona"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Blocos de corte e &#34;pegar carona&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-o-que-define-a-compatibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 O que define a compatibilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-quando-um-pedido-entra-no-bloco-aberto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Quando um pedido entra no bloco aberto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-fechamento-preguicoso-do-bloco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Fechamento preguiçoso do bloco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-exemplo-ilustrativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Exemplo ilustrativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-motor-de-otimizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Motor de otimização
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Motor de otimização">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-gatilhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Gatilhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-sequencia-de-uma-rodada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Sequência de uma rodada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-funcao-objetivo-e-inferencia-de-agrupamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Função objetivo e inferência de agrupamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-baselines-e-avaliacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Baselines e avaliação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-emissao-de-talao-e-qr-just-in-time-modelo-hibrido-op-bundles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Emissão de talão e QR just-in-time (modelo híbrido: OP + bundles)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-auditoria-por-que-esta-op-foi-liberada-agora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Auditoria: por que esta OP foi liberada agora?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-limitacoes-e-decisoes-em-aberto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Limitações e decisões em aberto
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-estudo-equipamentos-taloes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-por-que-mudar-a-regra-de-horario-de-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Por que mudar a regra de horário de corte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prazos-e-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Prazos e calendário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-visao-geral-do-fluxo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Visão geral do fluxo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estados-da-op-e-congelamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estados da OP e congelamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-blocos-de-corte-e-pegar-carona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Blocos de corte e "pegar carona"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Blocos de corte e &#34;pegar carona&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-o-que-define-a-compatibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 O que define a compatibilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-quando-um-pedido-entra-no-bloco-aberto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Quando um pedido entra no bloco aberto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-fechamento-preguicoso-do-bloco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Fechamento preguiçoso do bloco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-exemplo-ilustrativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Exemplo ilustrativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-motor-de-otimizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Motor de otimização
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Motor de otimização">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-gatilhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Gatilhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-sequencia-de-uma-rodada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Sequência de uma rodada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-funcao-objetivo-e-inferencia-de-agrupamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Função objetivo e inferência de agrupamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-baselines-e-avaliacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Baselines e avaliação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-emissao-de-talao-e-qr-just-in-time-modelo-hibrido-op-bundles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Emissão de talão e QR just-in-time (modelo híbrido: OP + bundles)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-auditoria-por-que-esta-op-foi-liberada-agora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Auditoria: por que esta OP foi liberada agora?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-limitacoes-e-decisoes-em-aberto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Limitações e decisões em aberto
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sequenciamento-continuo-blocos-de-corte-e-emissao-de-taloes">Sequenciamento contínuo, blocos de corte e emissão de talões</h1>
+<p>Status: <strong>decisões validadas em 23/12/2026</strong>. Complementa a
+<a href="../00-especificacao/">especificação</a>, o <a href="../01-modelo-dados/">modelo de dados</a> e o
+<a href="../03-estudo-equipamentos-taloes/">estudo de equipamentos, carona e talões</a>.</p>
+<blockquote>
+<p><strong>Decisões validadas (23/12/2026):</strong> frota base do estudo (2 CNCs + 2 balancins no
+Corte), <strong>bloco aberto por recurso</strong>, <strong>talão híbrido</strong> (talão-capa por OP +
+etiquetas de bundle) e bundle inicial de <strong>6 pares (couro/bota) e 12 pares
+(categorias simples)</strong>. A calibração fina (política de carona P0–P3, margem da
+janela, tamanho do bundle) continua sujeita aos experimentos do estudo.</p>
+</blockquote>
+<h2 id="1-por-que-mudar-a-regra-de-horario-de-corte">1. Por que mudar a regra de horário de corte</h2>
+<p>A operação da Amethyst Atelier é orientada a eventos, não a uma fila diária:</p>
+<ul>
+<li>pedidos entram 24/7 pela API;</li>
+<li>o sequenciamento é recalculado quando chega um pedido, quando uma leitura de QR
+  registra início/fim de operação, quando há desvio (refugo, parada, atraso) ou por
+  ação manual;</li>
+<li>o <strong>próximo talão é emitido na hora</strong>, quando a OP anterior sai do setor;</li>
+<li>enquanto o corte está em andamento, pedidos compatíveis com a configuração de
+  material/cor carregada em um recurso de corte (CNC ou balancim) podem "pegar
+  carona" no bloco aberto daquele recurso, sem esperar a próxima troca de material.</li>
+</ul>
+<p>Não existe, portanto, "horário de corte" cortando a fila. O calendário de turnos
+apenas define quando existe capacidade; um pedido que chega fora do turno entra na
+fila e só pode ser produzido quando a fábrica volta a operar.</p>
+<h2 id="2-prazos-e-calendario">2. Prazos e calendário</h2>
+<table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Definição (premissa a validar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semana de trabalho</td>
+<td>Segunda a sexta; feriados configuráveis.</td>
+</tr>
+<tr>
+<td>Turnos da fábrica</td>
+<td>2 turnos de 8h por dia útil (16h de capacidade diária).</td>
+</tr>
+<tr>
+<td>Recebimento de pedidos</td>
+<td>24/7 via API; o timestamp de recebimento é o início do SLA.</td>
+</tr>
+<tr>
+<td>SLA do pedido online</td>
+<td><strong>4 dias úteis</strong>. A data-prazo é D+4 dias úteis, contando o primeiro dia útil seguinte ao recebimento como dia 1. Recebimento após 18h ou em dia não útil começa a contar no primeiro dia útil seguinte.</td>
+</tr>
+<tr>
+<td>Lead time de produção</td>
+<td><strong>2 dias úteis</strong> do início do corte até a entrega na expedição, sem fila = 32 horas-operacionais (2 × 16h). Em horas de relógio, termina no fim do segundo dia útil de calendário.</td>
+</tr>
+<tr>
+<td>Lançamento</td>
+<td>Estoque disponível na loja <strong>7 dias corridos antes</strong> do lançamento (D-7).</td>
+</tr>
+</tbody>
+</table>
+<p>Consequência prática: um pedido que precisa de produção deve iniciar o corte em até
+cerca de 2 dias úteis após o recebimento; fila além disso coloca o SLA em risco.</p>
+<h2 id="3-visao-geral-do-fluxo">3. Visão geral do fluxo</h2>
+<pre class="mermaid"><code>flowchart LR
+    A[API recebe pedido] --&gt; B[Aloca estoque&lt;br/&gt;CD → loja → produção]
+    B --&gt;|precisa produzir| C[Necessidade MTO&lt;br/&gt;ou MTS do MPS]
+    C --&gt; D[Sequenciador&lt;br/&gt;event-driven]
+    D --&gt; E[Passo 1: inserção&lt;br/&gt;no bloco de corte aberto]
+    E --&gt; F[Passo 2: CP-SAT&lt;br/&gt;horizonte móvel]
+    F --&gt; G[OPs liberadas&lt;br/&gt;talão-capa PDF + QR]
+    G --&gt; H[Bundles com etiqueta QR&lt;br/&gt;lidos nos 6 setores]
+    H --&gt;|fim de operação| D
+    F --&gt; I[Trilha de auditoria&lt;br/&gt;e painel ao vivo]</code></pre>
+<p>Termos usados neste documento:</p>
+<ul>
+<li><strong>OP (ordem de produção):</strong> lote de um SKU (referência + cor) com grade de
+  tamanhos e quantidade, que percorre Corte → Costura → Pré-montagem → Montagem →
+  Acabamento → Embalagem/Expedição.</li>
+<li><strong>Recurso de corte:</strong> unidade física que corta (ex.: <code>CNC-01</code>, <code>CNC-02</code>,
+  <code>BAL-01</code>, <code>BAL-02</code>); cada recurso tem seu próprio bloco aberto. O setor Corte é a
+  visão agregada dos recursos.</li>
+<li><strong>Configuração de corte:</strong> material/acabamento + cor carregados em um recurso de
+  corte (ex.: <code>couro liso + preto</code>, <code>camurça + café</code>).</li>
+<li><strong>Bloco de corte:</strong> sequência contígua de OPs cortadas com a mesma configuração,
+  <strong>por recurso</strong> (um bloco aberto por recurso).</li>
+<li><strong>Bundle (lote de transferência):</strong> conjunto de componentes de um mesmo tamanho,
+  cor e referência (até 6 ou 12 pares), que anda junto entre setores e carrega a
+  etiqueta com QR que é lida nos pontos de controle.</li>
+<li><strong>Talão-capa:</strong> talão da OP, com a grade completa e o QR-mestre; os bundles são
+  filhos da OP e o status dela é o rollup das leituras dos bundles.</li>
+<li><strong>Família de setup:</strong> grupo de OPs que compartilham os mesmos recursos de setup em
+  um setor.</li>
+<li><strong>OP liberada:</strong> OP cujo talão-capa já foi emitido e que está congelada no plano.</li>
+<li><strong>Rodada de sequenciamento:</strong> uma execução do motor, com gatilho, snapshot,
+  decisões e justificativa.</li>
+</ul>
+<h2 id="4-estados-da-op-e-congelamento">4. Estados da OP e congelamento</h2>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; planejada
+    planejada --&gt; liberada: entra na janela de liberação&lt;br/&gt;(talão v1 + QR)
+    liberada --&gt; em_producao: 1º scan de início
+    liberada --&gt; planejada: replanejamento manual&lt;br/&gt;(talão substituído)
+    em_producao --&gt; concluida: último scan de saída
+    planejada --&gt; cancelada
+    liberada --&gt; cancelada</code></pre>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Talão</th>
+<th>Pode mudar de posição?</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>planejada</code></td>
+<td>não emitido</td>
+<td>Sim, a cada rodada</td>
+<td>Pode ser criada, fundida, ter datas e prioridade alteradas.</td>
+</tr>
+<tr>
+<td><code>liberada</code></td>
+<td>emitido (vigente)</td>
+<td><strong>Não</strong> automaticamente</td>
+<td>Congelada. Só muda por replanejamento manual justificado, gerando nova versão do talão.</td>
+</tr>
+<tr>
+<td><code>em_producao</code></td>
+<td>emitido</td>
+<td>Operação iniciada é imutável</td>
+<td>O restante da OP segue o roteiro; operações futuras de outras OPs ainda podem mudar.</td>
+</tr>
+<tr>
+<td><code>concluida</code></td>
+<td>histórico</td>
+<td>Não</td>
+<td>Libera o lote para a próxima etapa e gera eventos de estoque.</td>
+</tr>
+<tr>
+<td><code>cancelada</code></td>
+<td>histórico</td>
+<td>Não</td>
+<td>Registra motivo.</td>
+</tr>
+</tbody>
+</table>
+<p>Regras de congelamento:</p>
+<ol>
+<li>Operação com scan de início é congelada.</li>
+<li>OP com talão liberado é congelada; novas OPs <strong>não entram antes</strong> dela no mesmo
+   setor, apenas depois.</li>
+<li>A liberação é <strong>just-in-time</strong>: uma OP vira <code>liberada</code> quando é a próxima a entrar
+   no setor (janela de liberação configurável, padrão 1 OP à frente por recurso).</li>
+<li>No corte, a janela é o <strong>bloco aberto de cada recurso</strong>: a OP que está em corte
+   e a próxima já liberada são fixas; OPs adicionais compatíveis podem ser
+   acrescentadas ao fim do bloco enquanto ele estiver aberto.</li>
+<li>Mudança manual de OP liberada exige motivo, gera nova versão de talão e evento de
+   auditoria.</li>
+</ol>
+<h2 id="5-blocos-de-corte-e-pegar-carona">5. Blocos de corte e "pegar carona"</h2>
+<h3 id="51-o-que-define-a-compatibilidade">5.1 O que define a compatibilidade</h3>
+<p>A chave do bloco é <strong>material/acabamento + cor, por recurso</strong> (CNC e balancim têm
+blocos independentes). A referência (programa no CNC, faca no balancim) é uma
+camada secundária de setup, com custos diferentes por tipo de recurso:</p>
+<table>
+<thead>
+<tr>
+<th>Transição</th>
+<th style="text-align: right;">Setup ilustrativo (min)</th>
+<th>Perda de material</th>
+<th>Racional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesma configuração, mesma referência</td>
+<td style="text-align: right;">~2</td>
+<td>desprezível</td>
+<td>Só ajuste de lote/grade.</td>
+</tr>
+<tr>
+<td>CNC: mesma configuração, referência diferente</td>
+<td style="text-align: right;">3–5</td>
+<td>baixa</td>
+<td>Só troca de programa de corte; sem faca física.</td>
+</tr>
+<tr>
+<td>Balancim: mesma configuração, referência diferente</td>
+<td style="text-align: right;">5–10</td>
+<td>baixa</td>
+<td>Troca de faca (exige faca disponível em estoque).</td>
+</tr>
+<tr>
+<td>Configuração diferente (material ou cor)</td>
+<td style="text-align: right;">15–35</td>
+<td>perda fixa por troca</td>
+<td>Descarregar, limpar e carregar novo material (faixa por tipo de recurso).</td>
+</tr>
+<tr>
+<td>Troca de cor claro → escuro</td>
+<td style="text-align: right;">menor que o inverso</td>
+<td>—</td>
+<td>Matriz <strong>direcionada</strong>: limpeza mais leve.</td>
+</tr>
+<tr>
+<td>Costura: mesma família (linha/construção/fio)</td>
+<td style="text-align: right;">~5</td>
+<td>—</td>
+<td>Só ajuste de linha.</td>
+</tr>
+<tr>
+<td>Costura: família diferente</td>
+<td style="text-align: right;">~20–30</td>
+<td>—</td>
+<td>Setup relevante no gargalo.</td>
+</tr>
+</tbody>
+</table>
+<p>Os valores são <strong>fictícios e calibráveis</strong>; ficarão em tabela de parâmetros e serão
+ajustados com os eventos de QR (seção 6.3).</p>
+<h3 id="52-quando-um-pedido-entra-no-bloco-aberto">5.2 Quando um pedido entra no bloco aberto</h3>
+<p>Ao chegar um pedido que precisa de produção (após a alocação de estoque):</p>
+<ol>
+<li>O sistema cria ou agrupa uma necessidade MTO e uma OP candidata (respeitando
+   lote mínimo e grade de tamanhos).</li>
+<li><strong>Teste de recurso:</strong> quais recursos de corte (CNC/balancim) executam as
+   operações da OP, conforme o roteiro da referência?</li>
+<li><strong>Teste de compatibilidade:</strong> a configuração de corte da OP é igual à do bloco
+   aberto de algum recurso elegível? No balancim, a OP de referência diferente só
+   entra se a faca estiver disponível.</li>
+<li><strong>Teste de capacidade:</strong> o tempo restante até o fim planejado do bloco (ou até a
+   próxima troca de material) comporta o setup de ferramental/programa (se a
+   referência for diferente) + o tempo de corte da OP, com margem de segurança
+   configurável (15, 30 ou 45 min — calibrada no experimento)?</li>
+<li><strong>Teste de proteção:</strong> a inserção não atrasa nenhuma OP já liberada nem nenhuma OP
+   crítica (MTO em risco de SLA ou lote de lançamento com D-7 em risco)? O CP-SAT
+   revalida o impacto no horizonte móvel antes de confirmar.</li>
+<li>Se passar nos testes: a OP é <strong>acrescentada ao fim do bloco</strong> daquele recurso,
+   depois das OPs já liberadas. Se houver mais de uma candidata compatível, entra
+   primeiro a de maior urgência e, no empate, a de melhor encaixe (<em>best fit</em>). Se
+   ela se tornar a próxima, o talão-capa é emitido na mesma rodada.</li>
+<li>Se não couber: o sistema tenta um <strong>bloco futuro já existente</strong> da mesma
+   configuração (consolidação). Se não houver, cria um novo bloco.</li>
+<li>Se a configuração for incompatível: a OP não entra no bloco aberto; vai para o
+   bloco futuro da mesma configuração ou cria um bloco novo, cuja posição é decidida
+   pelo otimizador (urgência × custo de setup).</li>
+</ol>
+<h3 id="53-fechamento-preguicoso-do-bloco">5.3 Fechamento preguiçoso do bloco</h3>
+<p>O bloco não tem duração rígida: ele continua <strong>aberto</strong> enquanto o material/cor
+atual estiver carregado no recurso. Ele só é fechado quando:</p>
+<ul>
+<li>o próximo plano realmente troca de configuração; ou</li>
+<li>não há mais OPs compatíveis planejadas e a capacidade ociosa não se justifica.</li>
+</ul>
+<p>Antes de fechar, o sequenciador procura OPs planejadas compatíveis (inclusive MTS)
+para preencher o tempo restante, preferindo as críticas e as de maior afinidade.
+Isso é o que dá a janela para o pedido de couro preto "pegar carona" até o último
+momento.</p>
+<h3 id="54-exemplo-ilustrativo">5.4 Exemplo ilustrativo</h3>
+<p>Contexto simulado: o recurso <strong>CNC-01</strong> está com <strong>couro liso preto</strong>; bloco aberto
+com 90 min restantes antes da troca planejada para camurça café; OP-121 (próxima,
+couro preto, referência diferente) já liberada com talão.</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Cálculo</th>
+<th>Decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:10 chega pedido MTO de sapatilha couro liso preto, 60 pares, referência nova, prazo em 4 dias úteis</td>
+<td>Compatível; setup de programa 5 min + corte 40 min = 45 min ≤ 90 min; não atrasa OP-121</td>
+<td><strong>Carona:</strong> OP-122 criada e acrescentada ao bloco do CNC-01, depois da OP-121.</td>
+</tr>
+<tr>
+<td>09:18 a OP-120 (em corte) registra QR de saída</td>
+<td>Nova rodada; OP-121 passa a ser a próxima</td>
+<td><strong>Talão-capa da OP-121 emitido na hora</strong>; OP-122 fica como próxima da fila do bloco.</td>
+</tr>
+<tr>
+<td>09:40 chega pedido de scarpin couro branco</td>
+<td>Configuração incompatível com couro preto</td>
+<td>Não entra; vai para bloco futuro de couro branco (ou novo bloco, conforme prazo).</td>
+</tr>
+<tr>
+<td>10:05 OP-121 sai; restam 45 min no bloco</td>
+<td>OP-122 é compatível e é a próxima</td>
+<td><strong>Talão-capa da OP-122 emitido na hora</strong>; bloco fecha em seguida e o CNC-01 troca para camurça café.</td>
+</tr>
+</tbody>
+</table>
+<p>Se a inserção da OP-122 não coubesse nos 90 min, ela não seria forçada no bloco
+aberto: iria para o próximo bloco de couro preto, e o otimizador avaliaria se vale
+antecipar esse bloco.</p>
+<h2 id="6-motor-de-otimizacao">6. Motor de otimização</h2>
+<h3 id="61-gatilhos">6.1 Gatilhos</h3>
+<p>O sequenciador roda quando:</p>
+<ul>
+<li>chega pedido pela API (após alocação de estoque);</li>
+<li>chega leitura de QR de início ou fim de operação;</li>
+<li>há evento de refugo/retrabalho, parada de máquina ou atraso relevante;</li>
+<li>o MPS libera nova necessidade;</li>
+<li>o usuário pede recálculo manual.</li>
+</ul>
+<p>Eventos muito próximos podem ser agrupados (<em>debounce</em> configurável, ex.: 1 minuto
+simulado) para evitar rodadas desnecessárias. Rodadas são idempotentes por
+<code>gatilho + snapshot</code>.</p>
+<h3 id="62-sequencia-de-uma-rodada">6.2 Sequência de uma rodada</h3>
+<ol>
+<li><strong>Snapshot:</strong> estado atual (WIP, filas, estoques, OPs congeladas, bloco aberto,
+   eventos pendentes).</li>
+<li><strong>Passo 1 — inserção no bloco aberto:</strong> heurística rápida (ou mini-modelo) testa
+   candidatos compatíveis com o teste de capacidade e proteção; gera lista de
+   inserções possíveis e seus impactos.</li>
+<li><strong>Passo 2 — horizonte móvel (CP-SAT):</strong> otimiza o restante, com horizonte
+   configurável (ex.: 5 dias úteis), precedência entre setores, capacidade por turno,
+   setups dependentes da sequência, lote mínimo, datas de necessidade e operações
+   congeladas.</li>
+<li><strong>Persistência:</strong> grava a rodada, o antes/depois e cada mudança com motivo.</li>
+<li><strong>Liberação:</strong> identifica a próxima OP de cada setor, emite talão e PDF quando
+   aplicável.</li>
+<li><strong>Publicação:</strong> eventos SSE para o painel ao vivo e feed para o conector Power BI.</li>
+</ol>
+<h3 id="63-funcao-objetivo-e-inferencia-de-agrupamento">6.3 Função objetivo e inferência de agrupamento</h3>
+<p>O CP-SAT trabalha com pesos inteiros documentados em <code>parametros_sequenciamento</code>:</p>
+<ol>
+<li><strong>SLA e lançamento (alto peso):</strong> atraso de MTO além dos 4 dias úteis e de lotes
+   de lançamento além do D-7. O horizonte de planejamento trata atraso como custo
+   crescente.</li>
+<li><strong>Atraso ponderado:</strong> minutos de atraso por prioridade (<code>prioridade_mto</code>,
+   <code>prioridade_lancamento</code>, <code>prioridade_reposicao</code>).</li>
+<li><strong>Setups:</strong> minutos de setup no corte (troca de configuração, com peso maior que
+   troca de ferramental) e na Costura (gargalo). Setups são <strong>dependentes da
+   sequência</strong> e direcionais.</li>
+<li><strong>Material:</strong> perda estimada por troca de configuração de corte (proxy para
+   aproveitamento de couro; ver limitação na seção 9).</li>
+<li><strong>Fluxo/WIP:</strong> tempo de permanência e número de OPs abertas simultaneamente.</li>
+</ol>
+<p>Como as famílias e a matriz de setup são inferidas:</p>
+<ul>
+<li><strong>Famílias por atributos:</strong> corte = material/acabamento + cor; costura = linha ou
+  construção + cor do fio; demais setores = recurso + referência.</li>
+<li><strong>Matriz inicial:</strong> valores de engenharia (fictícios), por setor, direcionais
+  (A→B pode diferir de B→A).</li>
+<li><strong>Calibração com QR:</strong> o intervalo entre a última leitura de saída de uma família
+  e a primeira leitura de saída da família seguinte, no mesmo recurso, estima o
+  setup real (mediana/P75, descontando paradas). A matriz é atualizada após uma
+  janela de observação; valores iniciais e atualizados ficam versionados.</li>
+<li><strong>Sem caixa-preta na primeira versão:</strong> são regras de engenharia + otimização com
+  calibração estatística. Modelos aprendidos de agrupamento (ex.: clustering de
+  atributos) entram apenas como comparação no portfólio.</li>
+</ul>
+<h3 id="64-baselines-e-avaliacao">6.4 Baselines e avaliação</h3>
+<p>O ganho do CP-SAT será comparado com heurísticas simples: EDD, SPT, agrupamento por
+família e "primeiro que chega". Métricas: aderência ao SLA, atraso ponderado,
+minutos de setup, lead time de produção, WIP médio, nº de talões reemitidos e tempo
+de resolução por rodada.</p>
+<h2 id="7-emissao-de-talao-e-qr-just-in-time-modelo-hibrido-op-bundles">7. Emissão de talão e QR just-in-time (modelo híbrido: OP + bundles)</h2>
+<p>A OP é a unidade de planejamento; o <strong>bundle</strong> (lote de transferência por tamanho,
+até 6 pares em couro/bota e 12 nas categorias simples) é a unidade de movimentação e
+de leitura. O fluxo de uma OP no corte:</p>
+<ol>
+<li><code>planejada</code> → sem PDF.</li>
+<li>Entra na janela de liberação (próxima do bloco) → <code>liberada</code>, <strong>talão-capa v1</strong>
+   gerado em PDF (grade completa, roteiro, prazos, QR-mestre), disponível na fila de
+   impressão e no painel.</li>
+<li>O corte da OP pode acontecer em um ou mais ciclos; cada ciclo (<code>lote_corte</code>)
+   produz bundles por tamanho. Quando um bundle fecha na saída do corte, o sistema
+   emite a <strong>etiqueta do bundle</strong> (QR próprio, tamanho, quantidade, referência/cor,
+   OP) e o bundle já pode seguir para a Costura — a costura não espera a OP inteira.</li>
+<li>Operador/coletor lê o <strong>QR do bundle</strong> na entrada e na saída de cada setor; o
+   status da OP é o rollup dos bundles (soma de quantidade por estado e tamanho).</li>
+<li>A saída do último bundle do ciclo dispara nova rodada; a próxima OP do bloco é
+   liberada e seu talão-capa é gerado imediatamente.</li>
+<li>Replanejamento de OP liberada gera <code>v2</code>, <code>v3</code>... do talão-capa e marca a versão
+   anterior como <code>substituida</code>. O QR do talão-capa carrega a identidade imutável da
+   OP e a versão (<code>AMT|OP|&lt;op_token&gt;|&lt;versao&gt;</code>); o QR do bundle carrega a identidade
+   do bundle e a versão (<code>AMT|BLD|&lt;bundle_token&gt;|&lt;versao&gt;</code>). Leitura de versão
+   antiga é registrada com alerta para troca da etiqueta.</li>
+<li>Refugo/retrabalho é registrado <strong>por bundle e tamanho</strong>; a OP acompanha o saldo.
+   Reposição de pares refugados gera novo bundle (e nova etiqueta), rastreável até o
+   original.</li>
+</ol>
+<p>O talão-capa continua com os campos definidos na especificação (OP, origem/finalidade,
+coleção, referência, cor, material, grade de tamanhos, total de pares, roteiro por
+setor, operações, prazos/datas planejadas, sequência/prioridade, responsável,
+observações, status e QR). A etiqueta de bundle é menor: OP, bundle, tamanho,
+quantidade, configuração de corte e QR.</p>
+<p>Exemplo (20 pares de bota preta, grade 33:2/34:4/35:5/36:4/37:3/38:2, N=6):
+1 talão-capa + 6 etiquetas de bundle (2, 4, 5, 4, 3, 2 pares). Se os 20 pares
+fossem todos do tamanho 35: 4 etiquetas (6, 6, 6, 2). Leituras por OP (1 por setor
+× 6 setores): 6 no modelo "só OP", 36 no híbrido, 120 no "por par" — detalhes no
+<a href="../03-estudo-equipamentos-taloes/">estudo</a>, seção 5.</p>
+<h2 id="8-auditoria-por-que-esta-op-foi-liberada-agora">8. Auditoria: por que esta OP foi liberada agora?</h2>
+<p>Cada rodada grava um registro consultável (<code>sequenciamento_rodadas</code>) com:</p>
+<ul>
+<li>data/hora simulada, gatilho, id do evento/requisição, snapshot resumido;</li>
+<li>OPs congeladas, candidatos compatíveis ao bloco aberto;</li>
+<li>resultado: OPs inseridas, movidas, liberadas ou congeladas;</li>
+<li>objetivo antes e depois por componente (SLA, atraso, setup, fluxo);</li>
+<li>status do solver, tempo de resolução e parâmetros/seed usados;</li>
+<li>para cada mudança: motivo textual e legível (ex.: "pedido MTO couro preto
+  compatível com bloco aberto; setup de facas 10 min + corte 35 min; impacto em
+  OP-121: nenhum").</li>
+</ul>
+<p>No app, a OP exibe o link "por que esta OP?" com a rodada que a liberou. A API expõe
+<code>GET /api/sequenciamento/rodadas/{id}</code> e <code>GET /api/auditoria/eventos</code>.</p>
+<h2 id="9-limitacoes-e-decisoes-em-aberto">9. Limitações e decisões em aberto</h2>
+<ul>
+<li><strong>Encaixe geométrico de couro (nesting)</strong> não é simulado: o ganho de material é
+  representado por uma perda fixa por troca de configuração, documentada como proxy.</li>
+<li><strong>Carona:</strong> aprovada a regra do bloco aberto por recurso (seção 5). A calibração
+  fina — política P0–P3, margem da janela, prioridade entre candidatos — sai dos
+  experimentos do <a href="../03-estudo-equipamentos-taloes/">estudo</a> e vira ADR.</li>
+<li><strong>OP inteira no planejamento:</strong> a OP não é dividida entre o bloco aberto e o
+  próximo bloco; mas ela é <strong>cortada e liberada em bundles</strong> por tamanho
+  (<em>lot streaming</em>), que seguem para a Costura sem esperar a OP inteira.</li>
+<li><strong>Tamanho do bundle:</strong> 6 pares (couro/bota) e 12 pares (categorias simples) como
+  premissa inicial; o experimento testa 2, 6, 12 e 20 pares.</li>
+<li><strong>Emissão automática:</strong> na simulação o talão é sempre emitido ao liberar; num modo
+  real, pode haver aprovação manual opcional antes da impressão.</li>
+<li><strong>Coisas para validar:</strong> regra de contagem do SLA (primeiro dia útil seguinte,
+  18h) e lead time de 2 dias úteis = 32 horas-operacionais.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

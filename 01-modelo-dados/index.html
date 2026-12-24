@@ -1,0 +1,1257 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="../00-especificacao/">
+      
+      
+        <link rel="next" href="../02-sequenciamento-continuo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Modelo de dados - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#amethyst-atelier-modelo-de-dados-conceitual-rascunho" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modelo de dados
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-especificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-produto-e-colecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Produto e coleção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-locais-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Locais e rede
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-demanda-vendas-e-previsao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Demanda, vendas e previsão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-planejamento-mps-e-necessidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Planejamento (MPS) e necessidades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pedidos-estoque-e-alocacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Pedidos, estoque e alocação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-producao-qr-e-taloes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Produção, QR e talões
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sequenciamento-auditoria-e-integracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sequenciamento, auditoria e integração
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-marts-e-visoes-para-power-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Marts e visões para Power BI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-regras-de-integridade-e-modelagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Regras de integridade e modelagem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pontos-a-detalhar-antes-de-implementar-a-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Pontos a detalhar antes de implementar a base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-decisoes-validadas-do-estudo-23122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Decisões validadas do estudo (23/12/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sequenciamento-continuo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-estudo-equipamentos-taloes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-produto-e-colecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Produto e coleção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-locais-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Locais e rede
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-demanda-vendas-e-previsao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Demanda, vendas e previsão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-planejamento-mps-e-necessidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Planejamento (MPS) e necessidades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pedidos-estoque-e-alocacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Pedidos, estoque e alocação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-producao-qr-e-taloes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Produção, QR e talões
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sequenciamento-auditoria-e-integracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sequenciamento, auditoria e integração
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-marts-e-visoes-para-power-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Marts e visões para Power BI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-regras-de-integridade-e-modelagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Regras de integridade e modelagem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pontos-a-detalhar-antes-de-implementar-a-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Pontos a detalhar antes de implementar a base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-decisoes-validadas-do-estudo-23122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Decisões validadas do estudo (23/12/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="amethyst-atelier-modelo-de-dados-conceitual-rascunho">Amethyst Atelier — Modelo de dados conceitual (rascunho)</h1>
+<p>Banco previsto: <strong>SQLite</strong> com SQLAlchemy. Os nomes abaixo são provisórios e serão
+detalhados no dicionário de dados antes da geração da base.</p>
+<p>Convenções:</p>
+<ul>
+<li>Todos os dados são sintéticos.</li>
+<li>Datas/horas de eventos do simulador usam tanto o horário simulado quanto o horário
+  real de execução, quando fizer sentido para auditoria.</li>
+<li>Saldos de estoque são mantidos em tabela de saldo para consulta rápida e também
+  registrados em movimentos; os dois devem ser consistentes.</li>
+<li>Segredos (ex.: URL de push do Power BI) ficam em variáveis de ambiente, nunca no
+  banco, no código versionado ou no repositório.</li>
+</ul>
+<h2 id="1-produto-e-colecao">1. Produto e coleção</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colecoes</code></td>
+<td><code>id</code>, <code>nome</code>, <code>estacao</code>, <code>data_lancamento</code>, <code>eh_historica</code>, <code>status</code></td>
+<td>Ex.: Verão 2027; coleções passadas usadas no backtest.</td>
+</tr>
+<tr>
+<td><code>referencias</code></td>
+<td><code>id</code>, <code>codigo</code>, <code>nome</code>, <code>categoria</code>, <code>linha</code>, <code>material_principal</code>, <code>tipo_salto</code>, <code>solado</code>, <code>preco</code>, <code>colecao_id</code>, <code>grade_id</code>, <code>data_lancamento</code>, <code>ativo</code></td>
+<td>Referência = modelo/estilo.</td>
+</tr>
+<tr>
+<td><code>atributos_referencia</code></td>
+<td><code>id</code>, <code>referencia_id</code>, <code>atributo</code>, <code>valor</code></td>
+<td>Flexibilidade para atributos usados na previsão por analogia.</td>
+</tr>
+<tr>
+<td><code>skus</code></td>
+<td><code>id</code>, <code>referencia_id</code>, <code>codigo_sku</code>, <code>cor</code>, <code>material_acabamento</code>, <code>ativo</code></td>
+<td>SKU = referência + cor.</td>
+</tr>
+<tr>
+<td><code>variantes</code></td>
+<td><code>id</code>, <code>sku_id</code>, <code>tamanho</code>, <code>codigo_barras</code></td>
+<td>Unidade rastreada de estoque, pedido e produção.</td>
+</tr>
+<tr>
+<td><code>grades_tamanho</code></td>
+<td><code>id</code>, <code>nome</code>, <code>descricao</code>, <code>ativo</code></td>
+<td>Ex.: grade feminina 33–40.</td>
+</tr>
+<tr>
+<td><code>grade_tamanho_itens</code></td>
+<td><code>id</code>, <code>grade_id</code>, <code>tamanho</code>, <code>participacao</code></td>
+<td>Curva de referência; ajustada também por loja/categoria.</td>
+</tr>
+</tbody>
+</table>
+<p>Relação: <code>colecoes 1—N referencias 1—N skus 1—N variantes</code>.</p>
+<h2 id="2-locais-e-rede">2. Locais e rede</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lojas</code></td>
+<td><code>id</code>, <code>codigo</code>, <code>nome</code>, <code>cidade</code>, <code>uf</code>, <code>lead_time_cd_dias_uteis</code>, <code>ativa</code></td>
+<td>As 5 lojas físicas.</td>
+</tr>
+<tr>
+<td><code>locais_estoque</code></td>
+<td><code>id</code>, <code>tipo</code> (<code>cd</code>, <code>loja</code>), <code>loja_id</code>, <code>nome</code>, <code>ativo</code></td>
+<td>O CD representa a fábrica/CD de Ivoti; as lojas também são locais de estoque.</td>
+</tr>
+<tr>
+<td><code>parametros_estoque</code></td>
+<td><code>id</code>, <code>local_id</code>, <code>variante_id</code>, <code>minimo_exibicao</code>, <code>minimo_seguranca</code>, <code>cobertura_alvo_semanas</code>, <code>ativo</code></td>
+<td>Base para reposição, ship-from-store e remanejamento.</td>
+</tr>
+<tr>
+<td><code>parametros_producao</code></td>
+<td><code>id</code>, <code>sku_id</code>, <code>lote_minimo_pares</code>, <code>multiplo_lote</code>, <code>lead_time_producao_dias_uteis</code>, <code>ativo</code></td>
+<td>Lote mínimo e múltiplos de fabricação.</td>
+</tr>
+<tr>
+<td><code>matriz_transferencia</code></td>
+<td><code>id</code>, <code>origem_local_id</code>, <code>destino_local_id</code>, <code>lead_time_dias_uteis</code>, <code>custo_por_par</code>, <code>ativo</code></td>
+<td>Valores fictícios para remanejamento direto entre lojas.</td>
+</tr>
+</tbody>
+</table>
+<p>Premissas: CD e fábrica no mesmo local em Ivoti/RS. <code>lojas</code> e <code>locais_estoque</code>
+podem ser unificados na implementação; no conceito, o local de estoque é a chave
+usada pelos movimentos.</p>
+<h2 id="3-demanda-vendas-e-previsao">3. Demanda, vendas e previsão</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demanda_historica_semanal</code></td>
+<td><code>id</code>, <code>colecao_id</code>, <code>sku_id</code>, <code>loja_id</code>, <code>semana_relativa</code>, <code>quantidade</code></td>
+<td>Base de treino/backtest das coleções passadas.</td>
+</tr>
+<tr>
+<td><code>vendas_loja</code></td>
+<td><code>id</code>, <code>loja_id</code>, <code>variante_id</code>, <code>data_hora</code>, <code>quantidade</code>, <code>preco_unitario</code>, <code>origem</code> (<code>historico</code>, <code>simulado</code>)</td>
+<td>Vendas de PDV, usadas para consumo por loja e sell-out.</td>
+</tr>
+<tr>
+<td><code>previsao_rodadas</code></td>
+<td><code>id</code>, <code>colecao_alvo_id</code>, <code>data_geracao</code>, <code>modelo</code>, <code>parametros_json</code>, <code>wmape</code>, <code>bias</code>, <code>status</code></td>
+<td>Uma rodada de previsão/backtest.</td>
+</tr>
+<tr>
+<td><code>previsoes</code></td>
+<td><code>id</code>, <code>rodada_id</code>, <code>colecao_id</code>, <code>sku_id</code>, <code>loja_id</code>, <code>semana_relativa</code>, <code>quantidade_prevista</code>, <code>cenario</code></td>
+<td>Previsão por SKU/cor, semana e loja.</td>
+</tr>
+<tr>
+<td><code>previsao_backtest</code></td>
+<td><code>id</code>, <code>rodada_id</code>, <code>colecao_teste_id</code>, <code>sku_id</code>, <code>semana_relativa</code>, <code>quantidade_prevista</code>, <code>quantidade_real</code></td>
+<td>Resultados do backtest leave-one-collection-out.</td>
+</tr>
+</tbody>
+</table>
+<p>A abertura por loja pode ser derivada do perfil histórico de consumo por
+categoria/cor/tamanho. O modelo de previsão em si será detalhado no Projeto 1.</p>
+<h2 id="4-planejamento-mps-e-necessidades">4. Planejamento (MPS) e necessidades</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mps_planos</code></td>
+<td><code>id</code>, <code>nome</code>, <code>data_geracao</code>, <code>horizonte_semanas</code>, <code>cenario</code>, <code>status</code></td>
+<td>Planos versionados.</td>
+</tr>
+<tr>
+<td><code>mps_linhas</code></td>
+<td><code>id</code>, <code>plano_id</code>, <code>sku_id</code>, <code>semana</code>, <code>tipo_demanda</code> (<code>lancamento_loja</code>, <code>reposicao_loja</code>, <code>estoque_site</code>), <code>loja_id</code>, <code>quantidade_planejada</code>, <code>data_necessidade</code>, <code>status</code></td>
+<td>Plano mestre por SKU/semana/destino.</td>
+</tr>
+<tr>
+<td><code>capacidade_setor</code></td>
+<td><code>id</code>, <code>setor_id</code>, <code>data</code>, <code>turno</code>, <code>minutos_disponiveis</code>, <code>minutos_parada_planejada</code></td>
+<td>Calendário de capacidade.</td>
+</tr>
+<tr>
+<td><code>necessidades_producao</code></td>
+<td><code>id</code>, <code>origem_tipo</code> (<code>mps</code>, <code>pedido</code>), <code>origem_id</code>, <code>sku_id</code>, <code>quantidade</code>, <code>data_necessidade</code>, <code>prioridade</code>, <code>status</code>, <code>op_id</code></td>
+<td>Necessidades que podem virar lote/OP.</td>
+</tr>
+<tr>
+<td><code>carga_setor</code></td>
+<td><code>plano_id</code>, <code>setor_id</code>, <code>semana</code>, <code>minutos_capacidade</code>, <code>minutos_carregados</code>, <code>status</code></td>
+<td>Pode ser view/materialização para BI.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-pedidos-estoque-e-alocacao">5. Pedidos, estoque e alocação</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pedidos</code></td>
+<td><code>id</code>, <code>id_externo</code> (único), <code>canal</code>, <code>data_hora_recebimento</code>, <code>data_desejada_expedicao</code>, <code>status</code>, <code>prioridade</code>, <code>data_expedicao</code>, <code>origem_atendimento</code></td>
+<td><code>id_externo</code> garante idempotência da integração.</td>
+</tr>
+<tr>
+<td><code>pedido_itens</code></td>
+<td><code>id</code>, <code>pedido_id</code>, <code>variante_id</code>, <code>quantidade</code>, <code>quantidade_atendida</code>, <code>origem_alocacao</code> (<code>cd</code>, <code>loja:&lt;id&gt;</code>, <code>producao</code>), <code>op_id</code>, <code>status_item</code></td>
+<td>Pode haver mais de uma origem para o mesmo pedido, conforme a regra de alocação.</td>
+</tr>
+<tr>
+<td><code>estoque_saldos</code></td>
+<td><code>id</code>, <code>local_id</code>, <code>variante_id</code>, <code>quantidade_disponivel</code>, <code>quantidade_reservada</code>, <code>atualizado_em</code></td>
+<td>Saldo atual por local e variante.</td>
+</tr>
+<tr>
+<td><code>movimentos_estoque</code></td>
+<td><code>id</code>, <code>data_hora</code>, <code>tipo</code>, <code>local_origem_id</code>, <code>local_destino_id</code>, <code>variante_id</code>, <code>quantidade</code>, <code>referencia_tipo</code>, <code>referencia_id</code></td>
+<td>Tipos: entrada de produção, reserva/liberação, venda, expedição, transferência, ajuste.</td>
+</tr>
+<tr>
+<td><code>transferencias</code></td>
+<td><code>id</code>, <code>tipo</code> (<code>reposicao_cd_loja</code>, <code>remanejamento_loja</code>), <code>origem_local_id</code>, <code>destino_local_id</code>, <code>variante_id</code>, <code>quantidade</code>, <code>status</code>, <code>data_criacao</code>, <code>data_envio</code>, <code>data_prevista_recebimento</code>, <code>data_recebimento</code>, <code>custo_estimado</code>, <code>execucao_remanejamento_id</code>, <code>motivo</code></td>
+<td>Transferência de estoque; ship-from-store é registrado como expedição de pedido com origem na loja.</td>
+</tr>
+<tr>
+<td><code>execucoes_remanejamento</code></td>
+<td><code>id</code>, <code>data_hora_simulada</code>, <code>status</code>, <code>total_sugerido</code>, <code>total_aprovado</code>, <code>observacao</code></td>
+<td>Agrupa uma rodada semanal de remanejamento.</td>
+</tr>
+</tbody>
+</table>
+<p>Observação: <code>origem_atendimento</code> e <code>origem_alocacao</code> serão detalhados na
+implementação; a regra de negócio é CD/site → excedente de loja → produção MTO.</p>
+<h2 id="6-producao-qr-e-taloes">6. Produção, QR e talões</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setores</code></td>
+<td><code>id</code>, <code>nome</code>, <code>ordem</code>, <code>eh_gargalo</code>, <code>ativo</code></td>
+<td>Corte, Costura, Pré-montagem, Montagem, Acabamento, Embalagem/Expedição.</td>
+</tr>
+<tr>
+<td><code>equipamentos</code></td>
+<td><code>id</code>, <code>codigo</code>, <code>nome</code>, <code>setor_id</code>, <code>tipo</code>, <code>quantidade</code>, <code>capacidade_nominal_pares_h</code>, <code>atributos_json</code>, <code>ativo</code></td>
+<td>Frota por setor (estudo 03, seção 3): CNC, balancim, chanfro, costura, montagem etc.</td>
+</tr>
+<tr>
+<td><code>recursos_produtivos</code></td>
+<td><code>id</code>, <code>equipamento_id</code>, <code>codigo</code> (<code>CNC-01</code>, <code>BAL-02</code>...), <code>status</code>, <code>ativo</code></td>
+<td>Unidades físicas que o sequenciador escolhe e o QR registra.</td>
+</tr>
+<tr>
+<td><code>roteiro_operacoes</code></td>
+<td><code>id</code>, <code>categoria</code>/<code>referencia_id</code>, <code>setor_id</code>, <code>sequencia</code>, <code>operacao</code>, <code>equipamento_tipo_id</code>, <code>minutos_por_par</code>, <code>tempo_fixo_min</code>, <code>setup_min</code></td>
+<td>Operações por referência/categoria e tipos de recurso elegíveis; base de <code>tempos_padrao</code> (visão agregada por setor).</td>
+</tr>
+<tr>
+<td><code>tempos_padrao</code></td>
+<td><code>id</code>, <code>categoria</code>/<code>sku_id</code>, <code>setor_id</code>, <code>sequencia</code>, <code>minutos_por_par</code>, <code>tempo_fixo_min</code></td>
+<td>Calibrados para o lead time de 2 dias úteis sem fila.</td>
+</tr>
+<tr>
+<td><code>familias_setup</code></td>
+<td><code>id</code>, <code>setor_id</code>, <code>chave</code>, <code>descricao</code>, <code>atributos_json</code></td>
+<td>Ex.: corte = material/acabamento + cor; costura = linha/construção + cor do fio.</td>
+</tr>
+<tr>
+<td><code>matriz_setup</code></td>
+<td><code>id</code>, <code>setor_id</code>, <code>familia_origem_id</code>, <code>familia_destino_id</code>, <code>minutos_setup</code>, <code>perda_material_proxy</code>, <code>origem_calibracao</code> (<code>engenharia</code>, <code>qr</code>), <code>versao</code></td>
+<td>Matriz <strong>direcional</strong> (A→B pode diferir de B→A); calibrada pelos eventos de QR.</td>
+</tr>
+<tr>
+<td><code>ordens_producao</code></td>
+<td><code>id</code>, <code>op_token</code> (único), <code>numero</code>, <code>tipo</code> (<code>mps_lancamento</code>, <code>mps_reposicao</code>, <code>mps_estoque_site</code>, <code>mto_pedido</code>), <code>sku_id</code>, <code>quantidade_total</code>, <code>data_criacao</code>, <code>data_necessidade_expedicao</code>, <code>data_planejada_inicio_corte</code>, <code>data_planejada_fim_expedicao</code>, <code>data_real_inicio_corte</code>, <code>data_real_fim_expedicao</code>, <code>prioridade</code>, <code>status</code> (<code>planejada</code>, <code>liberada</code>, <code>em_producao</code>, <code>concluida</code>, <code>cancelada</code>), <code>origem_necessidade_id</code>, <code>data_liberacao</code>, <code>rodada_liberacao_id</code></td>
+<td>Lote/OP de produção. <code>op_token</code> é a identidade imutável usada no QR.</td>
+</tr>
+<tr>
+<td><code>blocos_corte</code></td>
+<td><code>id</code>, <code>recurso_id</code>, <code>ordem</code>, <code>material_acabamento</code>, <code>cor</code>, <code>status</code> (<code>aberto</code>, <code>fechado</code>), <code>inicio_planejado</code>, <code>fim_planejado</code>, <code>inicio_real</code>, <code>fim_real</code>, <code>motivo_fechamento</code>, <code>criado_em_rodada_id</code></td>
+<td>Um bloco aberto <strong>por recurso de corte</strong> (CNC e balancim independentes).</td>
+</tr>
+<tr>
+<td><code>bloco_corte_ops</code></td>
+<td><code>id</code>, <code>bloco_id</code>, <code>op_id</code>, <code>posicao</code>, <code>origem_insercao</code> (<code>planejamento</code>, <code>carona</code>, <code>consolidacao</code>), <code>setup_estimado_min</code>, <code>inserido_em_rodada_id</code></td>
+<td>Ordem das OPs dentro do bloco; unicidade por <code>(bloco_id, op_id)</code> e <code>(bloco_id, posicao)</code>.</td>
+</tr>
+<tr>
+<td><code>op_tamanhos</code></td>
+<td><code>id</code>, <code>op_id</code>, <code>tamanho</code>, <code>quantidade</code></td>
+<td>Grade do lote.</td>
+</tr>
+<tr>
+<td><code>lotes_corte</code></td>
+<td><code>id</code>, <code>op_id</code>, <code>recurso_id</code>, <code>sequencia</code>, <code>quantidade_pares</code>, <code>inicio_previsto</code>, <code>fim_previsto</code>, <code>inicio_real</code>, <code>fim_real</code>, <code>lote_material</code></td>
+<td>Ciclo físico de corte da OP; um lote pode gerar vários bundles.</td>
+</tr>
+<tr>
+<td><code>bundles</code></td>
+<td><code>id</code>, <code>bundle_token</code> (único), <code>op_id</code>, <code>lote_corte_id</code>, <code>tamanho</code>, <code>quantidade</code>, <code>versao</code>, <code>status</code> (<code>aberto</code>, <code>em_fluxo</code>, <code>concluido</code>, <code>cancelado</code>), <code>talao_id</code></td>
+<td>Lote de transferência por tamanho (até 6 ou 12 pares); etiqueta com QR; a OP é o rollup.</td>
+</tr>
+<tr>
+<td><code>op_operacoes</code></td>
+<td><code>id</code>, <code>op_id</code>, <code>setor_id</code>, <code>sequencia</code>, <code>tempo_previsto_min</code>, <code>data_prevista_inicio</code>, <code>data_prevista_fim</code>, <code>data_real_inicio</code>, <code>data_real_fim</code>, <code>status</code></td>
+<td>Plano e execução por setor.</td>
+</tr>
+<tr>
+<td><code>op_pedido_alocacoes</code></td>
+<td><code>id</code>, <code>op_id</code>, <code>pedido_item_id</code>, <code>quantidade</code></td>
+<td>Ligações entre OPs e pedidos MTO.</td>
+</tr>
+<tr>
+<td><code>taloes</code></td>
+<td><code>id</code>, <code>tipo</code> (<code>op</code>, <code>bundle</code>), <code>op_id</code>, <code>bundle_id</code>, <code>numero</code>, <code>versao</code>, <code>data_emissao</code>, <code>qr_token</code>, <code>qr_payload</code>, <code>caminho_pdf</code>, <code>status</code> (<code>vigente</code>, <code>substituido</code>), <code>motivo_emissao</code> (<code>liberacao</code>, <code>fechamento_bundle</code>, <code>replanejamento</code>, <code>reimpressao</code>), <code>rodada_id</code>, <code>substitui_talao_id</code></td>
+<td>Talão-capa por OP + etiquetas de bundle; versões preservadas para histórico/reimpressão.</td>
+</tr>
+<tr>
+<td><code>eventos_qr</code></td>
+<td><code>id</code>, <code>timestamp_simulado</code>, <code>data_hora_real</code>, <code>talao_id</code>, <code>versao_talao_lida</code>, <code>alerta_versao_desatualizada</code>, <code>op_id</code>, <code>bundle_id</code>, <code>recurso_id</code>, <code>setor_id</code>, <code>tipo_evento</code> (<code>entrada</code>, <code>saida</code>), <code>quantidade</code>, <code>operador_ficticio</code>, <code>origem</code> (<code>simulador</code>, <code>api</code>)</td>
+<td>Leituras nos pontos de controle de todos os setores; apontam para a etiqueta do bundle (derivam OP).</td>
+</tr>
+<tr>
+<td><code>eventos_producao</code></td>
+<td><code>id</code>, <code>timestamp_simulado</code>, <code>tipo</code>, <code>op_id</code>, <code>setor_id</code>, <code>payload_json</code></td>
+<td>Eventos auxiliares: início/fim, parada, retomada etc.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-sequenciamento-auditoria-e-integracao">7. Sequenciamento, auditoria e integração</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos principais</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sequenciamento_rodadas</code></td>
+<td><code>id</code>, <code>timestamp_simulado</code>, <code>gatilho</code> (<code>pedido</code>, <code>qr</code>, <code>mps</code>, <code>desvio</code>, <code>manual</code>), <code>evento_id</code>, <code>status_solver</code>, <code>tempo_resolucao_ms</code>, <code>objetivo_antes_json</code>, <code>objetivo_depois_json</code>, <code>ops_congeladas_json</code>, <code>snapshot_resumo_json</code>, <code>parametros_versao</code>, <code>seed</code></td>
+<td>Trilha de auditoria de cada recálculo do sequenciamento.</td>
+</tr>
+<tr>
+<td><code>sequenciamento_alteracoes</code></td>
+<td><code>id</code>, <code>rodada_id</code>, <code>op_id</code>, <code>tipo_alteracao</code> (<code>criada</code>, <code>inserida_bloco</code>, <code>movida</code>, <code>liberada</code>, <code>congelada</code>, <code>talao_emitido</code>), <code>valor_antes</code>, <code>valor_depois</code>, <code>motivo</code>, <code>impacto_json</code></td>
+<td>Explica cada mudança de plano de forma legível.</td>
+</tr>
+<tr>
+<td><code>integracoes_pedidos_log</code></td>
+<td><code>id</code>, <code>id_externo</code>, <code>recebido_em</code>, <code>payload_json</code>, <code>http_status</code>, <code>resposta_json</code>, <code>pedido_id</code></td>
+<td>Auditoria e depuração da API de pedidos; apoia a idempotência.</td>
+</tr>
+<tr>
+<td><code>execucoes_simulacao</code></td>
+<td><code>id</code>, <code>seed</code>, <code>status</code>, <code>velocidade</code>, <code>timestamp_simulado_atual</code>, <code>iniciada_em</code>, <code>pausada_em</code>, <code>finalizada_em</code></td>
+<td>Controle do relógio acelerado.</td>
+</tr>
+<tr>
+<td><code>eventos_simulacao</code></td>
+<td><code>id</code>, <code>execucao_id</code>, <code>sequencia</code>, <code>timestamp_simulado</code>, <code>tipo</code> (pedido_recebido, qr, expedicao, remanejamento etc.), <code>entidade</code>, <code>entidade_id</code>, <code>payload_json</code>, <code>criado_em</code></td>
+<td>Feed do painel ao vivo, auditoria e base para push ao Power BI.</td>
+</tr>
+<tr>
+<td><code>config_simulacao</code></td>
+<td><code>id</code>, <code>parametro</code>, <code>valor</code></td>
+<td>Velocidade, taxa de pedidos, janela de liberação, debounce etc.</td>
+</tr>
+<tr>
+<td><code>parametros_sequenciamento</code></td>
+<td><code>id</code>, <code>parametro</code>, <code>valor</code>, <code>descricao</code>, <code>versao</code></td>
+<td>Pesos do objetivo, margem de segurança do bloco, horizonte móvel.</td>
+</tr>
+</tbody>
+</table>
+<p>Não haverá tabela com token do Power BI. O envio em tempo real lerá
+<code>POWERBI_PUSH_URL</code> do ambiente.</p>
+<h2 id="8-marts-e-visoes-para-power-bi">8. Marts e visões para Power BI</h2>
+<p>Os relatórios vão consumir marts exportados para CSV/Parquet ou views SQL, por
+exemplo:</p>
+<ul>
+<li><code>mart_demanda</code>: previsão vs. realizado por coleção, SKU/cor, semana e loja.</li>
+<li><code>mart_capacidade_mps</code>: carga vs. capacidade por setor/semana/cenário.</li>
+<li><code>mart_pedidos_sla</code>: pedidos, prazo, expedição, atraso, origem do atendimento.</li>
+<li><code>mart_producao_etapas</code>: OP/lote, datas planejadas vs. reais, tempo por setor via QR.</li>
+<li><code>mart_estoque_rede</code>: cobertura, ruptura, excesso e estoque em trânsito por loja.</li>
+<li><code>mart_remanejamento</code>: transferências sugeridas/realizadas, pares e custo.</li>
+<li><code>mart_colecao_loja</code>: sell-out, sell-through e prontidão de lançamento por loja.</li>
+<li><code>mart_sequenciamento</code>: rodadas, setups, inserções em bloco aberto (carona), lead
+  time entre liberação e início, talões emitidos/reimpressos.</li>
+<li><code>mart_auditoria</code>: eventos e mudanças de plano explicadas, para conferência.</li>
+</ul>
+<p>Dimensões previstas no modelo do Power BI: tempo, produto/SKU, loja/local, setor,
+coleção, tipo de origem do pedido e tipo de transferência.</p>
+<h2 id="9-regras-de-integridade-e-modelagem">9. Regras de integridade e modelagem</h2>
+<ul>
+<li><code>pedidos.id_externo</code> único para idempotência; toda requisição de pedido também
+  fica registrada em <code>integracoes_pedidos_log</code>.</li>
+<li><code>estoque_saldos</code> único por <code>(local_id, variante_id)</code>.</li>
+<li><code>taloes</code> versionado; talão-capa: apenas um vigente por OP e tipo <code>op</code> (índice
+  único parcial); etiqueta de bundle: apenas uma vigente por <code>bundle_id</code> e versão.
+  <code>qr_token</code>/<code>op_token</code>/<code>bundle_token</code> imutáveis.</li>
+<li><code>blocos_corte</code>: apenas um bloco <code>aberto</code> por <code>recurso_id</code>.</li>
+<li><code>bloco_corte_ops</code>: unicidade por <code>(bloco_id, op_id)</code> e <code>(bloco_id, posicao)</code>.</li>
+<li><code>bundles</code>: <code>tamanho + op_id</code> único entre bundles vigentes (sem mistura de
+  tamanhos); soma das <code>quantidade</code> dos bundles = quantidade da OP (menos refugo).</li>
+<li><code>eventos_qr</code> sempre ligado a um <code>talao</code> (normalmente etiqueta de bundle) e a um
+  setor; <code>op_id</code> e <code>bundle_id</code> derivados; versão lida registrada.</li>
+<li>Toda rodada de sequenciamento gera ao menos um registro em
+  <code>sequenciamento_rodadas</code>; cada mudança de plano gera um item em
+  <code>sequenciamento_alteracoes</code> com motivo.</li>
+<li>Movimentos de estoque e saldos atualizados na mesma transação lógica.</li>
+<li>O simulador deve ser determinístico para a mesma seed e configuração.</li>
+<li>Dados pessoais reais não entram na base; clientes e operadores são fictícios.</li>
+</ul>
+<h2 id="10-pontos-a-detalhar-antes-de-implementar-a-base">10. Pontos a detalhar antes de implementar a base</h2>
+<ol>
+<li>Nomes finais das tabelas/campos e tipos SQLite; restrições e índices.</li>
+<li>Grade de tamanhos e lote mínimo por categoria.</li>
+<li>Matriz de tempo/custo entre lojas para remanejamento.</li>
+<li>Calendário de turnos/feriados e regra de contagem do SLA (sem horário de corte).</li>
+<li>Modelo de geração da demanda por loja (parâmetros e distribuição).</li>
+<li>Quais indicadores de OEE/refugo entram já na primeira versão ou ficam para depois.</li>
+<li>Valores iniciais da matriz de setup por setor e atributos das famílias.</li>
+<li>Formato final dos QR (<code>AMT|OP|&lt;op_token&gt;|&lt;versao&gt;</code> para o talão-capa e
+   <code>AMT|BLD|&lt;bundle_token&gt;|&lt;versao&gt;</code> para a etiqueta de bundle) e política de alerta
+   para versão substituída.</li>
+<li>Estratégia de retenção/expurgo de eventos no SQLite de demonstração.</li>
+</ol>
+<h2 id="11-decisoes-validadas-do-estudo-23122026">11. Decisões validadas do estudo (23/12/2026)</h2>
+<p>O <a href="../03-estudo-equipamentos-taloes/">estudo de equipamentos e talões</a> foi validado
+com as seguintes decisões, já refletidas nas seções 6 e 9:</p>
+<ul>
+<li><strong>Frota base:</strong> 2 CNCs + 2 balancins no Corte (mais chanfro e conferência) e a
+  frota das seções 3.2–3.6 do estudo; capacidades e setups calibráveis.</li>
+<li><strong>Bloco aberto por recurso:</strong> <code>blocos_corte.recurso_id</code>; CNC e balancim têm
+  blocos independentes.</li>
+<li><strong>Talão híbrido:</strong> talão-capa por OP (<code>taloes.tipo = 'op'</code>) + etiquetas de bundle
+  por tamanho (<code>taloes.tipo = 'bundle'</code>), com leitura de QR no bundle e status da OP
+  por rollup.</li>
+<li><strong>Bundle inicial:</strong> até 6 pares por tamanho em couro/bota e 12 nas categorias
+  simples; o experimento testa 2, 6, 12 e 20.</li>
+</ul>
+<p>A calibração fina (política de carona P0–P3, margem da janela, tamanho do bundle)
+sai dos experimentos e será registrada em ADR.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
