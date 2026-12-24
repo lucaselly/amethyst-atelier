@@ -226,7 +226,10 @@ def gerar_cadastros(seed: int = SEED_PADRAO) -> Cadastros:
     nomes = list(NOMES_MODELO)
 
     for colecao in colecoes:
-        n_refs = rng.randint(12, 16)
+        if colecao["eh_historica"]:
+            n_refs = rng.randint(12, 16)
+        else:
+            n_refs = rng.randint(170, 200)  # ~700 SKUs ativos na colecao atual
         for _ in range(n_refs):
             ref_seq += 1
             categoria = rng.choice(CATEGORIAS)
@@ -234,7 +237,7 @@ def gerar_cadastros(seed: int = SEED_PADRAO) -> Cadastros:
             if nomes:
                 nome_modelo = nomes.pop(rng.randrange(len(nomes)))
             else:
-                nome_modelo = f"Edição {ref_seq}"
+                nome_modelo = f"Série {ref_seq}"
             preco_min, preco_max = _faixa_preco(categoria)
             preco = round(rng.uniform(preco_min, preco_max) / 10) * 10 - 0.90
             referencia = {

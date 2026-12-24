@@ -28,14 +28,19 @@ def test_colecoes_8_historicas_e_1_alvo() -> None:
     assert alvo[0]["data_lancamento"] == date(2026, 9, 1)
 
 
-def test_referencias_12_a_16_por_colecao_e_categorias_validas() -> None:
+def test_referencias_por_colecao_e_categorias_validas() -> None:
     cad = gerar_cadastros()
+    historicas_ids = {c["id"] for c in cad.colecoes if c["eh_historica"]}
     por_colecao: dict[int, int] = {}
     for ref in cad.referencias:
         por_colecao[ref["colecao_id"]] = por_colecao.get(ref["colecao_id"], 0) + 1
         assert ref["categoria"] in CATEGORIAS
     assert len(por_colecao) == 9
-    assert all(12 <= n <= 16 for n in por_colecao.values())
+    for cid, n in por_colecao.items():
+        if cid in historicas_ids:
+            assert 12 <= n <= 16
+        else:
+            assert 170 <= n <= 200
 
 
 def test_skus_2_a_4_cores_por_referencia_e_codigos_unicos() -> None:

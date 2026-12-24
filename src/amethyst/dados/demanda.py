@@ -83,7 +83,8 @@ def gerar_demanda_historica(seed: int = SEED_PADRAO, n_semanas: int = 16) -> Bas
 
     for sku in cad.skus:
         colecao_id = sku_colecao[sku["id"]]
-        base_qty = rng.randint(1, 4)
+        # Cauda longa: grande maioria com 1-2 pares, poucos best-sellers com volumes maiores
+        base_qty = rng.choices([1, 2, 3, 4, 5, 8, 12], weights=[55, 25, 10, 5, 3, 1.5, 0.5], k=1)[0]
         for w in range(n_semanas):
             fator = CURVA_VIDA[w] if w < len(CURVA_VIDA) else 0.0
             total = max(1, int(base_qty * fator))
