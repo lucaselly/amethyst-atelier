@@ -98,8 +98,8 @@ dados e podem ser ajustadas por cenário.
 
 | Recurso | Qtd. | Uso principal | Compatibilidade | Capacidade nominal (modelo) | Setup / troca |
 |---|---:|---|---|---|---|
-| Sistema de Corte CNC Comelz CT-M (mesa automática com faca oscilante e nesting digital) | 2 | Cortar cabedal (couro liso, camurça, envernizado), forro e palmilha por encaixe digital de alta precisão | Cabedal das 7 categorias; peças grandes e complexas; aceita couro e sintético | 45–60 pares/h por máquina, valor **efetivo** para o conjunto de peças do cabedal | Carregar material + programa: 15–20 min ao trocar material/cor; trocar só programa/referência: 3–5 min; sem faca física |
-| Balancim (prensa de corte por faca, braço oscilante/hidráulica) | 2 | Peças menores: tiras, forros, contraforte, solas, componentes de sandália e sapatilha | Peças com faca; couro, sintético, borracha/EVA fino | 30–40 pares/h equivalente por OP (referência de catálogo [10]: 80–120 pares/h em corte por faca mais simples) | Trocar faca: 5–10 min; trocar material/cor: 10–15 min; exige faca em estoque |
+| Sistema de Corte Automático Comelz CT-M (mesa CNC com faca oscilante e nesting ótico) | 2 | Corte digital de cabedais em couro liso, camurça e envernizado, forros e reforços | Cabedal das 7 categorias; peças complexas com alta otimização de aproveitamento (nesting) | 50–70 pares/h por máquina (valor efetivo considerando o conjunto completo de peças do cabedal e posicionamento de peles) | Troca de material/cor (peles): 10–15 min; troca de programa/referência (arquivo digital): 2–3 min; sem faca física |
+| Balancim com Ponte Hidráulica 20 Toneladas Westman | 2 | Corte de componentes pesados, solas, palmilhas, contrafortes e tiras usando facas de corte | Componentes estruturais e solados; materiais espessos (couro sola, borracha, EVA) | 45–60 pares/h equivalente por OP (maior força e estabilidade de corte em ponte com faca acoplada) | Troca de faca de corte: 3–5 min; ajuste de pressão/curso: 5 min; troca de material: 5–10 min; exige gaveta de facas ferramental |
 | Máquina de chanfro/desbaste (skiving) | 2 | Afinar bordas de couro antes da costura | Cabedais e forros que exigem dobra/união | 25–35 pares/h | Troca de material/cor e ajuste: 5–10 min |
 | Mesa de conferência e classificação de peças | 2 | Conferir tamanho, qualidade e separar por lote | Todos | 30–40 pares/h (manual) | — |
 
@@ -120,8 +120,8 @@ Observações de modelagem:
 
 | Recurso | Capacidade diária (qtd × pares/h × 16h) | Utilização a 400 pares/dia |
 |---|---|---:|
-| Comelz CT-M (2) | 1.440–1.920 pares/dia | 21–28% |
-| Balancim (2) | 960–1.280 pares/dia | 31–42% |
+| Comelz CT-M (2) | 1.600–2.240 pares/dia | 18–25% |
+| Balancim Westman 20T (2) | 1.440–1.920 pares/dia | 21–28% |
 | Chanfro (2) | 800–1.120 pares/dia | 36–50% |
 | Mesa de conferência (2) | 960–1.280 pares/dia | 31–42% |
 
