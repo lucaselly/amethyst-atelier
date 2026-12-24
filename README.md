@@ -68,6 +68,8 @@ reprodutíveis (seed fixa).
 - [Sequenciamento contínuo, blocos de corte e talões](docs/02-sequenciamento-continuo.md)
 - [Estudo: equipamentos por setor, carona no corte e granularidade dos talões](docs/03-estudo-equipamentos-taloes.md) — recomendações validadas em 23/12/2026
 - [Base sintética: cadastros e frota](docs/04-base-sintetica.md) — o que já é gerado e como executar
+- [Estudo: Mix de Alta Variedade, Cauda Longa e Formas](docs/05-mix-demanda-formas.md)
+- [Handover de Contexto para o DeepSeek](docs/06-handover-contexto-deepseek.md)
 
 Documentação publicada (GitHub Pages via CI): `https://lucaselly.github.io/amethyst-atelier/`.
 
