@@ -86,6 +86,22 @@ SCHEMA: dict[str, str] = {
         id INTEGER PRIMARY KEY, rodada_id INTEGER, colecao_teste_id INTEGER,
         sku_id INTEGER, semana_relativa INTEGER, quantidade_prevista REAL,
         quantidade_real REAL)""",
+    "mps_planos": """CREATE TABLE mps_planos (
+        id INTEGER PRIMARY KEY, colecao_alvo_id INTEGER, data_geracao TEXT,
+        cenario TEXT, horizonte_semanas INTEGER, seed INTEGER,
+        parametros_json TEXT, metricas_json TEXT, status TEXT)""",
+    "mps_linhas": """CREATE TABLE mps_linhas (
+        id INTEGER PRIMARY KEY, plano_id INTEGER, sku_id INTEGER, semana INTEGER,
+        tipo_demanda TEXT, loja_id INTEGER, quantidade_planejada INTEGER,
+        data_necessidade TEXT, op_id INTEGER, status TEXT)""",
+    "mps_carga_setor": """CREATE TABLE mps_carga_setor (
+        id INTEGER PRIMARY KEY, plano_id INTEGER, setor TEXT, semana INTEGER,
+        minutos_capacidade INTEGER, minutos_carregados REAL, utilizacao_pct REAL,
+        status TEXT)""",
+    "necessidades_producao": """CREATE TABLE necessidades_producao (
+        id INTEGER PRIMARY KEY, origem_tipo TEXT, origem_id INTEGER, sku_id INTEGER,
+        quantidade INTEGER, data_necessidade TEXT, prioridade INTEGER, status TEXT,
+        op_id INTEGER)""",
 }
 
 COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
@@ -197,6 +213,50 @@ COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
         "quantidade_prevista",
         "quantidade_real",
     ),
+    "mps_planos": (
+        "id",
+        "colecao_alvo_id",
+        "data_geracao",
+        "cenario",
+        "horizonte_semanas",
+        "seed",
+        "parametros_json",
+        "metricas_json",
+        "status",
+    ),
+    "mps_linhas": (
+        "id",
+        "plano_id",
+        "sku_id",
+        "semana",
+        "tipo_demanda",
+        "loja_id",
+        "quantidade_planejada",
+        "data_necessidade",
+        "op_id",
+        "status",
+    ),
+    "mps_carga_setor": (
+        "id",
+        "plano_id",
+        "setor",
+        "semana",
+        "minutos_capacidade",
+        "minutos_carregados",
+        "utilizacao_pct",
+        "status",
+    ),
+    "necessidades_producao": (
+        "id",
+        "origem_tipo",
+        "origem_id",
+        "sku_id",
+        "quantidade",
+        "data_necessidade",
+        "prioridade",
+        "status",
+        "op_id",
+    ),
 }
 
 
@@ -234,7 +294,8 @@ def carregar_base(destino: Path, seed: int = SEED_PADRAO) -> Path:
     Loader canônico da base (substitui o artefato existente). Grava as tabelas
     de dados do ``SCHEMA`` (cadastros, demanda histórica somente das coleções
     ``eh_historica`` — filtro anti-vazamento —, vendas, estoque e produção) e
-    cria vazias as tabelas de auditoria de previsão.
+    cria vazias as tabelas de auditoria de previsão e de MPS (o preenchimento das
+    ``mps_*``/``necessidades_producao`` é do pacote :mod:`amethyst.mps`).
     """
     destino.parent.mkdir(parents=True, exist_ok=True)
     if destino.exists():

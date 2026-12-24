@@ -11,7 +11,9 @@ from amethyst.dados.banco import carregar_base, contagem_por_tabela
 from amethyst.dados.cadastros import SEED_PADRAO, gerar_cadastros
 from amethyst.dados.demanda import gerar_demanda_historica, gerar_vendas_loja
 
-# Contagens mínimas esperadas com a seed 20270101 (ver docs/08, seção 2).
+# Contagens mínimas esperadas com a seed 20270101 (ver docs/08 seção 2 e docs/10 §8.2).
+# Tabelas de previsão e MPS nascem vazias no loader; o preenchimento é de
+# amethyst.previsao (rodadas) e amethyst.mps (planos).
 CONTAGENS_MINIMAS: dict[str, int] = {
     "colecoes": 9,
     "referencias": 287,
@@ -32,6 +34,10 @@ CONTAGENS_MINIMAS: dict[str, int] = {
     "previsao_rodadas": 0,
     "previsoes": 0,
     "previsao_backtest": 0,
+    "mps_planos": 0,
+    "mps_linhas": 0,
+    "mps_carga_setor": 0,
+    "necessidades_producao": 0,
 }
 
 

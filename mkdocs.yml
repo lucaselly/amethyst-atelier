@@ -57,3 +57,4 @@ nav:
   - Handover de contexto (DeepSeek): 06-handover-contexto-deepseek.md
   - Setup multi-modelo (OpenCode + ModelScope): 07-setup-multimodelo.md
   - Previsão de coleções: 08-previsao-colecoes.md
+  - MPS e abastecimento da rede: 10-mps-abastecimento.md

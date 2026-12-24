@@ -2,7 +2,8 @@
 
 Status: **base 100% concluída** — cadastros, frota, demanda histórica, vendas,
 parâmetros de estoque, tempos-padrão, roteiros e carga SQLite (loader canônico
-`carregar_base`). Previsão de coleções (Projeto 1): docs/08.
+`carregar_base`). Previsão de coleções (Projeto 1): docs/08. MPS e abastecimento
+(Projeto 2): docs/10.
 
 Todos os dados são **fictícios**, gerados com **seed fixa** (`20270101` por
 padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.
@@ -27,6 +28,7 @@ padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.
 | `roteiro_operacoes` | Roteiros de produção por referência (1.722 operações) | Costura como gargalo |
 | `matriz_transferencia` | Matriz de remanejamento entre lojas | Sem passar pelo CD |
 | `previsao_rodadas` / `previsoes` / `previsao_backtest` | Rodadas de previsão, previsiones e métricas de backtest | Geradas pela CLI de previsão (docs/08) |
+| `mps_planos` / `mps_linhas` / `mps_carga_setor` / `necessidades_producao` | Planos MPS (auditoria), linhas de produção por semana, carga × capacidade por setor e necessidades do sequenciador | Geradas pela CLI do MPS (docs/10) |
 
 ## 2. Regras de negócio já implementadas em código
 
@@ -72,6 +74,8 @@ python -m venv .venv
 3. ~~Tempos-padrão e roteiros por referência~~ — entregues: `tempos_padrao` e
    `roteiro_operacoes`.
 4. ~~Carga SQLite com dicionário de dados definitivo~~ — entregue: `carregar_base`
-   (19 tabelas); este documento é o dicionário.
+   (23 tabelas); este documento é o dicionário.
 5. Previsão de coleções (Projeto 1): ver docs/08 — tabelas `previsao_rodadas`,
    `previsoes` e `previsao_backtest`.
+6. MPS e abastecimento da rede (Projeto 2): ver docs/10 — tabelas `mps_planos`,
+   `mps_linhas`, `mps_carga_setor` e `necessidades_producao`.

@@ -4,7 +4,7 @@ Marca fictícia de calçados femininos em couro, criada para um portfólio integ
 PCP, dados e desenvolvimento de sistemas. Todos os dados serão sintéticos e
 reprodutíveis (seed fixa).
 
-**Status atual:** **Projeto 1: Previsão de coleções concluído** — analogia de atributos + curva de ciclo de vida, backtest LOCO com WMAPE nacional de 9,1% vs baselines 15,7–24,4%; critério 5 (MAPE por SKU) documentado como limitação estrutural (docs/08 §9.1). Base sintética 100% materializada no SQLite (16 tabelas, seed 20270101). O próximo passo é o **Projeto 2: MPS e abastecimento da rede**.
+**Status atual:** **Projeto 2: MPS e abastecimento da rede concluído** — plano de 26 semanas para a coleção Verão 2027: produção de 95.139 pares (lote D-7 de 82.904 + 6 ondas de reposição), nivelamento L=8 sem alertas (pico Montagem 81,6% c/ reserva), D-7 100% e ruptura 0 na previsão; âncora +0,8% contra a demanda real gerada (docs/10). Projeto 1 (previsão de coleções) concluído — WMAPE nacional de 9,1% vs baselines 15,7–24,4% (docs/08). Base sintética 100% materializada no SQLite (23 tabelas, seed 20270101). O próximo passo é o **Projeto 3: sistema de pedidos (API REST)**.
 
 ## Decisões fechadas
 
@@ -118,7 +118,7 @@ python -m venv .venv
    tempos-padrão e roteiros por referência; carga do SQLite e dicionário de dados.~~
    *(concluído)*
 6. ~~Projeto 1: previsão de coleções.~~ *(concluído — ver docs/08)*
-7. Projeto 2: MPS e abastecimento.
+7. ~~Projeto 2: MPS e abastecimento.~~ *(concluído — ver docs/10)*
 8. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
    experimentos de carona e talões).
 9. Projeto 4: dashboards e publicação no site.
