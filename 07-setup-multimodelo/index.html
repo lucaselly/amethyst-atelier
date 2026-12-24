@@ -13,6 +13,8 @@
       
       
       
+        <link rel="prev" href="../06-handover-contexto-deepseek/">
+      
       
       
         
@@ -23,7 +25,7 @@
     
     
       
-        <title>Arquitetura de Modelos e Regras de Economia de Tokens - Amethyst Atelier — Portfólio de PCP e Dados</title>
+        <title>Setup multi-modelo (OpenCode + ModelScope) - Amethyst Atelier — Portfólio de PCP e Dados</title>
       
     
     
@@ -74,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#arquitetura-de-modelos-e-regras-de-economia-de-tokens" class="md-skip">
+        <a href="#setup-multi-modelo-opencode-modelscope" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -110,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Arquitetura de Modelos e Regras de Economia de Tokens
+              Setup multi-modelo (OpenCode + ModelScope)
             
           </span>
         </div>
@@ -413,6 +415,178 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-mix-demanda-formas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de mix de demanda e formas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-handover-contexto-deepseek/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handover de contexto (DeepSeek)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup multi-modelo (OpenCode + ModelScope)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup multi-modelo (OpenCode + ModelScope)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#papeis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Papéis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluxo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelos-descartados-agora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos descartados (agora)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observacoes-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observações de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -440,10 +614,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-distribuicao-de-modelos" class="md-nav__link">
+  <a href="#papeis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Distribuicao de Modelos
+        Papéis
       
     </span>
   </a>
@@ -451,10 +625,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-regras-de-higiene-e-economia" class="md-nav__link">
+  <a href="#fluxo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Regras de Higiene e Economia
+        Fluxo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelos-descartados-agora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos descartados (agora)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observacoes-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observações de uso
       
     </span>
   </a>
@@ -481,27 +677,92 @@
   
 
 
-<h1 id="arquitetura-de-modelos-e-regras-de-economia-de-tokens">Arquitetura de Modelos e Regras de Economia de Tokens</h1>
-<p>Este documento define a estrategia de utilizacao de modelos e governanca de tokens para o projeto Python + Power BI.</p>
-<h2 id="1-distribuicao-de-modelos">1. Distribuicao de Modelos</h2>
-<ul>
-<li><strong>Agente Principal (<code>build</code>) / <code>small_model</code></strong>: Google AI Studio (<code>google/gemini-3.5-flash-lite</code>)</li>
-<li><strong>Funcao</strong>: Gerenciamento de tarefas, coordenacao, analises leves e operacoes diretas na pasta atual.</li>
-<li><strong>Restricoes</strong>: Teto rigido de TPM (Tokens Por Minuto). Proibido ler arquivos gigantes ou rodar comandos recursivos.</li>
-<li><strong>Subagente Especialista (<code>@especialista-nvidia</code>)</strong>: NVIDIA NIM (<code>nvidia/z-aiglm-5.3-flash</code>)</li>
-<li><strong>Funcao</strong>: Desenvolvimento de scripts Python complexos, transformacoes de dados e logica pesada.</li>
-<li><strong>Vantagem</strong>: 40 requisições por minuto sem travas diárias severas, ideal para codigo robusto.</li>
-<li><strong>Subagente de Contingencia (<code>@reserva-openrouter</code>)</strong>: OpenRouter (<code>openrouter/openrouter/free</code>)</li>
-<li><strong>Funcao</strong>: Fallback automatico caso a NVIDIA apresente instabilidade ou timeout.</li>
-<li><strong>Restricoes</strong>: Limite de 50 requisicoes/dia no plano gratuito.</li>
-</ul>
-<h2 id="2-regras-de-higiene-e-economia">2. Regras de Higiene e Economia</h2>
+<h1 id="setup-multi-modelo-opencode-modelscope">Setup multi-modelo (OpenCode + ModelScope)</h1>
+<p>Roteamento por demanda: 1 gestor + 3 especialistas + 1 reserva. Todos os
+modelos abaixo foram testados via <code>/v1/chat/completions</code> em 24/12/2026
+(112 ids do ModelScope; apenas 5 responderam estável).</p>
+<p>Template versionado: <code>opencode.example.json</code> (sem segredos). Em um clone novo, copie para <code>opencode.json</code> na raiz e defina <code>MODELSCOPE_API_KEY</code> no ambiente — <code>opencode.json</code> local está no <code>.gitignore</code> e nunca deve ser commitado.</p>
+<h2 id="papeis">Papéis</h2>
+<table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Modelo (ModelScope)</th>
+<th>Papel</th>
+<th>Por que</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build</code> (gestor)</td>
+<td><code>Qwen/Qwen4-35B-A3B</code></td>
+<td>Orquestrar, quebrar tarefas, escrever docs, consolidar</td>
+<td>Rápido (~2,2 s, 66 tok/s), responde direto sem gastar reasoning, bom em texto/plano</td>
+</tr>
+<tr>
+<td><code>analista</code></td>
+<td><code>Qwen/Qwen3.8-27B</code></td>
+<td>Panorama do projeto, diagnóstico, KPIs de PCP, regras de negócio, modelagem de dados</td>
+<td>Denso 27B, melhor profundidade analítica entre os disponíveis</td>
+</tr>
+<tr>
+<td><code>dev</code></td>
+<td><code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code></td>
+<td>Python, ETL, testes, DAX/Power Query, refatoração</td>
+<td>Maior throughput (~95 tok/s) e raciocínio forte para código</td>
+</tr>
+<tr>
+<td><code>revisor</code></td>
+<td><code>opencompass/CompassJudger-1-32B-Instruct</code></td>
+<td>QA: requisitos, riscos, checklist de aceite (read-only)</td>
+<td>Modelo <em>juiz</em>, treinado para avaliar/criticar</td>
+</tr>
+<tr>
+<td><code>reserva</code></td>
+<td><code>Qwen/Qwen4-35B-A3B</code></td>
+<td>Contingência quando algum especialista der 429/erro</td>
+<td>Mesmo modelo do gestor, sempre disponível</td>
+</tr>
+</tbody>
+</table>
+<p><code>especialista-nvidia</code> e <code>reserva-openrouter</code> continuam no config, mas <strong>não
+verificados</strong> (sem credenciais nesta máquina).</p>
+<h2 id="fluxo">Fluxo</h2>
 <ol>
-<li><strong>Sem varreduras recursivas</strong>: Nunca executar <code>Get-ChildItem -Recurse</code> ou buscar em todo o disco. Focar estritamente nos arquivos da pasta de trabalho (<code>C:\Users\lukse\Desktop\Uso\projetos</code>).</li>
-<li><strong>Delegação cirúrgica</strong>: Tarefas pesadas vao para o <code>@especialista-nvidia</code>.</li>
-<li><strong>Respostas concisas</strong>: Menos verbosidade, mais acao direta.</li>
-<li><strong>Higiene de Sessao</strong>: Avisar o usuario ao concluir etapas principais para executar <code>/compact</code> ou <code>/new</code> e limpar o contexto.</li>
+<li>Pedido chega ao gestor (<code>build</code>).</li>
+<li>Gestor lê <code>README.md</code>/<code>docs/</code> se faltar contexto e decide:</li>
+<li>panorama/análise/PCP/KPIs → <code>@analista</code></li>
+<li>código/testes/BI → <code>@dev</code></li>
+<li>aceite/riscos/checklist → <code>@revisor</code></li>
+<li>Gestor reescreve/põe a doc e devolve resumo curto.</li>
+<li>Em 429 (comum no ModelScope): repetir 1×, depois trocar pelo <code>@reserva</code>
+   (ou pelo <code>@analista</code>, que também programa bem).</li>
 </ol>
+<h2 id="modelos-descartados-agora">Modelos descartados (agora)</h2>
+<ul>
+<li><code>DeepSeek-V4.1-Flash-1214</code> → 429 consistente (congestionado).</li>
+<li><code>GLM-4.7-Flash</code>, <code>GLM-5.2</code>, <code>GLM-5</code>, <code>GLM-5.1</code> → 429/409 (sem provider).</li>
+<li><code>nex-agi/Nex-N2.5-Pro</code> e <code>-mini</code> → 404 (sem acesso/rota).</li>
+<li>Linha <code>Qwen-Ambassador</code> e <code>early-access/*</code> → 403 (tier da conta).</li>
+<li>Todos os <code>Qwen2.5*</code>, <code>Qwen3*</code>, <code>Qwen3-Coder*</code>, <code>Qwen3-VL*</code>, <code>DeepSeek-R1*</code>,
+  <code>DeepSeek-V3.2</code>, <code>DeepSeek-V4-Flash</code> → 409 (Magicubes esgotados).</li>
+<li><code>PaddlePaddle/ERNIE-4.5*</code>, <code>Intern*-S1</code>, <code>InternVL3_5</code> → 401.</li>
+<li><code>DeepSeek-V4-Pro*</code>, <code>DeepSeek-V4.1-Flash</code>, <code>MiniMax-M3</code>, <code>Kimi-K3.1-Pro</code>,
+  <code>Qwen3.5-*</code>, <code>Step-*</code> → 400 ("has no provider supported").</li>
+</ul>
+<p>Lista completa dos 112 ids: <code>data/modelscope-models.txt</code>.</p>
+<h2 id="observacoes-de-uso">Observações de uso</h2>
+<ul>
+<li><strong>Reiniciar o OpenCode</strong> após editar <code>opencode.json</code>.</li>
+<li><code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code> raciocina antes de responder: em
+  tarefas de código, dar <code>max_tokens</code> ≥ 1000 (com 400 ele gasta tudo em
+  reasoning e devolve texto vazio).</li>
+<li>O <code>provider.modelscope.models</code> declara <code>limit</code> conservador (context/output)
+  — ajuste se souber o limite real de cada um.</li>
+<li><code>CompassJudger</code> é lento (~21 tok/s) e é modelo de julgamento: usar só para
+  <code>revisor</code>, nunca como gestor.</li>
+<li><code>iic/GUI-Owl-7B:auto</code> funciona (2,15 s), mas é agente de GUI: não usar em chat geral.</li>
+</ul>
 
 
 
