@@ -34,6 +34,7 @@ COST_PER_PAR = {
 @dataclass(frozen=True)
 class ParametrosEstoque:
     """Parâmetros de estoque por local e variante."""
+
     local_id: int
     variante_id: int
     minimo_exibicao: int
@@ -45,6 +46,7 @@ class ParametrosEstoque:
 @dataclass(frozen=True)
 class MatrizTransferencia:
     """Matriz de transferência entre locais."""
+
     origem_local_codigo: str
     destino_local_codigo: str
     lead_time_dias_uteis: int
@@ -55,6 +57,7 @@ class MatrizTransferencia:
 @dataclass(frozen=True)
 class BaseParametrosEstoque:
     """Saída do gerador de parâmetros de estoque."""
+
     seed: int
     parametros: list[ParametrosEstoque] = field(default_factory=list)
     matriz: list[MatrizTransferencia] = field(default_factory=list)
@@ -148,6 +151,8 @@ def gerar_matriz_transferencia(seed: int = SEED_PADRAO) -> list[MatrizTransferen
     return matriz
 
 
-def gerar_parametros_e_matriz(seed: int = SEED_PADRAO) -> tuple[BaseParametrosEstoque, list[MatrizTransferencia]]:
+def gerar_parametros_e_matriz(
+    seed: int = SEED_PADRAO,
+) -> tuple[BaseParametrosEstoque, list[MatrizTransferencia]]:
     """Conveniência: gera parâmetros e matriz juntos."""
     return gerar_parametros_estoque(seed), gerar_matriz_transferencia(seed)

@@ -51,6 +51,7 @@ EQUIPAMENTO_PADRAO: dict[str, str] = {
 @dataclass(frozen=True)
 class TempoPadrao:
     """Tempo-padrão por categoria e setor."""
+
     categoria: str
     setor: str
     sequencia: int
@@ -61,6 +62,7 @@ class TempoPadrao:
 @dataclass(frozen=True)
 class OperacaoRoteiro:
     """Uma operação do roteiro de uma referência."""
+
     referencia_id: int
     sequencia: int
     setor: str

@@ -1,5 +1,4 @@
-"""Carrega os arquivos CSV gerados em data/gerado/ para um banco SQLite em data/amethyst.db.
-"""
+"""Carrega os arquivos CSV gerados em data/gerado/ para um banco SQLite em data/amethyst.db."""
 
 from __future__ import annotations
 

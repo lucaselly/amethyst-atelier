@@ -80,9 +80,19 @@ SCHEMA: dict[str, str] = {
 COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
     "colecoes": ("id", "nome", "estacao", "data_lancamento", "eh_historica", "status"),
     "referencias": (
-        "id", "codigo", "nome", "categoria", "linha", "material_principal",
-        "tipo_salto", "solado", "preco", "colecao_id", "grade_id",
-        "data_lancamento", "ativo",
+        "id",
+        "codigo",
+        "nome",
+        "categoria",
+        "linha",
+        "material_principal",
+        "tipo_salto",
+        "solado",
+        "preco",
+        "colecao_id",
+        "grade_id",
+        "data_lancamento",
+        "ativo",
     ),
     "skus": ("id", "referencia_id", "codigo_sku", "cor", "material_acabamento", "ativo"),
     "variantes": ("id", "sku_id", "tamanho", "codigo_barras", "tem_estoque_loja"),
@@ -91,16 +101,62 @@ COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
     "lojas": ("id", "codigo", "nome", "cidade", "uf", "lead_time_cd_dias_uteis", "ativa"),
     "locais_estoque": ("id", "tipo", "loja_id", "nome", "ativo"),
     "equipamentos": (
-        "id", "codigo", "nome", "setor", "quantidade", "capacidade_min_pares_h",
-        "capacidade_max_pares_h", "uso", "atributos_json",
+        "id",
+        "codigo",
+        "nome",
+        "setor",
+        "quantidade",
+        "capacidade_min_pares_h",
+        "capacidade_max_pares_h",
+        "uso",
+        "atributos_json",
     ),
     "recursos_produtivos": ("id", "codigo", "equipamento_codigo", "setor"),
-    "demanda_historica_semanal": ("id", "colecao_id", "sku_id", "loja_id", "semana_relativa", "quantidade"),
-    "vendas_loja": ("id", "loja_id", "variante_id", "data_hora", "quantidade", "preco_unitario", "origem"),
-    "parametros_estoque": ("id", "local_id", "variante_id", "minimo_exibicao", "minimo_seguranca", "cobertura_alvo_semanas", "ativo"),
-    "matriz_transferencia": ("id", "origem_local_codigo", "destino_local_codigo", "lead_time_dias_uteis", "custo_por_par", "ativo"),
+    "demanda_historica_semanal": (
+        "id",
+        "colecao_id",
+        "sku_id",
+        "loja_id",
+        "semana_relativa",
+        "quantidade",
+    ),
+    "vendas_loja": (
+        "id",
+        "loja_id",
+        "variante_id",
+        "data_hora",
+        "quantidade",
+        "preco_unitario",
+        "origem",
+    ),
+    "parametros_estoque": (
+        "id",
+        "local_id",
+        "variante_id",
+        "minimo_exibicao",
+        "minimo_seguranca",
+        "cobertura_alvo_semanas",
+        "ativo",
+    ),
+    "matriz_transferencia": (
+        "id",
+        "origem_local_codigo",
+        "destino_local_codigo",
+        "lead_time_dias_uteis",
+        "custo_por_par",
+        "ativo",
+    ),
     "tempos_padrao": ("id", "categoria", "setor", "sequencia", "minutos_por_par", "tempo_fixo_min"),
-    "roteiro_operacoes": ("id", "referencia_id", "sequencia", "setor", "operacao", "equipamento_codigo", "minutos_por_par", "tempo_fixo_min"),
+    "roteiro_operacoes": (
+        "id",
+        "referencia_id",
+        "sequencia",
+        "setor",
+        "operacao",
+        "equipamento_codigo",
+        "minutos_por_par",
+        "tempo_fixo_min",
+    ),
 }
 
 
@@ -122,9 +178,7 @@ def _inserir(conn: sqlite3.Connection, tabela: str, linhas: list[dict[str, objec
     colunas = COLUNAS_TABELA[tabela]
     placeholders = ",".join("?" for _ in colunas)
     dados = [[_serializar(linha.get(coluna)) for coluna in colunas] for linha in linhas]
-    conn.executemany(
-        f"INSERT INTO {tabela} ({','.join(colunas)}) VALUES ({placeholders})", dados
-    )
+    conn.executemany(f"INSERT INTO {tabela} ({','.join(colunas)}) VALUES ({placeholders})", dados)
 
 
 def _com_ids(linhas: list[dict[str, object]], a_partir: int = 1) -> list[dict[str, object]]:
@@ -159,81 +213,125 @@ def carregar_base(destino: Path, seed: int = SEED_PADRAO) -> Path:
         _inserir(conn, "lojas", cad.lojas)
         _inserir(conn, "locais_estoque", cad.locais_estoque)
 
-        _inserir(conn, "equipamentos", [
-            {**asdict(e), "id": i, "atributos_json": json.dumps(e.atributos, ensure_ascii=False, sort_keys=True)}
-            for i, e in enumerate(FROTA, start=1)
-        ])
+        _inserir(
+            conn,
+            "equipamentos",
+            [
+                {
+                    **asdict(e),
+                    "id": i,
+                    "atributos_json": json.dumps(e.atributos, ensure_ascii=False, sort_keys=True),
+                }
+                for i, e in enumerate(FROTA, start=1)
+            ],
+        )
         _inserir(conn, "recursos_produtivos", _com_ids([dict(r) for r in recursos_produtivos()]))
 
-        _inserir(conn, "demanda_historica_semanal", _com_ids([
-            {
-                "colecao_id": r.colecao_id,
-                "sku_id": r.sku_id,
-                "loja_id": r.loja_id,
-                "semana_relativa": r.semana_relativa,
-                "quantidade": r.quantidade,
-            }
-            for r in base_dem.registros
-        ]))
+        _inserir(
+            conn,
+            "demanda_historica_semanal",
+            _com_ids(
+                [
+                    {
+                        "colecao_id": r.colecao_id,
+                        "sku_id": r.sku_id,
+                        "loja_id": r.loja_id,
+                        "semana_relativa": r.semana_relativa,
+                        "quantidade": r.quantidade,
+                    }
+                    for r in base_dem.registros
+                ]
+            ),
+        )
 
-        _inserir(conn, "vendas_loja", _com_ids([
-            {
-                "loja_id": loja_id_por_codigo[v.loja_codigo],
-                "variante_id": v.variante_id,
-                "data_hora": v.data_hora,
-                "quantidade": v.quantidade,
-                "preco_unitario": v.preco_unitario,
-                "origem": v.origem,
-            }
-            for v in base_vendas.registros
-        ]))
+        _inserir(
+            conn,
+            "vendas_loja",
+            _com_ids(
+                [
+                    {
+                        "loja_id": loja_id_por_codigo[v.loja_codigo],
+                        "variante_id": v.variante_id,
+                        "data_hora": v.data_hora,
+                        "quantidade": v.quantidade,
+                        "preco_unitario": v.preco_unitario,
+                        "origem": v.origem,
+                    }
+                    for v in base_vendas.registros
+                ]
+            ),
+        )
 
-        _inserir(conn, "parametros_estoque", _com_ids([
-            {
-                "local_id": p.local_id,
-                "variante_id": p.variante_id,
-                "minimo_exibicao": p.minimo_exibicao,
-                "minimo_seguranca": p.minimo_seguranca,
-                "cobertura_alvo_semanas": p.cobertura_alvo_semanas,
-                "ativo": p.ativo,
-            }
-            for p in base_est.parametros
-        ]))
+        _inserir(
+            conn,
+            "parametros_estoque",
+            _com_ids(
+                [
+                    {
+                        "local_id": p.local_id,
+                        "variante_id": p.variante_id,
+                        "minimo_exibicao": p.minimo_exibicao,
+                        "minimo_seguranca": p.minimo_seguranca,
+                        "cobertura_alvo_semanas": p.cobertura_alvo_semanas,
+                        "ativo": p.ativo,
+                    }
+                    for p in base_est.parametros
+                ]
+            ),
+        )
 
-        _inserir(conn, "matriz_transferencia", _com_ids([
-            {
-                "origem_local_codigo": m.origem_local_codigo,
-                "destino_local_codigo": m.destino_local_codigo,
-                "lead_time_dias_uteis": m.lead_time_dias_uteis,
-                "custo_por_par": m.custo_por_par,
-                "ativo": m.ativo,
-            }
-            for m in base_est.matriz
-        ]))
+        _inserir(
+            conn,
+            "matriz_transferencia",
+            _com_ids(
+                [
+                    {
+                        "origem_local_codigo": m.origem_local_codigo,
+                        "destino_local_codigo": m.destino_local_codigo,
+                        "lead_time_dias_uteis": m.lead_time_dias_uteis,
+                        "custo_por_par": m.custo_por_par,
+                        "ativo": m.ativo,
+                    }
+                    for m in base_est.matriz
+                ]
+            ),
+        )
 
-        _inserir(conn, "tempos_padrao", _com_ids([
-            {
-                "categoria": t.categoria,
-                "setor": t.setor,
-                "sequencia": t.sequencia,
-                "minutos_por_par": t.minutos_por_par,
-                "tempo_fixo_min": t.tempo_fixo_min,
-            }
-            for t in tempos
-        ]))
+        _inserir(
+            conn,
+            "tempos_padrao",
+            _com_ids(
+                [
+                    {
+                        "categoria": t.categoria,
+                        "setor": t.setor,
+                        "sequencia": t.sequencia,
+                        "minutos_por_par": t.minutos_por_par,
+                        "tempo_fixo_min": t.tempo_fixo_min,
+                    }
+                    for t in tempos
+                ]
+            ),
+        )
 
-        _inserir(conn, "roteiro_operacoes", _com_ids([
-            {
-                "referencia_id": op.referencia_id,
-                "sequencia": op.sequencia,
-                "setor": op.setor,
-                "operacao": op.operacao,
-                "equipamento_codigo": op.equipamento_codigo,
-                "minutos_por_par": op.minutos_por_par,
-                "tempo_fixo_min": op.tempo_fixo_min,
-            }
-            for op in roteiros
-        ]))
+        _inserir(
+            conn,
+            "roteiro_operacoes",
+            _com_ids(
+                [
+                    {
+                        "referencia_id": op.referencia_id,
+                        "sequencia": op.sequencia,
+                        "setor": op.setor,
+                        "operacao": op.operacao,
+                        "equipamento_codigo": op.equipamento_codigo,
+                        "minutos_por_par": op.minutos_por_par,
+                        "tempo_fixo_min": op.tempo_fixo_min,
+                    }
+                    for op in roteiros
+                ]
+            ),
+        )
 
         conn.commit()
     finally:
@@ -268,6 +366,9 @@ def contagem_por_tabela(banco: Path) -> dict[str, int]:
     """Número de linhas de cada tabela do banco."""
     conn = sqlite3.connect(str(banco))
     try:
-        return {tabela: conn.execute(f"SELECT COUNT(*) FROM {tabela}").fetchone()[0] for tabela in SCHEMA}
+        return {
+            tabela: conn.execute(f"SELECT COUNT(*) FROM {tabela}").fetchone()[0]
+            for tabela in SCHEMA
+        }
     finally:
         conn.close()
