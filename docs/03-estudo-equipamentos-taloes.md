@@ -490,3 +490,7 @@ Acesso em 23/12/2026.
     Manufacturers**.
     https://www.tenghongmachinery.com/machines-used-in-shoe-making-complete-list-for-new-manufacturers
     (categorias de equipamentos e seleção por processo).
+12. COMELZ. **CT-M Series: Automatic Leather Cutting Systems with Optical Scanning & Nesting**. 
+    Especificações técnicas de fabricante para sistemas automáticos de corte CNC com faca oscilante e otimização de aproveitamento de couro em calçados.
+13. WESTMAN. **20-Ton Bridge Hydraulic Cutting Press**. 
+    Especificações técnicas de prensas hidráulicas de corte em ponte de 20 toneladas para componentes pesados, solas e palmilhas em marikina/setor calçadista.
