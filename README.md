@@ -4,7 +4,7 @@ Marca fictícia de calçados femininos em couro, criada para um portfólio integ
 PCP, dados e desenvolvimento de sistemas. Todos os dados serão sintéticos e
 reprodutíveis (seed fixa).
 
-**Status atual:** gerador de dados sintéticos implementado, carga no SQLite configurada (`data/amethyst.db`) e decisões de frota (incluindo 2 mesas de corte Comelz CT-M) validadas em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)). O próximo passo é expandir a demanda histórica e os roteiros de produção.
+**Status atual:** base sintética 100% concluída (demanda histórica, estoque, roteiros, SQLite e dicionário de dados), frota validada com 2 mesas de corte Comelz CT-M em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)). O próximo passo é o **Projeto 1: Previsão de coleções**.
 
 ## Decisões fechadas
 
@@ -109,8 +109,9 @@ python -m venv .venv
    *(concluído)*
 4. ~~Primeira entrega da base sintética: cadastros, rede e frota, com testes.~~
    *(concluído)*
-5. Completar a base sintética: demanda histórica/vendas, parâmetros de estoque,
-   tempos-padrão e roteiros por referência; carga do SQLite e dicionário de dados.
+5. ~~Completar a base sintética: demanda histórica/vendas, parâmetros de estoque,
+   tempos-padrão e roteiros por referência; carga do SQLite e dicionário de dados.~~
+   *(concluído)*
 6. Projeto 1: previsão de coleções.
 7. Projeto 2: MPS e abastecimento.
 8. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
