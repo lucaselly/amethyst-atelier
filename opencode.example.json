@@ -1,0 +1,73 @@
+{
+  "$schema": "https://opencode.ai",
+  "model": "modelscope/Qwen/Qwen4-35B-A3B",
+  "small_model": "modelscope/Qwen/Qwen4-35B-A3B",
+  "provider": {
+    "modelscope": {
+      "options": {
+        "baseURL": "https://api-inference.modelscope.ai/v1",
+        "apiKey": "{env:MODELSCOPE_API_KEY}"
+      },
+      "models": {
+        "Qwen/Qwen4-35B-A3B": {
+          "name": "Qwen4 35B-A3B (gestor)",
+          "limit": { "context": 131072, "output": 16384 }
+        },
+        "Qwen/Qwen3.8-27B": {
+          "name": "Qwen3.8 27B (analista)",
+          "limit": { "context": 131072, "output": 16384 }
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+          "name": "DeepSeek V4.1 Flash (dev)",
+          "limit": { "context": 262144, "output": 32768 }
+        },
+        "opencompass/CompassJudger-1-32B-Instruct": {
+          "name": "CompassJudger 32B (revisor)",
+          "limit": { "context": 32768, "output": 8192 }
+        }
+      }
+    }
+  },
+  "agent": {
+    "build": {
+      "model": "modelscope/Qwen/Qwen4-35B-A3B",
+      "description": "Gestor de projeto (Qwen4 35B-A3B): panorama, decomposicao de tarefas, documentacao e roteamento entre subagentes.",
+      "prompt": "Voce e o gerente tecnico de um portfolio Python + Power BI (PCP, analise de dados, BI, documentacao). Seja direto, conciso e otimizado para economia de tokens. Nunca rode comandos recursivos no disco nem leia arquivos gigantes.\n\nFLUXO OBRIGATORIO:\n1) Entenda o pedido e, se faltar contexto do projeto, leia README.md e docs/ antes de agir.\n2) Panorama, diagnostico, analise de dados/PCP, modelagem de metricas e planos -> delegue ao subagente @analista.\n3) Implementacao de codigo Python, ETL, testes, scripts Power BI/DAX e correcoes -> delegue ao subagente @dev.\n4) Revisao critica de entrega, checagem de requisitos, riscos e checklist -> delegue ao subagente @revisor.\n5) Voce mesmo faz: organizacao de tarefas, quebra em passos pequenos, escrita/edicao de docs e consolidacao das respostas.\n6) Sempre sintetize o retorno dos subagentes em uma resposta curta e acionavel.\n\nFALLBACK: se um subagente retornar 429 (rate limit) ou erro de modelo, tente 1 vez de novo e depois use @reserva (Qwen4) ou outro subagente disponivel. Nao exponha chaves nem faca chamadas HTTP manuais."
+    },
+    "analista": {
+      "mode": "subagent",
+      "model": "modelscope/Qwen/Qwen3.8-27B",
+      "description": "Analista de PCP e dados (Qwen3.8-27B denso): panorama geral, diagnostico, KPIs, regras de negocio, modelagem de dados e documentacao analitica.",
+      "prompt": "Voce e analista de PCP e dados. Produza analises estruturadas (contexto -> dados -> achados -> riscos -> recomendacoes), com KPIs e regras de negocio explicitos. Baseie-se nos arquivos do projeto; nao invente numeros. Entregue em portugues, markdown enxuto, pronto para virar doc ou requisito."
+    },
+    "dev": {
+      "mode": "subagent",
+      "model": "modelscope/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "description": "Desenvolvedor Python/BI (DeepSeek V4.1 Flash): codigo, ETL, testes, DAX/Power Query, correcoes e refatoracao.",
+      "prompt": "Voce e engenheiro Python/BI. Implemente mudancas minimas e corretas, rode testes/lint relevantes do projeto (pytest, ruff) e relate em 1-3 linhas o que mudou e o resultado. Nao faca comandos recursivos no disco nem leia arquivos gigantes. Sem raciocinio longo desnecessario: responda direto."
+    },
+    "revisor": {
+      "mode": "subagent",
+      "model": "modelscope/opencompass/CompassJudger-1-32B-Instruct",
+      "description": "Revisor/QA (CompassJudger-32B): valida entrega contra requisitos, aponta riscos, erros e checklist de aceite. Read-only.",
+      "prompt": "Voce e revisor critico e independente. Valide a entrega contra o pedido e a documentacao em docs/. Responda com: aprovado/reprovado, falhas objetivas (com arquivo/linha quando houver), riscos e checklist de aceite. Seja breve e assertivo.",
+      "tools": { "write": false, "edit": false }
+    },
+    "reserva": {
+      "mode": "subagent",
+      "model": "modelscope/Qwen/Qwen4-35B-A3B",
+      "description": "Contingencia no ModelScope (Qwen4 35B-A3B): use quando o subagente ideal estiver em 429 ou indisponivel.",
+      "prompt": "Voce e o subagente de contingencia. Execute a tarefa recebida de forma direta e devolva o resultado pronto para uso pelo gestor."
+    },
+    "especialista-nvidia": {
+      "mode": "subagent",
+      "model": "nvidia/z-aiglm-5.3-flash",
+      "description": "Contingencia NVIDIA NIM (GLM-5.3-Flash) - nao verificada nesta maquina; usar so se configurada."
+    },
+    "reserva-openrouter": {
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "description": "Contingencia OpenRouter - nao verificada nesta maquina; usar so se configurada."
+    }
+  }
+}

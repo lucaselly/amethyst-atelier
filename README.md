@@ -70,6 +70,7 @@ reprodutíveis (seed fixa).
 - [Base sintética: cadastros e frota](docs/04-base-sintetica.md) — o que já é gerado e como executar
 - [Estudo: Mix de Alta Variedade, Cauda Longa e Formas](docs/05-mix-demanda-formas.md)
 - [Handover de Contexto para o DeepSeek](docs/06-handover-contexto-deepseek.md)
+- [Setup multi-modelo (OpenCode + ModelScope)](docs/07-setup-multimodelo.md)
 
 Documentação publicada (GitHub Pages via CI): `https://lucaselly.github.io/amethyst-atelier/`.
 

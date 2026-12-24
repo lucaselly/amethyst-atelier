@@ -18,10 +18,13 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
-data/gerado/
+data/
 dist/
 build/
 site/
+
+# Configuração local do OpenCode (contém chave de API; usar opencode.example.json)
+opencode.json
 
 # Sistema
 .DS_Store
