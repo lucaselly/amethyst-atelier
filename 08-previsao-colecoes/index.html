@@ -1,0 +1,2463 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfólio integrado de PCP e Dados da Amethyst Atelier (dados 100% fictícios).">
+      
+      
+        <meta name="author" content="Lucas Elly">
+      
+      
+      
+        <link rel="prev" href="../07-setup-multimodelo/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Previsão de coleções - Amethyst Atelier — Portfólio de PCP e Dados</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#projeto-1-previsao-de-lancamento-de-colecoes-metodologia" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-header__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Amethyst Atelier — Portfólio de PCP e Dados
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Previsão de coleções
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Trocar para tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Trocar para tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Amethyst Atelier — Portfólio de PCP e Dados" class="md-nav__button md-logo" aria-label="Amethyst Atelier — Portfólio de PCP e Dados" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Amethyst Atelier — Portfólio de PCP e Dados
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lucaselly/amethyst-atelier" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lucaselly/amethyst-atelier
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-especificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação funcional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-modelo-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sequenciamento-continuo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequenciamento contínuo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-estudo-equipamentos-taloes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de equipamentos e talões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-base-sintetica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base sintética
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-mix-demanda-formas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de mix de demanda e formas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-handover-contexto-deepseek/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handover de contexto (DeepSeek)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-setup-multimodelo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup multi-modelo (OpenCode + ModelScope)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsão de coleções
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsão de coleções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dados-disponiveis-inspecionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dados disponíveis (inspecionados)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Dados disponíveis (inspecionados)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-tabelas-e-onde-estao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Tabelas e onde estão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-atributos-disponiveis-para-analogia-origem-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Atributos disponíveis para analogia (origem real)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-historico-observado-execucao-do-gerador-seed-20270101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Histórico observado (execução do gerador, seed 20270101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-divergencias-e-gaps-veredito-e-resolucoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Divergências e gaps (veredito e resoluções)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Divergências e gaps (veredito e resoluções)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-veredito-a-demanda-historica-existe-em-codigo-mas-nao-esta-materializada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Veredito: a demanda histórica existe em código, mas não está materializada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-gaps-de-conteudo-do-historico-e-como-a-metodologia-os-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Gaps de conteúdo do histórico e como a metodologia os resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Metodologia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Metodologia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-etapa-0-carregamento-e-convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Etapa 0 — Carregamento e convenções
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-etapa-1-matriz-de-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Etapa 1 — Matriz de atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-etapa-2-similaridade-e-selecao-de-analogos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Etapa 2 — Similaridade e seleção de análogos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-etapa-3-curva-de-ciclo-de-vida-forma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Etapa 3 — Curva de ciclo de vida (forma)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-etapa-4-escala-total-do-sku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Etapa 4 — Escala (total do SKU)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-etapa-5-abertura-por-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Etapa 5 — Abertura por loja
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-etapa-6-grade-de-tamanhos-projecao-separada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Etapa 6 — Grade de tamanhos (projeção separada)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-baselines-obrigatorios-doc-00-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Baselines obrigatórios (doc 00 §5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-metricas-e-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Métricas e backtest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Métricas e backtest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-desenho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Desenho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-criterios-de-aceite-decisao-deste-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Critérios de aceite (decisão deste projeto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ancora-de-sanidade-nao-criterio-de-aceite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Âncora de sanidade (não critério de aceite)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Auditoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-abertura-por-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Abertura por loja
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Abertura por loja">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-mix-de-lojas-estimado-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Mix de lojas estimado (m̂)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-alocacao-semanal-conservacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Alocação semanal (conservação)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-piso-de-exposicao-na-semana-0-e-lote-de-lancamento-regra-d-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Piso de exposição na semana 0 e lote de lançamento (regra D-7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-saida-por-loja-para-o-projeto-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Saída por loja para o Projeto 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-e-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Riscos e limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recomendacao-de-implementacao-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recomendação de implementação (@dev)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recomendação de implementação (@dev)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-pre-requisitos-commits-separados-antes-do-modulo-de-previsao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Pré-requisitos (commits separados, antes do módulo de previsão)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-estrutura-do-modulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Estrutura do módulo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-entradas-saidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Entradas / saídas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-determinismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Determinismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-testes-pytest-pythonpathsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Testes (pytest, pythonpath=src)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-documentacao-e-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Documentação e CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-fora-do-escopo-do-projeto-1-guardas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Fora do escopo do Projeto 1 (guardas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-decisoes-em-aberto-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decisões em aberto (dono do produto)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Decisões em aberto (dono do produto)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-registro-de-decisoes-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Registro de decisões (dono do produto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dados-disponiveis-inspecionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dados disponíveis (inspecionados)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Dados disponíveis (inspecionados)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-tabelas-e-onde-estao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Tabelas e onde estão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-atributos-disponiveis-para-analogia-origem-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Atributos disponíveis para analogia (origem real)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-historico-observado-execucao-do-gerador-seed-20270101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Histórico observado (execução do gerador, seed 20270101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-divergencias-e-gaps-veredito-e-resolucoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Divergências e gaps (veredito e resoluções)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Divergências e gaps (veredito e resoluções)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-veredito-a-demanda-historica-existe-em-codigo-mas-nao-esta-materializada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Veredito: a demanda histórica existe em código, mas não está materializada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-gaps-de-conteudo-do-historico-e-como-a-metodologia-os-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Gaps de conteúdo do histórico e como a metodologia os resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Metodologia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Metodologia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-etapa-0-carregamento-e-convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Etapa 0 — Carregamento e convenções
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-etapa-1-matriz-de-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Etapa 1 — Matriz de atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-etapa-2-similaridade-e-selecao-de-analogos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Etapa 2 — Similaridade e seleção de análogos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-etapa-3-curva-de-ciclo-de-vida-forma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Etapa 3 — Curva de ciclo de vida (forma)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-etapa-4-escala-total-do-sku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Etapa 4 — Escala (total do SKU)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-etapa-5-abertura-por-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Etapa 5 — Abertura por loja
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-etapa-6-grade-de-tamanhos-projecao-separada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Etapa 6 — Grade de tamanhos (projeção separada)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-baselines-obrigatorios-doc-00-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Baselines obrigatórios (doc 00 §5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-metricas-e-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Métricas e backtest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Métricas e backtest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-desenho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Desenho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-criterios-de-aceite-decisao-deste-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Critérios de aceite (decisão deste projeto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ancora-de-sanidade-nao-criterio-de-aceite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Âncora de sanidade (não critério de aceite)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Auditoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-abertura-por-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Abertura por loja
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Abertura por loja">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-mix-de-lojas-estimado-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Mix de lojas estimado (m̂)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-alocacao-semanal-conservacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Alocação semanal (conservação)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-piso-de-exposicao-na-semana-0-e-lote-de-lancamento-regra-d-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Piso de exposição na semana 0 e lote de lançamento (regra D-7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-saida-por-loja-para-o-projeto-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Saída por loja para o Projeto 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-e-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Riscos e limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recomendacao-de-implementacao-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recomendação de implementação (@dev)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recomendação de implementação (@dev)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-pre-requisitos-commits-separados-antes-do-modulo-de-previsao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Pré-requisitos (commits separados, antes do módulo de previsão)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-estrutura-do-modulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Estrutura do módulo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-entradas-saidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Entradas / saídas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-determinismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Determinismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-testes-pytest-pythonpathsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Testes (pytest, pythonpath=src)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-documentacao-e-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Documentação e CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-fora-do-escopo-do-projeto-1-guardas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Fora do escopo do Projeto 1 (guardas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-decisoes-em-aberto-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decisões em aberto (dono do produto)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Decisões em aberto (dono do produto)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-registro-de-decisoes-dono-do-produto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Registro de decisões (dono do produto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="projeto-1-previsao-de-lancamento-de-colecoes-metodologia">Projeto 1 — Previsão de lançamento de coleções: metodologia</h1>
+<p>Status: <strong>metodologia pronta para implementação</strong> (documento de referência para o <code>@dev</code>).
+Escopo: prever a demanda semanal por <strong>SKU (referência × cor)</strong>, <strong>semana</strong> e <strong>loja</strong> do
+lançamento da coleção alvo (<strong>Verão 2027</strong>, <code>colecao_id = 9</code>, <code>data_lancamento = 2026-09-01</code>),
+com backtest por coleção e saída pronta para o Projeto 2 (MPS).</p>
+<blockquote>
+<p>Convenção de semanas: <code>semana_relativa = 0</code> é a semana ISO que contém
+<code>colecoes.data_lancamento</code>. Horizonte: semanas <strong>0 a 15</strong> (16 semanas, conforme a base
+histórica). Data de necessidade de lançamento (regra D-7): <code>data_lancamento − 7 dias
+corridos</code> → para o Verão 2027, <strong>2026-08-25</strong> (premissa 15.2 da especificação).</p>
+</blockquote>
+<h2 id="1-contexto">1. Contexto</h2>
+<ul>
+<li>A Amethyst Atelier lança coleções sazonais (Verão em 1º/09 do ano anterior; Inverno em
+  1º/03). Produtos novos <strong>não têm histórico próprio</strong>; a especificação (§5) define o método:
+  <strong>similaridade de atributos + curva de ciclo de vida dos análogos</strong>, com baselines
+  obrigatórios, backtest "deixando uma coleção inteira de fora" e abertura por loja.</li>
+<li>Regras de negócio que amarram a previsão ao planejamento:</li>
+<li>estoque de lançamento na loja <strong>D-7</strong> (7 dias corridos antes do lançamento);</li>
+<li>cobertura inicial de lançamento por loja: <strong>4 semanas de previsão + mínimo de
+    exposição</strong> (<code>parametros_estoque</code>);</li>
+<li>lead time CD → loja por praça: LRS 1, LPR 2, LSP 2, LRJ 3, LCE 4 dias úteis
+    (tabela <code>lojas</code>, inspecionada);</li>
+<li>pedidos online 24/7 e produção 2 dias úteis do corte à expedição (consumidos no MPS,
+    não na previsão).</li>
+<li><strong>Saídas deste projeto</strong> (entrada do Projeto 2):</li>
+<li>previsão semanal nacional por SKU (semanas 0–15), cenário base e +10%;</li>
+<li>abertura da previsão por loja (conservando o total nacional);</li>
+<li><strong>lote de lançamento por loja × SKU</strong> = <code>Σ semanas 0–3 + mínimo de exposição</code>, com
+     <code>data_necessidade = D-7</code>;</li>
+<li>grade de tamanhos projetada separadamente (regra da especificação §5);</li>
+<li>trilha de auditoria: rodada, parâmetros, métricas de backtest (tabelas
+     <code>previsao_rodadas</code>, <code>previsoes</code>, <code>previsao_backtest</code> do modelo de dados, doc 01 §3).</li>
+</ul>
+<h2 id="2-dados-disponiveis-inspecionados">2. Dados disponíveis (inspecionados)</h2>
+<h3 id="21-tabelas-e-onde-estao">2.1 Tabelas e onde estão</h3>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Campos</th>
+<th>Onde existe</th>
+<th>Registros (seed <code>20270101</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colecoes</code></td>
+<td><code>id, nome, estacao, data_lancamento, eh_historica, status</code></td>
+<td>código + banco local</td>
+<td>9 (8 históricas + Verão 2027 alvo)</td>
+</tr>
+<tr>
+<td><code>referencias</code></td>
+<td><code>id, codigo, nome, categoria, linha, material_principal, tipo_salto, solado, preco, colecao_id, grade_id, data_lancamento, ativo</code></td>
+<td>código + banco local</td>
+<td>287</td>
+</tr>
+<tr>
+<td><code>skus</code></td>
+<td><code>id, referencia_id, codigo_sku, cor, material_acabamento, ativo</code></td>
+<td>código + banco local</td>
+<td>771 (279 históricas, 492 alvo)</td>
+</tr>
+<tr>
+<td><code>variantes</code></td>
+<td><code>id, sku_id, tamanho, codigo_barras, tem_estoque_loja</code></td>
+<td>código + banco local</td>
+<td>6.168</td>
+</tr>
+<tr>
+<td><code>lojas</code></td>
+<td><code>id, codigo, cidade, uf, lead_time_cd_dias_uteis, ativa</code></td>
+<td>código + banco local</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>locais_estoque</code></td>
+<td><code>id, tipo, loja_id, nome, ativo</code></td>
+<td>código + banco local</td>
+<td>6 (CD + 5 lojas)</td>
+</tr>
+<tr>
+<td><code>grades_tamanho</code> / <code>grade_tamanho_itens</code></td>
+<td><code>tamanho, participacao</code> (33–40, soma 1,0)</td>
+<td>código + banco local</td>
+<td>1 / 8</td>
+</tr>
+<tr>
+<td><code>demanda_historica_semanal</code></td>
+<td><code>id, colecao_id, sku_id, loja_id, semana_relativa, quantidade</code></td>
+<td><strong>somente código</strong> (<code>src/amethyst/dados/demanda.py</code> + schema <code>banco.py</code>); <strong>não materializada no banco local</strong></td>
+<td>20.320 (7.451 históricas / 9.310 pares; 12.869 alvo / 15.810 pares)</td>
+</tr>
+<tr>
+<td><code>parametros_estoque</code></td>
+<td><code>local_id, variante_id, minimo_exibicao, minimo_seguranca, cobertura_alvo_semanas</code></td>
+<td><strong>somente código</strong> (<code>estoque.py</code> + schema <code>banco.py</code>)</td>
+<td>5 lojas × 6.168 variantes; exposição 2–6 pares/variante, cobertura 4 sem.</td>
+</tr>
+<tr>
+<td><code>matriz_transferencia</code>, <code>tempos_padrao</code>, <code>roteiro_operacoes</code></td>
+<td>(doc 01 §2–4)</td>
+<td><strong>somente código</strong> (<code>estoque.py</code>, <code>producao.py</code> + schema <code>banco.py</code>)</td>
+<td>— (consumo do Projeto 2/3)</td>
+</tr>
+<tr>
+<td><code>vendas_loja</code></td>
+<td><code>loja_id, variante_id, data_hora, quantidade, preco_unitario, origem</code></td>
+<td><strong>somente código</strong> (<code>demanda.py</code>); gerador com <strong>bug</strong> (ver §3.1)</td>
+<td>500 (amostra sintética independente)</td>
+</tr>
+</tbody>
+</table>
+<p>O banco local <code>data/amethyst.db</code> (artefato não versionado; <code>data/</code> está em <code>.gitignore</code>)
+contém <strong>apenas as 10 tabelas de cadastro</strong>, com todas as colunas <code>TEXT</code> (gerado por
+<code>sqlite_loader</code> a partir dos 10 CSVs de <code>data/gerado/</code>), e está <strong>desatualizado</strong> em
+relação ao código: 123 referências/318 SKUs (versão anterior do <code>cadastros.py</code>, antes da
+expansão de ~700 SKUs do doc 05). O gerador atual, executado com a seed <code>20270101</code>,
+produz 287 referências/771 SKUs/6.168 variantes (verificado por execução).</p>
+<h3 id="22-atributos-disponiveis-para-analogia-origem-real">2.2 Atributos disponíveis para analogia (origem real)</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Origem (campo)</th>
+<th>Domínio observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>categoria</td>
+<td><code>referencias.categoria</code></td>
+<td>7 (sapatilhas, scarpins, sandálias, rasteiras e papetes, mules e clogs, mocassins e loafers, botas e coturnos)</td>
+</tr>
+<tr>
+<td>material</td>
+<td><code>referencias.material_principal</code></td>
+<td>3 (couro liso, camurça, couro envernizado)</td>
+</tr>
+<tr>
+<td>salto</td>
+<td><code>referencias.tipo_salto</code></td>
+<td>6 (baixo, médio, alto, bloco, anel, sem salto)</td>
+</tr>
+<tr>
+<td>solado</td>
+<td><code>referencias.solado</code></td>
+<td>5 (couro, borracha, TPU, EVA, madeira)</td>
+</tr>
+<tr>
+<td>linha</td>
+<td><code>referencias.linha</code></td>
+<td>L1–L4</td>
+</tr>
+<tr>
+<td>preço</td>
+<td><code>referencias.preco</code></td>
+<td>contínuo; faixas por categoria (ex.: sapatilhas 349–649; botas 690–1.290); médias históricas ≈ médias do alvo (diferenças ≤ ~6%)</td>
+</tr>
+<tr>
+<td>cor</td>
+<td><code>skus.cor</code></td>
+<td>10 cores da paleta</td>
+</tr>
+<tr>
+<td>estação</td>
+<td><code>colecoes.estacao</code></td>
+<td>Verão / Inverno</td>
+</tr>
+</tbody>
+</table>
+<p>Estratos (categoria × estação) do histórico (referências, inspecionado): o menor é
+<em>mules e clogs × Inverno</em> (3 refs); maior, <em>sapatilhas × Inverno</em> (14). Composição do alvo
+diferente da histórica (ex.: sapatilhas 32 refs no alvo vs. 20 no histórico) — o método
+deve tolerar estratos pequenos (ver §7, risco 6).</p>
+<h3 id="23-historico-observado-execucao-do-gerador-seed-20270101">2.3 Histórico observado (execução do gerador, seed <code>20270101</code>)</h3>
+<p>Pares demandados em 16 semanas por coleção (treino):</p>
+<table>
+<thead>
+<tr>
+<th>Coleção</th>
+<th>Lançamento</th>
+<th style="text-align: right;">Pares (16 sem.)</th>
+<th style="text-align: right;">SKUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Verão 2023</td>
+<td>2022-09-01</td>
+<td style="text-align: right;">1.382</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td>2 · Inverno 2023</td>
+<td>2023-03-01</td>
+<td style="text-align: right;">1.017</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>3 · Verão 2024</td>
+<td>2023-09-01</td>
+<td style="text-align: right;">1.323</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td>4 · Inverno 2024</td>
+<td>2024-03-01</td>
+<td style="text-align: right;">1.027</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>5 · Verão 2025</td>
+<td>2024-09-01</td>
+<td style="text-align: right;">1.161</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>6 · Inverno 2025</td>
+<td>2025-03-01</td>
+<td style="text-align: right;">1.371</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>7 · Verão 2026</td>
+<td>2025-09-01</td>
+<td style="text-align: right;">1.024</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>8 · Inverno 2026</td>
+<td>2026-03-01</td>
+<td style="text-align: right;">1.005</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>9 · <strong>Verão 2027 (alvo)</strong></td>
+<td>2026-09-01</td>
+<td style="text-align: right;">(15.810 gerados — <strong>excluir do treino</strong>, §3.2)</td>
+<td style="text-align: right;">492</td>
+</tr>
+</tbody>
+</table>
+<p>Perfil semanal agregado (participação no total de 16 semanas, inspecionado):</p>
+<table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11–15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verão</td>
+<td>3,4%</td>
+<td>5,6%</td>
+<td>7,3%</td>
+<td>11,2%</td>
+<td><strong>12,9%</strong></td>
+<td><strong>12,9%</strong></td>
+<td>11,2%</td>
+<td>7,3%</td>
+<td>5,6%</td>
+<td>3,9%</td>
+<td>3,4%</td>
+<td>~3,0–3,1%</td>
+</tr>
+<tr>
+<td>Inverno</td>
+<td>3,5%</td>
+<td>5,5%</td>
+<td>7,2%</td>
+<td>11,1%</td>
+<td><strong>12,8%</strong></td>
+<td><strong>12,8%</strong></td>
+<td>11,1%</td>
+<td>7,2%</td>
+<td>5,5%</td>
+<td>3,9%</td>
+<td>3,5%</td>
+<td>~3,2%</td>
+</tr>
+</tbody>
+</table>
+<p>Leituras que a metodologia deve tratar como <strong>dados</strong> (estimadas do histórico, nunca
+hardcodadas): pico nas semanas 4–5; semana de lançamento com ~3–4% do volume (lançamento
+"macio" — a semana 0 vende menos que as seguintes); meia-vida do decaimento (pico →
+metade) ≈ 3,5–4 semanas.</p>
+<p>Mix por loja observado (histórico, inspecionado) — <strong>diferente</strong> dos pesos nominais do
+gerador (40/30/15/10/5):</p>
+<table>
+<thead>
+<tr>
+<th>Loja</th>
+<th style="text-align: right;">Verão</th>
+<th style="text-align: right;">Inverno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRS</td>
+<td style="text-align: right;">31,0%</td>
+<td style="text-align: right;">29,7%</td>
+</tr>
+<tr>
+<td>LPR</td>
+<td style="text-align: right;">25,8%</td>
+<td style="text-align: right;">25,1%</td>
+</tr>
+<tr>
+<td>LSP</td>
+<td style="text-align: right;">9,0%</td>
+<td style="text-align: right;">8,1%</td>
+</tr>
+<tr>
+<td>LRJ</td>
+<td style="text-align: right;">4,1%</td>
+<td style="text-align: right;">2,9%</td>
+</tr>
+<tr>
+<td>LCE</td>
+<td style="text-align: right;">30,1%</td>
+<td style="text-align: right;">34,1%</td>
+</tr>
+</tbody>
+</table>
+<p>Cauda longa por SKU (inspecionado): volume-base por SKU (16 semanas) = 20, 36, 49, 67,
+80, 131 ou 196 pares conforme o "nível" do SKU; distribuição observada dos 279 SKUs
+históricos: 155 (56%) no nível mínimo, 63, 31, 15, 12, 2 e 1 nos seguintes. Todos os 279
+SKUs históricos vendem já na semana 0.</p>
+<h2 id="3-divergencias-e-gaps-veredito-e-resolucoes">3. Divergências e gaps (veredito e resoluções)</h2>
+<h3 id="31-veredito-a-demanda-historica-existe-em-codigo-mas-nao-esta-materializada">3.1 Veredito: a demanda histórica <strong>existe em código</strong>, mas <strong>não está materializada</strong></h3>
+<ul>
+<li>O gerador <strong>existe e funciona</strong>: <code>src/amethyst/dados/demanda.py::gerar_demanda_historica</code>
+  (seed fixa <code>20270101</code>, 16 semanas, granularidade coleção × SKU × loja × semana), com
+  curva de ciclo de vida determinística e cauda longa por SKU; o schema de persistência
+  também existe em <code>src/amethyst/dados/banco.py</code> (<code>SCHEMA</code> com
+  <code>demanda_historica_semanal</code>, <code>vendas_loja</code>, <code>parametros_estoque</code> etc.) e
+  <code>carregar_base()</code> carrega tudo no SQLite.</li>
+<li>O banco local, porém, é um <strong>artefato obsoleto</strong>: gerado por <code>sqlite_loader</code> a partir
+  dos CSVs de <code>data/gerado/</code> (que contêm só cadastros, da época em que a CLI só exportava
+  cadastros). Não há tabela de demanda no banco nem CSV de demanda.</li>
+<li><strong>Bloqueio material</strong>: <code>carregar_base()</code> <strong>quebra hoje</strong> em <code>gerar_vendas_loja</code>
+  (<code>TypeError: 'hour' is an invalid keyword argument for replace()</code> — <code>data_lancamento</code>
+  é <code>date</code>, e o código chama <code>.replace(hour=...)</code> em cima de <code>date</code>). Verificado por
+  execução. Correção de uma linha (§8.1).</li>
+<li><strong>Decisão para o Projeto 1</strong>: a previsão <strong>consome o gerador diretamente em memória</strong>
+  (determinístico, idêntico ao que o banco carregaria). A materialização no SQLite é
+  pré-requisito para entregas que dependam do banco (MPS, BI), tratada em §8.1 sem
+  bloquear a metodologia.</li>
+</ul>
+<h3 id="32-gaps-de-conteudo-do-historico-e-como-a-metodologia-os-resolve">3.2 Gaps de conteúdo do histórico e como a metodologia os resolve</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap (estado inspecionado)</th>
+<th>Impacto na previsão</th>
+<th>Resolução neste projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Sem ruído semanal</strong>: dado o nível do SKU, o perfil semanal é idêntico para todos os SKUs e coleções (curva fixa; único variável é o nível); sem sazonalidade, tendência ou efeito de preço sobre volume</td>
+<td>Backtest fácil em agregado; WMAPE por SKU estruturalmente alto (o nível de cada SKU é sorteio uniforme, independente de atributos — a analogia <strong>não</strong> recupera o nível exato de um SKU)</td>
+<td>Aceptação definida em agregados (coleção × semana, categoria × semana) e viés; por SKU, comparar com baselines (não meta absoluta). §7, risco 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Rateio por loja com viés de arredondamento</strong>: pesos nominais 40/30/15/10/5 + resto para a última loja (LCE) → LCE observa 30–34% vs. nominal 5%</td>
+<td>Hardcodar pesos nominais distorceria a abertura</td>
+<td>A abertura <strong>estima o mix das lojas do histórico</strong> (m̂ por estação); nunca usa os pesos nominais. §6</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Sem canal site/CD</strong>: o total nacional da semana é 100% repartido entre as 5 lojas</td>
+<td>MPS precisará dimensionar estoque do site separadamente</td>
+<td>Parâmetro <code>fracao_site = 0</code> declarado (v1); o site entra como item do Projeto 2. Risco 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>vendas_loja</code> inconsistente</strong>: amostra independente (variante sorteada sem vínculo à referência/coleção) e gerador com bug</td>
+<td>Não é fonte confiável de demanda</td>
+<td>Previsão usa <strong>apenas</strong> <code>demanda_historica_semanal</code>; <code>vendas_loja</code> fica para o sell-out do Projeto 3 (após o fix de §8.1)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>A coleção alvo tem demanda gerada</strong> (15.810 pares na série do gerador)</td>
+<td><strong>Vazamento</strong> se o treino não filtrar</td>
+<td>Filtro obrigatório <code>colecoes.eh_historica = 1</code> em todo carregamento de treino; teste de propriedade (§8.5). O "real" do alvo serve só como sanity check final (§5.4)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Estratos pequenos</strong> (mínimo 3 refs em categoria × estação) e composição do alvo diferente da histórica</td>
+<td>Perfil de estrato instável</td>
+<td>Fallback de estratos: relaxamento de estação na similaridade (§4.3) e fallback categoria × estação → categoria → global no baseline B1 (§4.8)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Grade de tamanhos única</strong> (33–40); sem perfil por categoria/loja (doc 01 previa ajuste por loja/categoria)</td>
+<td>Grade de lançamento com precisão limitada</td>
+<td>Usar <code>grade_tamanho_itens</code> como perfil único; ajuste por categoria/loja = evolução documentada (fora do escopo v1)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Horizonte 16 semanas &lt; horizonte do MPS (26 semanas)</strong></td>
+<td>Sem previsão para semanas 16–25 da coleção nova</td>
+<td>Escopo: previsão cobre 0–15 (janela da base histórica). Semanas 16–25 do MPS = reposição/continuidade tratadas no Projeto 2. Risco 7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-metodologia">4. Metodologia</h2>
+<p>Pipeline: <strong>carregar → matriz de atributos → análogos → curva → escala → abertura →
+grade → (backtest) → saída MPS</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+  A[Historico: 8 colecoes, eh_historica=1] --&gt; B[Matriz de atributos por SKU]
+  B --&gt; C[Similaridade: filtros + kernéis]
+  C --&gt; D[Top-K análogos ponderados]
+  D --&gt; E[Curva de ciclo de vida C(w)]
+  D --&gt; F[Escala T* por SKU]
+  E --&gt; G[q*(w) nacional]
+  F --&gt; G
+  G --&gt; H[Abertura por loja m^ s]
+  H --&gt; I[Lote de lançamento 4 sem. + exposição, D-7]
+  G --&gt; J[Grade de tamanhos]
+  G --&gt; K[previsao_rodadas / previsoes / CSV]</code></pre>
+<h3 id="41-etapa-0-carregamento-e-convencoes">4.1 Etapa 0 — Carregamento e convenções</h3>
+<ul>
+<li>Fonte: <code>gerar_cadastros(seed)</code> + <code>gerar_demanda_historica(seed)</code> (ou as tabelas
+  equivalentes do SQLite após a regeneração de §8.1 — as duas vias devem produzir o mesmo
+  resultado; testar paridade).</li>
+<li>Filtro de treino: somente <code>colecoes.eh_historica = 1</code> (coleções 1–8). A semana 0 de
+  cada coleção = semana ISO de <code>data_lancamento</code>.</li>
+<li>Série nacional por SKU: <code>q_h(w) = Σ_lojas quantidade</code> (a soma do rateio preserva o
+  total nacional no gerador — verificado no código do rateio).</li>
+<li>Tudo em <code>pandas</code>/<code>numpy</code>; <strong>nenhum sorteio</strong> nesta etapa do projeto: a previsão é
+  função pura do histórico (que já é determinístico pela seed).</li>
+</ul>
+<h3 id="42-etapa-1-matriz-de-atributos">4.2 Etapa 1 — Matriz de atributos</h3>
+<p>Uma linha por SKU (histórico e alvo) com: <code>categoria, linha, material_principal,
+tipo_salto, solado, preco</code> (da <code>referencias</code>), <code>cor</code> (da <code>skus</code>), <code>estacao</code> e
+<code>ano_lancamento</code> (da <code>colecoes</code>). Preços em <code>log(preco)</code> para o kernel.</p>
+<h3 id="43-etapa-2-similaridade-e-selecao-de-analogos">4.3 Etapa 2 — Similaridade e seleção de análogos</h3>
+<p>Para cada SKU alvo <code>s*</code>, candidata = SKU histórico <code>h</code> (coleções 1–8):</p>
+<ol>
+<li><strong>Filtro duro</strong> (candidata só entra se):</li>
+<li>mesma <code>categoria</code>;</li>
+<li>mesma <code>estacao</code> (Verão do alvo usa as 4 coleções Verão; Inverno, as 4 Inverno).
+     <em>Relaxamento</em>: se restarem <code>&lt; n_min</code> (proposto: 5) candidatas, mantém-se a categoria
+     sem o filtro de estação e aplica penalidade multiplicativa de estação
+     <code>0,5</code> (§4.3 nota) — registrado na auditoria da rodada.</li>
+<li><strong>Escore de similaridade</strong> (semântica de produto; zerar um atributo forte elimina o
+   candidato):</li>
+</ol>
+<div class="highlight"><pre><span></span><code>S(s*, h) = A_mat(mat*, mat_h) · A_sal(salto*, salto_h) · A_cor(cor*, cor_h)
+           · A_sol(solado*, solado_h) · A_lin(linha*, linha_h)
+           · K_preco(preco*, preco_h) · D_ano(ano*, ano_h)
+</code></pre></div>
+<ul>
+<li><code>A_mat</code>: igual → 1,0; diferente → 0,0 (material é atributo forte de construção).</li>
+<li><code>A_sal</code>: igual → 1,0; diferente → 0,5 (v1 simplificada; matriz de afinidade por
+     salto é parâmetro editável para refino futuro/ADR).</li>
+<li><code>A_cor</code>: igual → 1,0; diferente → 0,5 (cor é forte, mas não elimina: cores de uma
+     coleção raramente se repetem 1:1 entre sazonais).</li>
+<li><code>A_sol</code>: igual → 1,0; diferente → 0,5.</li>
+<li><code>A_lin</code>: igual → 1,0; diferente → 0,75 (sinal fraco de posicionamento).</li>
+<li><code>K_preco(p*, p) = exp(−(ln p* − ln p)² / (2σ²))</code>, <code>σ = 0,25</code> (1σ ≈ ±27%; parâmetro).</li>
+<li><code>D_ano = 0,95 ^ |ano_lanc* − ano_lanc_h|</code> (preferência por coleções mais recentes;
+     neutro no cenário atual, que não tem tendência — mantido por realismo).</li>
+<li><strong>Seleção</strong>: ranquear por <code>S</code> decrescente (empate: <code>colecao_id</code> desc, <code>sku_id</code> asc —
+   ordem estável para determinismo); tomar <strong>Top-K</strong> com <code>K = 20</code> (parâmetro; mínimo
+   efetivo = todas as candidatas com <code>S &gt; 0</code> e <code>S ≥ 0,25·max(S)</code>).</li>
+<li><strong>Pesos</strong>: <code>π_i = S_i / Σ_j S_j</code> (sobre o Top-K).</li>
+</ul>
+<p>Nota do relaxamento: com 4 coleções da mesma estação no treino (139 SKUs no Verão, 140
+no Inverno, inspecionado), o fallback por estação só dispara para combinações raras de
+atributos; o registro na <code>parametros_json</code> da rodada garante auditoria.</p>
+<h3 id="44-etapa-3-curva-de-ciclo-de-vida-forma">4.4 Etapa 3 — Curva de ciclo de vida (forma)</h3>
+<ul>
+<li>Curva normalizada por análogo: <code>c_h(w) = q_h(w) / T_h</code>, <code>T_h = Σ_w q_h(w)</code>.</li>
+<li>Curva do alvo (média ponderada dos análogos):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>C(w) = Σ_i π_i · c_{h_i}(w),  Σ_w C(w) = 1
+</code></pre></div>
+<ul>
+<li>Parâmetros derivados (auditados na rodada, não usados como entrada): semana de pico,
+  participação da semana 0, meia-vida (primeira <code>w &gt; w_pico</code> com <code>C(w) ≤ C(w_pico)/2</code>).
+  Espera-se reproduzir o perfil inspecionado do §2.3 (pico semanas 4–5; semana 0 ≈ 3–4%;
+  meia-vida ≈ 3,5–4 semanas).</li>
+<li><strong>Efeito D-7</strong>: nesta base, D-7 <strong>não é efeito de demanda</strong> — é restrição de
+  disponibilidade (estoque na loja até <code>data_lancamento − 7 dias corridos</code>). A metodologia
+  o trata como (a) âncora de datas do lote de lançamento, (b) piso de exposição na semana
+  0 (§6.3) e (c) cobertura de 4 semanas. Se dados futuros mostrarem pico/queda de
+  lançamento, a curva <code>C(w)</code> absorve sem mudança de método.</li>
+</ul>
+<h3 id="45-etapa-4-escala-total-do-sku">4.5 Etapa 4 — Escala (total do SKU)</h3>
+<ul>
+<li>Total do alvo: média ponderada dos totais dos análogos:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>T* = Σ_i π_i · T_{h_i}
+</code></pre></div>
+<p>(opção de refinamento, <strong>desligada na v1</strong>: elasticidade de preço
+  <code>T* × (preco*/preço̅_análogos)^ε</code> — no gerador atual volume e preço são independentes,
+  então <code>ε</code> estimado seria ≈ 0; decisão de adotar fica no §9.)
+- <strong>Implementado (24/12/2026)</strong>: <code>escala_blend</code> em <code>src/amethyst/previsao/escala.py</code> —
+  <code>T* = α·média ponderada + (1−α)·mediana do estrato</code>, controlado por <code>alpha_escala</code> no
+  <code>config.py</code> (default <code>1,0</code> = fórmula original). Grade α ∈ {0; 0,25; 0,5; 0,75; 1}
+  avaliada no backtest LOCO (tabela compacta no <code>config.py</code>): nenhum α satisfaz
+  simultaneamente MAPE por SKU ≤ B1 e WMAPE nacional ≤ 9,1% / |viés| ≤ 10% — decisão
+  registrada no §9.1.
+- Série nacional:</p>
+<div class="highlight"><pre><span></span><code>q*(w) = max(0, round(T* · C(w)))   para w = 0..15
+</code></pre></div>
+<p>Sem piso de "1 par/semana" na previsão: o piso de exposição vive na etapa de
+  alocamento (§6.3), não no modelo — a previsão diz "demanda próxima de zero" nas caudas
+  e o negócio decide o mínimo de vitrine.
+- Cenário <strong>+10%</strong> (exigido pelo MPS, doc 00 §6): <code>q*(w) × 1,1</code> (arredondado na abertura,
+  conservando o total por loja/semana na etapa §6.2).</p>
+<h3 id="46-etapa-5-abertura-por-loja">4.6 Etapa 5 — Abertura por loja</h3>
+<p>Ver §6 (estimativa do mix, alocação por maior resto, piso de exposição, lote de
+lançamento D-7).</p>
+<h3 id="47-etapa-6-grade-de-tamanhos-projecao-separada">4.7 Etapa 6 — Grade de tamanhos (projeção separada)</h3>
+<p>Para cada SKU × loja: <code>q(tamanho) = round(q_sku_loja · participacao(tamanho))</code>, com
+ajuste por <strong>maior resto</strong> para somar exatamente <code>q_sku_loja</code>; perfil =
+<code>grade_tamanho_itens</code> (grade única 33–40, inspecionada; soma 1,0). Ajuste por
+categoria/loja: gap declarado (§3.2, item 7).</p>
+<h3 id="48-baselines-obrigatorios-doc-00-5">4.8 Baselines obrigatórios (doc 00 §5)</h3>
+<ul>
+<li><strong>B1 — Média histórica por categoria (+ estação)</strong>: para o SKU alvo, curva = perfil
+  médio por SKU do estrato (categoria × estação) no treino; escala = mediana dos totais
+  por SKU do mesmo estrato. (Mínimo 3 refs no estrato mais fino — usar o mesmo
+  fallback de estratos de §4.3: categoria × estação → categoria → global.)</li>
+<li><strong>B2 — "Clone" ingênuo do análogo único</strong>: o SKU histórico mais similar (mesma
+  categoria × estação, mesma cor, menor distância de preço) com a série <strong>na íntegra</strong>
+  (sem reescala). Representa o "repetir o último comparável" sem engenharia.</li>
+<li>A previsão principal (análise + curva, Top-K ponderado) precisa <strong>superar B1 e B2</strong> na
+  métrica principal agregada (§5.3).</li>
+</ul>
+<h2 id="5-metricas-e-backtest">5. Métricas e backtest</h2>
+<h3 id="51-desenho">5.1 Desenho</h3>
+<ul>
+<li><strong>Protocolo principal — leave-one-collection-out (LOCO)</strong>, 8 dobras: para cada
+  <code>colecao_teste ∈ {1..8}</code>, o modelo é <strong>reestimado</strong> com as outras 7 (curva, mix de
+  lojas, medianas de estrato) e prevê os SKUs da coleção de teste (semanas 0–15, nacional
+  e por loja). Reflete a condição de produção do Verão 2027 (8 coleções completas de
+  histórico).</li>
+<li><strong>Protocolo secundário — walk-forward estrito</strong> (sensibilidade): coleções testadas em
+  ordem cronológica, treinando <strong>somente</strong> com as anteriores. Dobras iniciais têm poucos
+  dados (ex.: Inverno 2023 treinaria só com Verão 2023) e acionam os fallbacks — o
+  resultado mede a robustez com histórico curto.</li>
+<li>Comparar sempre: método principal vs. B1 vs. B2, nos dois protocolos.</li>
+</ul>
+<h3 id="52-metricas">5.2 Métricas</h3>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Nível</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WMAPE</strong> = <code>Σ\|q̂−q\| / Σ q</code></td>
+<td><strong>coleção × semana (nacional)</strong> — 16 pontos por dobra</td>
+<td><strong>principal</strong> (médio das 8 dobras)</td>
+</tr>
+<tr>
+<td>WMAPE</td>
+<td>categoria × semana</td>
+<td>secundária (a diferenciação do método é por SKU; não pode piorar o agregado)</td>
+</tr>
+<tr>
+<td>WMAPE</td>
+<td>loja × semana</td>
+<td>secundária (qualidade da abertura, §6)</td>
+</tr>
+<tr>
+<td>MAPE por SKU (soma 16 semanas)</td>
+<td>SKU</td>
+<td>secundária — estruturalmente alta pela cauda longa (§3.2, item 1); comparar vs. baselines, sem meta absoluta</td>
+</tr>
+<tr>
+<td>Viés = <code>(Σq̂ − Σq)/Σq</code></td>
+<td>nacional; e por loja</td>
+<td>secundária — detectar super/sub-dimensionamento sistemático</td>
+</tr>
+<tr>
+<td>Cobertura de lançamento</td>
+<td>loja × SKU: <code>(lote 4 sem. + exposição) − vendas reais sem. 0–3</code></td>
+<td>KPI de negócio do D-7 (excesso × ruptura)</td>
+</tr>
+</tbody>
+</table>
+<p>WMAPE é a principal porque os totais por semana/categoria são grandes o suficiente para o
+erro relativo simples (MAPE) explodir nos SKUs de 1–2 pares/semana (cauda longa).</p>
+<h3 id="53-criterios-de-aceite-decisao-deste-projeto">5.3 Critérios de aceite (decisão deste projeto)</h3>
+<p>Método principal, protocolo LOCO, médio das 8 dobras:</p>
+<ol>
+<li>WMAPE (coleção × semana) <strong>≤ 95%</strong> do WMAPE de B1 <strong>e</strong> ≤ 95% do de B2 (melhoria
+   relativa de 5% sobre ambos);</li>
+<li><code>|viés|</code> nacional ≤ <strong>10%</strong>;</li>
+<li><code>|viés|</code> por loja ≤ <strong>15%</strong> para as 5 lojas;</li>
+<li>WMAPE (categoria × semana) ≤ WMAPE de B1 no mesmo nível (não pior que o baseline de
+   categoria);</li>
+<li>MAPE por SKU (soma 16 semanas) <strong>≤</strong> MAPE de B1 (o método não perde em nenhum nível).</li>
+</ol>
+<p>Critérios 1–5 + os valores por dobra ficam registrados em <code>previsao_backtest</code> e no
+relatório da rodada.</p>
+<h3 id="54-ancora-de-sanidade-nao-criterio-de-aceite">5.4 Âncora de sanidade (não critério de aceite)</h3>
+<p>O "real" gerado da coleção alvo (mesmo processo, mesma seed) soma <strong>15.810 pares</strong> nas
+16 semanas (inspecionado). A previsão final do Verão 2027 (soma nacional, semanas 0–15)
+deve cair na vizinhança dessa ordem de grandeza (referência: banda ±15%); desvio maior
+indica erro de escala, não de forma. Uso restrito a sanity check — nunca como alvo de
+treino (vazamento, §3.2 item 5).</p>
+<h3 id="55-auditoria">5.5 Auditoria</h3>
+<p>Cada execução grava em <code>previsao_rodadas</code> (coleção alvo, <code>parametros_json</code> com K, σ,
+pesos, curva <code>C(w)</code>, mix de lojas, seed; <code>wmape</code>/<code>bias</code> do backtest) e em
+<code>previsoes</code>/<code>previsao_backtest</code> (linhas de previsão e de erro por SKU/semana/loja) —
+schemas já definidos no doc 01 §3.</p>
+<h2 id="6-abertura-por-loja">6. Abertura por loja</h2>
+<h3 id="61-mix-de-lojas-estimado-m">6.1 Mix de lojas estimado (m̂)</h3>
+<p>Do histórico de treino (coleções 1–8, <code>demanda_historica_semanal</code>):</p>
+<div class="highlight"><pre><span></span><code>m̂(loja, estação) = Σ_pares(loja, estação, treino) / Σ_pares(estação, treino)
+</code></pre></div>
+<p>Valores esperados = os inspecionados no §2.3 (LRS ≈ 30%, LPR ≈ 25%, LSP ≈ 8–9%,
+LRJ ≈ 3–4%, LCE ≈ 30–34%); <strong>não usar</strong> os pesos nominais do gerador (40/30/15/10/5) —
+o viés de arredondamento do rateio (§3.2, item 2) os invalida. Fallbacks: estação sem
+histórico → mix global do treino; loja sem histórico → média das demais.</p>
+<h3 id="62-alocacao-semanal-conservacao">6.2 Alocação semanal (conservação)</h3>
+<div class="highlight"><pre><span></span><code>q̂(w, loja) = alocação de q*(w) por maiores restos com pesos m̂(loja, estação)
+</code></pre></div>
+<p><code>Σ_loja q̂(w, loja) = q*(w)</code> <strong>exatamente</strong> (conservação auditável: nacional = soma das
+lojas; o arredondamento é resolvido por maiores restos, com desempate pelo <code>loja_id</code>).
+Cenário +10%: aloca-se o total já escalado, mesma regra.</p>
+<h3 id="63-piso-de-exposicao-na-semana-0-e-lote-de-lancamento-regra-d-7">6.3 Piso de exposição na semana 0 e lote de lançamento (regra D-7)</h3>
+<p>Para cada SKU × loja:</p>
+<div class="highlight"><pre><span></span><code>N_exp(sku, loja) = Σ_variantes_do_sku minimo_exibicao(local(loja), variante)     # 16–48 pares (2–6 × 8 tamanhos)
+lote_lancamento(sku, loja) = ceil(Σ_{w=0..3} q̂(w, loja)) + N_exp(sku, loja)
+data_necessidade = data_lancamento − 7 dias corridos        # D-7 (2026-08-25 no Verão 2027)
+</code></pre></div>
+<ul>
+<li>O piso de exposição entra <strong>somente no lote de lançamento</strong> (regra de cobertura
+  "4 semanas + mínimo de exposição", doc 00 §4/§15.2), não na previsão semanal.</li>
+<li><strong>Observação de escala (dados inspecionados)</strong>: na base atual, um SKU típico tem
+  ~20 pares/SKU em 16 semanas (nível mínimo da cauda); a componente "4 semanas" do lote
+  é de 1 a 5 pares por loja, enquanto <code>N_exp</code> vale 16–48 pares. Ou seja, o lote D-7 é
+  <strong>dominado pelo mínimo de exposição</strong> — a previsão dimensiona o que se <strong>produz para
+  vender</strong> nas semanas 1–15 e o estoque do site (Projeto 2); a vitrine dimensiona o
+  lote inicial. Esse desequilíbrio é característica da base (parâmetros de exposição
+  altos vs. demanda esparsa) e fica registrado como risco (item 8) — se o produto
+  decidir baixar a exposição, o lote reage automaticamente (regra está no código).</li>
+<li>O MPS (Projeto 2) a partir de <code>lote_lancamento + data_necessidade + lead_time_cd</code> da
+  loja calcula, para trás: envio do CD, término da produção (2 dias úteis) e início do
+  corte.</li>
+</ul>
+<h3 id="64-saida-por-loja-para-o-projeto-2">6.4 Saída por loja para o Projeto 2</h3>
+<table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>Granularidade</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>previsoes</code></td>
+<td>rodada × sku × loja × semana (0–15) × cenário</td>
+<td><code>quantidade_prevista</code> (semana 0 = semana de lançamento)</td>
+</tr>
+<tr>
+<td><code>lote_lancamento</code> (entrega derivada, pode ser coluna/view)</td>
+<td>sku × loja</td>
+<td>quantidade, <code>data_necessidade</code> (D-7), componentes (4 sem. + exposição)</td>
+</tr>
+<tr>
+<td>grade de tamanhos</td>
+<td>sku × loja × tamanho</td>
+<td>projeção da etapa 6 (para o lote de lançamento)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-riscos-e-limitacoes">7. Riscos e limitações</h2>
+<ol>
+<li><strong>Histórico sem ruído/sazonalidade/dependência de preço</strong> (gerador determinístico):
+   os WMAPE obtidos <strong>não representam</strong> desempenho em dados reais ruidosos; o backtest
+   valida a engenharia (análise, curva, abertura, baseline), não a robustez estatística.
+   Mitigação: documentar a limitação nos resultados; o método é conservador (média
+   ponderada, sem extrapolação).</li>
+<li><strong>Viés de arredondamento do rateio (LCE ~30–34% vs. nominal 5%)</strong>: a abertura absorve
+   via m̂ estimado, mas se o gerador mudar o rateio, o backtest precisa ser reexecutado
+   (coberto pelo CI: backtest roda a cada mudança).</li>
+<li><strong>Canal site fora do histórico</strong>: <code>fracao_site = 0</code> na v1; se o site vender na
+   simulação do Projeto 3, a previsão por loja estará inflada na mesma fração —
+   parâmetro pronto para ajuste.</li>
+<li><strong>Vazamento do alvo</strong>: a série gerada inclui a coleção alvo; o filtro
+   <code>eh_historica = 1</code> é obrigatório e testado como propriedade (§8.5).</li>
+<li><strong>Amostra pequena</strong>: 8 coleções / 279 SKUs / ~1,0–1,4 mil pares por coleção. A curva
+   (determinística) é robusta; perfis finos (categoria × estação × loja) são frágeis —
+   manter fallbacks e encolhimento; não criar níveis de perfil mais finos sem dados.</li>
+<li><strong>Estratos finos e mix do alvo diferente</strong>: a composição por categoria do alvo difere
+   da histórica em contagens (ex.: scarpins 15 refs no alvo vs. 18 no histórico;
+   sapatilhas 32 vs. 20; inspecionado) — o agregado nacional ainda fecha por SKU, mas o
+   WMAPE por categoria pode sofrer; o critério 4 (§5.3) é o guard.</li>
+<li><strong>Horizonte 16 &lt; 26 semanas do MPS</strong>: semanas 16–25 da coleção nova ficam sem
+   previsão deste projeto (reposição/continuidade = Projeto 2); documentar no contrato de
+   interface.</li>
+<li><strong>Exposição alta vs. demanda esparsa</strong> (lote D-7 dominado pelo piso de exposição,
+   §6.3): excesso de estoque inicial é a consequência esperada na base atual; KPI de
+   cobertura no backtest (§5.2) torna o efeito visível para o dono do produto ajustar os
+   parâmetros de exposição.</li>
+<li><strong>Dependência do bug de <code>vendas_loja</code></strong>: até o fix de §8.1, nenhuma entrega pode
+   depender do <code>carregar_base</code> completo (a previsão usa o gerador em memória).</li>
+</ol>
+<h2 id="8-recomendacao-de-implementacao-dev">8. Recomendação de implementação (<code>@dev</code>)</h2>
+<h3 id="81-pre-requisitos-commits-separados-antes-do-modulo-de-previsao">8.1 Pré-requisitos (commits separados, antes do módulo de previsão)</h3>
+<ol>
+<li><strong>Fix <code>src/amethyst/dados/demanda.py::gerar_vendas_loja</code></strong> (bloqueante p/ SQLite):
+   <code>data_hora</code> nasce <code>date</code>; montar <code>datetime</code> corretamente (ex.:
+   <code>datetime.combine(lancamento + timedelta(days=offset), time(hour, minute))</code>).
+   Teste unitário mínimo.</li>
+<li><strong>Regenerar a base local</strong> com o código atual:
+   <code>banco.carregar_base(Path("data/amethyst.db"), 20270101)</code> (substitui o artefato
+   obsoleto de 123 refs; passa a ter as 16 tabelas do <code>SCHEMA</code>, incluindo demanda e
+   parâmetros). Decidir o loader canônico (<code>banco.py</code> vs. <code>sqlite_loader</code> — ver §9).</li>
+<li><strong>Recomendado</strong>: <code>gerar_demanda_historica(seed, n_semanas=16, somente_historicas=True)</code>
+   (default <code>True</code>) — o banco guarda somente histórico; o "real" do alvo (sanity check,
+   §5.4) é obtido sob demanda com <code>somente_historicas=False</code>. Se rejeitado, o filtro
+   <code>eh_historica</code> vira invariante testada em todo carregamento.</li>
+<li><strong>Recomendado</strong>: estender <code>dados/cli.py</code> para exportar também
+   <code>demanda_historica_semanal</code>, <code>vendas_loja</code>, <code>parametros_estoque</code> e
+   <code>matriz_transferencia</code> em CSV (paridade com o banco; útil p/ BI).</li>
+</ol>
+<h3 id="82-estrutura-do-modulo">8.2 Estrutura do módulo</h3>
+<div class="highlight"><pre><span></span><code>src/amethyst/previsao/
+  __init__.py
+  config.py        # dataclasses de parâmetros (K, sigma_preco, pesos A_*, decaimento_ano,
+                   #           fracao_site, n_min_analogos) com defaults documentados
+  dados.py         # carregamento (gerador ou SQLite; paridade testada), matriz de
+                   #           atributos, filtro eh_historica, séries q_h(w)/T_h
+  similaridade.py  # filtros duros, escore S (etapa 2), Top-K, fallback de estratos
+  curva.py         # c_h(w), curva ponderada C(w), parâmetros derivados (pico, meia-vida)
+  escala.py        # T* (etapa 4), cenário +10%, arredondamento
+  abertura.py      # m̂(loja, estação), alocação por maiores restos, piso de exposição,
+                   #           lote de lançamento D-7, grade de tamanhos
+  backtest.py      # dobras LOCO + walk-forward estrito, B1/B2, WMAPE/MAPE/viés,
+                   #           relatório JSON/Markdown (data/gerado/previsao_backtest_*.md)
+  rodadas.py       # persistência: previsao_rodadas / previsoes / previsao_backtest
+                   #           (acrescentar ao SCHEMA de banco.py) + export CSV
+  cli.py           # python -m amethyst.previsao.cli --seed 20270101 --colecao-alvo 9
+                   #                           --cenario base,+10 --backtest
+</code></pre></div>
+<p>Novas tabelas no <code>SCHEMA</code> de <code>banco.py</code> (campos do doc 01 §3): <code>previsao_rodadas</code>,
+<code>previsoes</code>, <code>previsao_backtest</code>. Não alterar tabelas existentes.</p>
+<h3 id="83-entradas-saidas">8.3 Entradas / saídas</h3>
+<ul>
+<li><strong>Entradas</strong>: <code>seed</code> (default <code>20270101</code>), <code>colecao_alvo</code> (default: primeira com
+  <code>eh_historica = 0</code>), <code>cenario</code> (<code>base</code>, <code>+10</code>), parâmetros de <code>config.py</code> (com
+  defaults; overrides registrados na <code>parametros_json</code>).</li>
+<li><strong>Saídas</strong>: DataFrame <code>previsoes</code> (sku × loja × semana × cenário), lote de lançamento,
+  grade de tamanhos, relatório de backtest, tabelas de auditoria + CSVs em
+  <code>data/gerado/previsao_*.csv</code>.</li>
+</ul>
+<h3 id="84-determinismo">8.4 Determinismo</h3>
+<ul>
+<li>Previsão = função pura (histórico seedado + parâmetros); <strong>proibido <code>random</code>/
+  <code>numpy.random</code></strong> no pacote <code>previsao</code> (regra coberta por teste de <code>grep</code>/import).</li>
+<li>Empates de ranqueio sempre resolvidos por chave estável (<code>colecao_id</code>, <code>sku_id</code>,
+  <code>loja_id</code>); arredondamentos apenas nos estágios finais (semana, abertura, grade).</li>
+<li>Teste de determinismo: duas execuções completas (backtest + previsão do alvo) → hashes
+  iguais das saídas serializadas.</li>
+</ul>
+<h3 id="85-testes-pytest-pythonpathsrc">8.5 Testes (pytest, <code>pythonpath=src</code>)</h3>
+<ul>
+<li><strong>Unitários</strong>: escore de similaridade (filtro duro de categoria/estação; kernel de
+  preço; ordem do Top-K); curva (<code>Σ C(w) = 1</code>; curva constante quando há 1 análogo);
+  escala (arredondamento/max-0); abertura (conservação do total nacional; maiores
+  restos; piso de exposição eleva a semana 0 sem afetar o total previsto; soma do lote =
+  4 sem. + exposição); grade de tamanhos (soma preservada); métricas (caso minúsculo com
+  WMAPE/MAPE/viés esperados à mão).</li>
+<li><strong>Integração</strong>: backtest em subconjunto (ex.: 2 coleções) com valores esperados;
+  paridade gerador-vs-SQLite (mesma seed → mesmas séries).</li>
+<li><strong>Propriedades (todas as dobras)</strong>: nenhum SKU da <code>colecao_teste</code> aparece no treino
+  (anti-vazamento); <code>Σ_loja previsao = previsao nacional</code> para todo sku/semana;
+  lote ≥ <code>N_exp</code> em todo sku/loja.</li>
+<li><strong>Aceite</strong> (marcado <code>acceptance</code>, roda no CI e no relatório): critérios 1–5 do §5.3 —
+  falha até o método estar calibrado (comportamento esperado na primeira iteração).</li>
+</ul>
+<h3 id="86-documentacao-e-ci">8.6 Documentação e CI</h3>
+<ul>
+<li>Atualizar <code>docs/04-base-sintetica.md</code> (demanda/estoque/tempos passam a estar no
+  banco; registrar os números inspecionados do §2.3) e o status do README (passo 6).</li>
+<li>Adicionar <code>08-previsao-colecoes.md</code> ao <code>nav</code> do <code>mkdocs.yml</code>.</li>
+<li>CI: <code>ruff</code> + <code>pytest</code> já existem; acrescentar o teste de backtest (marcado) e a
+  regeneração da base reprodutível (já prevista no CI do repo).</li>
+</ul>
+<h3 id="87-fora-do-escopo-do-projeto-1-guardas">8.7 Fora do escopo do Projeto 1 (guardas)</h3>
+<p>MRP, calendário de produção e MPS (Projeto 2); alocação de pedidos e simulação
+(Projeto 3); canais site/atacado; bibliotecas de ML (sem <code>scikit-learn</code>/<code>statsmodels</code> na
+v1 — só <code>numpy</code>/<code>pandas</code>, já no <code>pyproject</code>); reescalação da base de cadastros.</p>
+<h2 id="9-decisoes-em-aberto-dono-do-produto">9. Decisões em aberto (dono do produto)</h2>
+<ol>
+<li>Loader canônico do SQLite: <code>banco.py</code> (recomendado) vs. manter <code>sqlite_loader</code> como
+   via oficial (exige extensão da CLI p/ CSVs de demanda).</li>
+<li>Manter ou não a demanda gerada da coleção alvo fora do banco (recomendado: fora,
+   §8.1 item 3).</li>
+<li>Adotar elasticidade de preço <code>ε</code> após o backtest (recomendado: não, na v1).</li>
+<li>Perfil de grade de tamanhos por categoria/loja (evolução; exige nova regra no
+   gerador + recalibração).</li>
+<li>Baixar os mínimos de exposição (16–48 pares/SKU/loja) para equilibrar lote D-7 ×
+   demanda — parâmetro do gerador de estoque, com impacto direto no MPS.</li>
+</ol>
+<h3 id="91-registro-de-decisoes-dono-do-produto">9.1 Registro de decisões (dono do produto)</h3>
+<ul>
+<li><strong>24/12/2026 — critério 5 (MAPE por SKU)</strong>: o dono do produto optou por recalibrar T*
+  antes do aceite. Grade α determinística no backtest LOCO (tabela em <code>config.py</code>):
+  α=0 → MAPE SKU 34,4%, mas WMAPE nacional 23,9% e viés −22,4% (fora dos limites);
+  α=1 → WMAPE 9,1%, viés −2,6%, MAPE SKU 47,4%. <strong>Nenhum α satisfaz todos os critérios</strong>
+  — o trade-off é estrutural (§5.3). Decisão: aceitar o critério 5 como limitação
+  documentada; teste marcado <code>xfail(strict=True)</code> em <code>tests/test_previsao_aceite.py</code>
+  (CI verde; se um dia o teste passar, o xfail strict falha e força reabrir esta decisão).</li>
+<li><strong>24/12/2026 — loader canônico (item 1)</strong>: <code>banco.py::carregar_base</code> adotado como via
+  oficial; <code>sqlite_loader.py</code> marcado como legado.</li>
+<li><strong>24/12/2026 — demanda da coleção-alvo (item 2)</strong>: mantida fora do banco via
+  parâmetro <code>somente_historicas=True</code> em <code>gerar_demanda_historica</code> (anti-vazamento).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

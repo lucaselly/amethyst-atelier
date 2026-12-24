@@ -490,10 +490,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-proximas-entregas-da-base" class="md-nav__link">
+  <a href="#4-estado-das-entregas-da-base" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Próximas entregas da base
+        4. Estado das entregas da base
       
     </span>
   </a>
@@ -589,6 +589,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-previsao-colecoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Previsão de coleções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -649,10 +676,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-proximas-entregas-da-base" class="md-nav__link">
+  <a href="#4-estado-das-entregas-da-base" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Próximas entregas da base
+        4. Estado das entregas da base
       
     </span>
   </a>
@@ -680,8 +707,9 @@
 
 
 <h1 id="base-sintetica-cadastros-e-frota">Base sintética: cadastros e frota</h1>
-<p>Status: <strong>primeira entrega do gerador</strong> (cadastros + frota). Demanda histórica,
-vendas, previsão e parâmetros de estoque entram nas próximas entregas.</p>
+<p>Status: <strong>base 100% concluída</strong> — cadastros, frota, demanda histórica, vendas,
+parâmetros de estoque, tempos-padrão, roteiros e carga SQLite (loader canônico
+<code>carregar_base</code>). Previsão de coleções (Projeto 1): docs/08.</p>
 <p>Todos os dados são <strong>fictícios</strong>, gerados com <strong>seed fixa</strong> (<code>20270101</code> por
 padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</p>
 <h2 id="1-o-que-ja-e-gerado">1. O que já é gerado</h2>
@@ -701,18 +729,18 @@ padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</
 </tr>
 <tr>
 <td><code>referencias</code></td>
-<td>12 a 16 referências por coleção, com categoria, linha, material, salto, solado, preço, coleção</td>
+<td>287 referências com categoria, linha, material, salto, solado, preço, coleção</td>
 <td>7 categorias da especificação e 3 materiais</td>
 </tr>
 <tr>
 <td><code>skus</code></td>
 <td>2 a 4 cores por referência (sem repetir cor na mesma referência)</td>
-<td>~280 SKUs nas coleções históricas</td>
+<td>771 SKUs (expansão de SKUs ativos, ~700 na coleção atual)</td>
 </tr>
 <tr>
 <td><code>variantes</code></td>
 <td>Uma variante por SKU e tamanho (33–40), com EAN-13 fictício válido</td>
-<td>Prefixo 789 + dígito verificador calculado</td>
+<td>6.168 variantes; prefixo 789 + dígito verificador calculado</td>
 </tr>
 <tr>
 <td><code>grades_tamanho</code> / <code>grade_tamanho_itens</code></td>
@@ -738,6 +766,41 @@ padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</
 <td><code>recursos_produtivos</code></td>
 <td>Unidades físicas (<code>CNC-01</code>, <code>CNC-02</code>, <code>BAL-01</code>, <code>BAL-02</code>...)</td>
 <td>Geradas a partir da quantidade de cada tipo</td>
+</tr>
+<tr>
+<td><code>demanda_historica_semanal</code></td>
+<td>Demanda SKU × loja × semana, 7.451 linhas (semanas 0–15, coleções 1–8)</td>
+<td>Seed 20270101; coleção-alvo excluída (<code>somente_historicas=True</code>, anti-vazamento)</td>
+</tr>
+<tr>
+<td><code>vendas_loja</code></td>
+<td>Vendas por loja com datetime válido (500 linhas)</td>
+<td>Uso atual: apoio a análises; fora do backtest de previsão</td>
+</tr>
+<tr>
+<td><code>parametros_estoque</code></td>
+<td>Mínimo de exposição, segurança e cobertura de 4 semanas por SKU/loja</td>
+<td>Base para lote D-7 e MPS</td>
+</tr>
+<tr>
+<td><code>tempos_padrao</code></td>
+<td>Tempos-padrão por categoria/setor</td>
+<td>Calibrados para lead time de 2 dias úteis sem fila</td>
+</tr>
+<tr>
+<td><code>roteiro_operacoes</code></td>
+<td>Roteiros de produção por referência (1.722 operações)</td>
+<td>Costura como gargalo</td>
+</tr>
+<tr>
+<td><code>matriz_transferencia</code></td>
+<td>Matriz de remanejamento entre lojas</td>
+<td>Sem passar pelo CD</td>
+</tr>
+<tr>
+<td><code>previsao_rodadas</code> / <code>previsoes</code> / <code>previsao_backtest</code></td>
+<td>Rodadas de previsão, previsiones e métricas de backtest</td>
+<td>Geradas pela CLI de previsão (docs/08)</td>
 </tr>
 </tbody>
 </table>
@@ -771,6 +834,21 @@ padrão) e determinísticos: a mesma seed produz exatamente as mesmas tabelas.</
 <td>Geração determinística dos cadastros e da rede</td>
 <td><code>tests/test_cadastros.py</code></td>
 </tr>
+<tr>
+<td><code>src/amethyst/dados/demanda.py</code></td>
+<td>Demanda histórica SKU × loja × semana (16 semanas pós-lançamento) determinística por seed; <code>somente_historicas=True</code> exclui a coleção-alvo (anti-vazamento); vendas de loja com datetime válido</td>
+<td><code>tests/test_base_dados.py</code></td>
+</tr>
+<tr>
+<td><code>src/amethyst/dados/banco.py</code></td>
+<td>Loader canônico <code>carregar_base(destino, seed)</code>: regenera o SQLite completo (cadastros + demanda + previsão)</td>
+<td><code>tests/test_base_dados.py</code></td>
+</tr>
+<tr>
+<td><code>src/amethyst/previsao/</code></td>
+<td>Previsão de coleções (docs/08): similaridade de atributos, curva de ciclo de vida, escala T* (blend α), abertura por loja, backtest LOCO/walk-forward</td>
+<td><code>tests/test_previsao_unitarios.py</code>, <code>test_previsao_integracao.py</code>, <code>test_previsao_aceite.py</code></td>
+</tr>
 </tbody>
 </table>
 <p>Exemplo da regra de bundles (caso validado dos 20 pares de bota preta, N=6):
@@ -792,15 +870,18 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
 <span class="c1"># cadastros em CSV (pasta ignorada pelo git)</span>
 .<span class="se">\.</span>venv<span class="se">\S</span>cripts<span class="se">\p</span>ython<span class="w"> </span>-m<span class="w"> </span>amethyst.dados.cli<span class="w"> </span>--destino<span class="w"> </span>data/gerado<span class="w"> </span>--seed<span class="w"> </span><span class="m">20270101</span>
 </code></pre></div>
-<h2 id="4-proximas-entregas-da-base">4. Próximas entregas da base</h2>
+<h2 id="4-estado-das-entregas-da-base">4. Estado das entregas da base</h2>
 <ol>
-<li>Demanda histórica semanal por SKU/loja (16 semanas pós-lançamento) e vendas
-   por variante, com sazonalidade e curva de ciclo de vida.</li>
-<li>Parâmetros de estoque (mínimo de exposição, segurança, cobertura de 4 semanas) e
-   matriz de transferência entre lojas.</li>
-<li>Tempos-padrão por categoria/setor e roteiros por referência, calibrados para o
-   lead time de 2 dias úteis sem fila e Costura como gargalo.</li>
-<li>Carga inicial do SQLite a partir dos CSVs, com o dicionário de dados definitivo.</li>
+<li>~~Demanda histórica semanal por SKU/loja (16 semanas pós-lançamento)~~ — entregue:
+   <code>demanda_historica_semanal</code> (semanas 0–15, coleções 1–8; alvo excluído).</li>
+<li>~~Parâmetros de estoque e matriz de transferência entre lojas~~ — entregues:
+   <code>parametros_estoque</code> e <code>matriz_transferencia</code>.</li>
+<li>~~Tempos-padrão e roteiros por referência~~ — entregues: <code>tempos_padrao</code> e
+   <code>roteiro_operacoes</code>.</li>
+<li>~~Carga SQLite com dicionário de dados definitivo~~ — entregue: <code>carregar_base</code>
+   (19 tabelas); este documento é o dicionário.</li>
+<li>Previsão de coleções (Projeto 1): ver docs/08 — tabelas <code>previsao_rodadas</code>,
+   <code>previsoes</code> e <code>previsao_backtest</code>.</li>
 </ol>
 
 
