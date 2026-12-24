@@ -52,6 +52,6 @@ nav:
   - Sequenciamento contínuo: 02-sequenciamento-continuo.md
   - Estudo de equipamentos e talões: 03-estudo-equipamentos-taloes.md
   - Base sintética: 04-base-sintetica.md
-  - Estudo: mix de demanda e formas: 05-mix-demanda-formas.md
+  - Estudo de mix de demanda e formas: 05-mix-demanda-formas.md
   - Handover de contexto (DeepSeek): 06-handover-contexto-deepseek.md
   - Setup multi-modelo (OpenCode + ModelScope): 07-setup-multimodelo.md
