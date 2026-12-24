@@ -38,7 +38,15 @@ def _serializar(valor: object) -> object:
 
 
 def exportar(destino: Path, seed: int = SEED_PADRAO) -> list[Path]:
+    """Exporta os CSVs da base (cadastros + demanda, vendas, estoque e produção)."""
+    from amethyst.dados.demanda import gerar_demanda_historica, gerar_vendas_loja
+    from amethyst.dados.estoque import gerar_parametros_estoque
+
     cad = gerar_cadastros(seed)
+    demanda = gerar_demanda_historica(seed, somente_historicas=True)
+    vendas = gerar_vendas_loja(seed)
+    estoque = gerar_parametros_estoque(seed)
+    loja_codigo = {loja["codigo"]: loja["id"] for loja in cad.lojas}
     tabelas: dict[str, list[dict[str, object]]] = {
         "colecoes": cad.colecoes,
         "referencias": cad.referencias,
@@ -50,6 +58,52 @@ def exportar(destino: Path, seed: int = SEED_PADRAO) -> list[Path]:
         "locais_estoque": cad.locais_estoque,
         "equipamentos": [asdict(e) for e in FROTA],
         "recursos_produtivos": recursos_produtivos(),
+        "demanda_historica_semanal": [
+            {
+                "id": i,
+                "colecao_id": r.colecao_id,
+                "sku_id": r.sku_id,
+                "loja_id": r.loja_id,
+                "semana_relativa": r.semana_relativa,
+                "quantidade": r.quantidade,
+            }
+            for i, r in enumerate(demanda.registros, start=1)
+        ],
+        "vendas_loja": [
+            {
+                "id": i,
+                "loja_id": loja_codigo.get(v.loja_codigo),
+                "variante_id": v.variante_id,
+                "data_hora": v.data_hora,
+                "quantidade": v.quantidade,
+                "preco_unitario": v.preco_unitario,
+                "origem": v.origem,
+            }
+            for i, v in enumerate(vendas.registros, start=1)
+        ],
+        "parametros_estoque": [
+            {
+                "id": i,
+                "local_id": p.local_id,
+                "variante_id": p.variante_id,
+                "minimo_exibicao": p.minimo_exibicao,
+                "minimo_seguranca": p.minimo_seguranca,
+                "cobertura_alvo_semanas": p.cobertura_alvo_semanas,
+                "ativo": p.ativo,
+            }
+            for i, p in enumerate(estoque.parametros, start=1)
+        ],
+        "matriz_transferencia": [
+            {
+                "id": i,
+                "origem_local_codigo": m.origem_local_codigo,
+                "destino_local_codigo": m.destino_local_codigo,
+                "lead_time_dias_uteis": m.lead_time_dias_uteis,
+                "custo_por_par": m.custo_por_par,
+                "ativo": m.ativo,
+            }
+            for i, m in enumerate(estoque.matriz, start=1)
+        ],
     }
     arquivos: list[Path] = []
     for nome, linhas in tabelas.items():

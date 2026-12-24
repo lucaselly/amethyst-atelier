@@ -42,6 +42,9 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
 pythonpath = ["src"]
+markers = [
+    "acceptance: critérios de aceite do docs/08 §5.3 (backtest LOCO real)",
+]
 
 [tool.ruff]
 line-length = 100

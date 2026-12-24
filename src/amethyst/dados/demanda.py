@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 from amethyst.dados.cadastros import LOJAS, gerar_cadastros
 
@@ -68,9 +68,17 @@ def _distribuir_lojas(quantidade: int) -> list[int]:
     return partes
 
 
-def gerar_demanda_historica(seed: int = SEED_PADRAO, n_semanas: int = 16) -> BaseDemanda:
-    """Gera demanda semanal para cada SKU (referência) por coleção e loja."""
+def gerar_demanda_historica(
+    seed: int = SEED_PADRAO, n_semanas: int = 16, somente_historicas: bool = True
+) -> BaseDemanda:
+    """Gera demanda semanal para cada SKU (referência) por coleção e loja.
+
+    Com ``somente_historicas=True`` (default) a demanda da coleção-alvo é omitida
+    (filtro anti-vazamento ``colecoes.eh_historica``); o consumo do RNG é o mesmo,
+    então as séries históricas não mudam entre os dois modos.
+    """
     cad = gerar_cadastros(seed)
+    ids_historicas = {c["id"] for c in cad.colecoes if c["eh_historica"]}
     rng = random.Random(seed)
     registros: list[DemandaSemanal] = []
 
@@ -91,7 +99,7 @@ def gerar_demanda_historica(seed: int = SEED_PADRAO, n_semanas: int = 16) -> Bas
             partes = _distribuir_lojas(total)
             for i, loja in enumerate(lojas):
                 q = partes[i]
-                if q > 0:
+                if q > 0 and (not somente_historicas or colecao_id in ids_historicas):
                     registros.append(
                         DemandaSemanal(
                             colecao_id=colecao_id,
@@ -150,10 +158,9 @@ def gerar_vendas_loja(seed: int = SEED_PADRAO, total_vendas: int = 500) -> BaseV
         price = round(rng.uniform(low, high) / 10) * 10 - 0.90
         days_offset = rng.randint(1, 30)
         launch = ref_map[ref_id]["data_lancamento"]
-        data_hora = launch + timedelta(days=days_offset)
         hour = rng.randint(10, 18)
         minute = rng.randint(0, 59)
-        data_hora = data_hora.replace(hour=hour, minute=minute)
+        data_hora = datetime.combine(launch + timedelta(days=days_offset), time(hour, minute))
 
         registros.append(
             VendasLoja(

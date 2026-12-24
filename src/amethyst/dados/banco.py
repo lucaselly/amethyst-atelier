@@ -75,6 +75,17 @@ SCHEMA: dict[str, str] = {
         id INTEGER PRIMARY KEY, referencia_id INTEGER, sequencia INTEGER,
         setor TEXT, operacao TEXT, equipamento_codigo TEXT,
         minutos_por_par REAL, tempo_fixo_min REAL)""",
+    "previsao_rodadas": """CREATE TABLE previsao_rodadas (
+        id INTEGER PRIMARY KEY, colecao_alvo_id INTEGER, data_geracao TEXT,
+        modelo TEXT, parametros_json TEXT, wmape REAL, bias REAL, status TEXT)""",
+    "previsoes": """CREATE TABLE previsoes (
+        id INTEGER PRIMARY KEY, rodada_id INTEGER, colecao_id INTEGER,
+        sku_id INTEGER, loja_id INTEGER, semana_relativa INTEGER,
+        quantidade_prevista REAL, cenario TEXT)""",
+    "previsao_backtest": """CREATE TABLE previsao_backtest (
+        id INTEGER PRIMARY KEY, rodada_id INTEGER, colecao_teste_id INTEGER,
+        sku_id INTEGER, semana_relativa INTEGER, quantidade_prevista REAL,
+        quantidade_real REAL)""",
 }
 
 COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
@@ -157,6 +168,35 @@ COLUNAS_TABELA: dict[str, tuple[str, ...]] = {
         "minutos_por_par",
         "tempo_fixo_min",
     ),
+    "previsao_rodadas": (
+        "id",
+        "colecao_alvo_id",
+        "data_geracao",
+        "modelo",
+        "parametros_json",
+        "wmape",
+        "bias",
+        "status",
+    ),
+    "previsoes": (
+        "id",
+        "rodada_id",
+        "colecao_id",
+        "sku_id",
+        "loja_id",
+        "semana_relativa",
+        "quantidade_prevista",
+        "cenario",
+    ),
+    "previsao_backtest": (
+        "id",
+        "rodada_id",
+        "colecao_teste_id",
+        "sku_id",
+        "semana_relativa",
+        "quantidade_prevista",
+        "quantidade_real",
+    ),
 }
 
 
@@ -189,15 +229,23 @@ def _com_ids(linhas: list[dict[str, object]], a_partir: int = 1) -> list[dict[st
 
 
 def carregar_base(destino: Path, seed: int = SEED_PADRAO) -> Path:
-    """Gera a base sintética completa e carrega no SQLite ``destino``."""
+    """Gera a base sintética completa e carrega no SQLite ``destino``.
+
+    Loader canônico da base (substitui o artefato existente). Grava as tabelas
+    de dados do ``SCHEMA`` (cadastros, demanda histórica somente das coleções
+    ``eh_historica`` — filtro anti-vazamento —, vendas, estoque e produção) e
+    cria vazias as tabelas de auditoria de previsão.
+    """
     destino.parent.mkdir(parents=True, exist_ok=True)
+    if destino.exists():
+        destino.unlink()
     conn = sqlite3.connect(str(destino))
     try:
         for ddl in SCHEMA.values():
             conn.execute(ddl)
 
         cad = gerar_cadastros(seed)
-        base_dem = demanda_mod.gerar_demanda_historica(seed)
+        base_dem = demanda_mod.gerar_demanda_historica(seed, somente_historicas=True)
         base_vendas = demanda_mod.gerar_vendas_loja(seed)
         base_est = estoque_mod.gerar_parametros_estoque(seed)
         tempos = producao_mod.tempos_padrao_por_categoria()

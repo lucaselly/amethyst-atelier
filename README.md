@@ -4,7 +4,7 @@ Marca fictícia de calçados femininos em couro, criada para um portfólio integ
 PCP, dados e desenvolvimento de sistemas. Todos os dados serão sintéticos e
 reprodutíveis (seed fixa).
 
-**Status atual:** base sintética 100% concluída (demanda histórica, estoque, roteiros, SQLite e dicionário de dados), frota validada com 2 mesas de corte Comelz CT-M em 23/12/2026 (ver [docs/03](docs/03-estudo-equipamentos-taloes.md)). O próximo passo é o **Projeto 1: Previsão de coleções**.
+**Status atual:** **Projeto 1: Previsão de coleções concluído** — analogia de atributos + curva de ciclo de vida, backtest LOCO com WMAPE nacional de 9,1% vs baselines 15,7–24,4%; critério 5 (MAPE por SKU) documentado como limitação estrutural (docs/08 §9.1). Base sintética 100% materializada no SQLite (16 tabelas, seed 20270101). O próximo passo é o **Projeto 2: MPS e abastecimento da rede**.
 
 ## Decisões fechadas
 
@@ -72,6 +72,8 @@ reprodutíveis (seed fixa).
 - [Handover de Contexto para o DeepSeek](docs/06-handover-contexto-deepseek.md)
 - [Setup multi-modelo (OpenCode + ModelScope)](docs/07-setup-multimodelo.md)
 
+- [Previsão de coleções (Projeto 1)](docs/08-previsao-colecoes.md) — metodologia, backtest LOCO e decisões
+
 Documentação publicada (GitHub Pages via CI): `https://lucaselly.github.io/amethyst-atelier/`.
 
 ## Estrutura da pasta
@@ -115,7 +117,7 @@ python -m venv .venv
 5. ~~Completar a base sintética: demanda histórica/vendas, parâmetros de estoque,
    tempos-padrão e roteiros por referência; carga do SQLite e dicionário de dados.~~
    *(concluído)*
-6. Projeto 1: previsão de coleções.
+6. ~~Projeto 1: previsão de coleções.~~ *(concluído — ver docs/08)*
 7. Projeto 2: MPS e abastecimento.
 8. Projeto 3: sistema, em entregas incrementais validadas (começando pelos
    experimentos de carona e talões).

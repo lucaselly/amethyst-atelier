@@ -1,4 +1,9 @@
-"""Carrega os arquivos CSV gerados em data/gerado/ para um banco SQLite em data/amethyst.db."""
+"""Carrega os arquivos CSV gerados em data/gerado/ para um banco SQLite em data/amethyst.db.
+
+Legado: a via canônica do banco é ``amethyst.dados.banco.carregar_base`` (gera e
+carrega todas as tabelas do SCHEMA, inclusive demanda histórica). Este loader só
+serve para importar CSVs externos e cria todas as colunas como TEXT.
+"""
 
 from __future__ import annotations
 
